@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Chit" format=3 uid="uid://bjxfrd2jkt807"]
+
+[ext_resource type="Texture2D" uid="uid://bkd10qw7altok" path="res://icon.svg" id="1_gj6rd"]
+[ext_resource type="Script" uid="uid://dkd0atcknkour" path="res://pieces/chit/base/chit.gd" id="2_8uett"]
+
+[resource]
+script = ExtResource("2_8uett")
+number = 6
+art = ExtResource("1_gj6rd")
+metadata/_custom_type_script = "uid://dkd0atcknkour"
