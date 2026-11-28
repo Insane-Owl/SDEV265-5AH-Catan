@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="BuildingResource" format=3 uid="uid://bf5jwsj4mrjej"]
+
+[ext_resource type="Script" uid="uid://cptcnfnhc76u5" path="res://resources/base/building_resource.gd" id="1_a8y0q"]
+
+[resource]
+script = ExtResource("1_a8y0q")
+name = "Brick"
+metadata/_custom_type_script = "uid://cptcnfnhc76u5"
