@@ -1,6 +1,0 @@
-[gd_scene format=3 uid="uid://ddj1l2ltroxa1"]
-
-[ext_resource type="Script" uid="uid://dyol3xltivp82" path="res://pieces/tile/tile.gd" id="1_8m8i3"]
-
-[node name="Tile" type="Node2D" unique_id=1057187505]
-script = ExtResource("1_8m8i3")

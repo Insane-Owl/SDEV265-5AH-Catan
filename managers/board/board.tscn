@@ -1,0 +1,67 @@
+[gd_scene format=4 uid="uid://0lv80tixkuvd"]
+
+[ext_resource type="Script" uid="uid://ir4lrchumdf5" path="res://managers/board/board.gd" id="1_knxw1"]
+[ext_resource type="Script" uid="uid://dkd0atcknkour" path="res://pieces/chit/base/chit.gd" id="2_qoc4y"]
+[ext_resource type="Resource" uid="uid://deuqcfocrggc4" path="res://pieces/chit/2chit.tres" id="3_7j4k1"]
+[ext_resource type="Resource" uid="uid://cwjf1ij0h1wlc" path="res://pieces/chit/3chit.tres" id="4_61fl3"]
+[ext_resource type="Resource" uid="uid://df8tttsnl411o" path="res://pieces/chit/4chit.tres" id="5_plhpe"]
+[ext_resource type="Resource" uid="uid://bodiioknhw3ha" path="res://pieces/chit/5chit.tres" id="6_itlwf"]
+[ext_resource type="Resource" uid="uid://bjxfrd2jkt807" path="res://pieces/chit/6chit.tres" id="7_kaxb0"]
+[ext_resource type="Resource" uid="uid://5vdgtv4ehp4r" path="res://pieces/chit/8chit.tres" id="8_psgsa"]
+[ext_resource type="Resource" uid="uid://n88lap41565f" path="res://pieces/chit/9chit.tres" id="9_sb4nf"]
+[ext_resource type="Resource" uid="uid://cjsimee8ixbvh" path="res://pieces/chit/10chit.tres" id="10_jj5n0"]
+[ext_resource type="Resource" uid="uid://r5hssys20i45" path="res://pieces/chit/11chit.tres" id="11_nqktq"]
+[ext_resource type="Resource" uid="uid://dhhmymdx5juj2" path="res://pieces/chit/12chit.tres" id="12_rsoni"]
+[ext_resource type="Script" uid="uid://cpn2hif1loeyd" path="res://pieces/hex_tile/hex_tile_data.gd" id="13_sb4nf"]
+[ext_resource type="Resource" uid="uid://bo7vkfoqobdch" path="res://pieces/hex_tile/tiles/desert.tres" id="14_jj5n0"]
+[ext_resource type="Resource" uid="uid://i0qilrtprih5" path="res://pieces/hex_tile/tiles/fields.tres" id="15_nqktq"]
+[ext_resource type="Resource" uid="uid://b8q07075vtmxe" path="res://pieces/hex_tile/tiles/forest.tres" id="16_rsoni"]
+[ext_resource type="Resource" uid="uid://i366qjfs2slv" path="res://pieces/hex_tile/tiles/pasture.tres" id="17_xf4iq"]
+[ext_resource type="Resource" uid="uid://clc3fyelt6rux" path="res://pieces/hex_tile/tiles/hills.tres" id="18_xduwi"]
+[ext_resource type="Resource" uid="uid://oxi8x07ds7da" path="res://pieces/hex_tile/tiles/mountains.tres" id="19_ie54x"]
+[ext_resource type="Texture2D" uid="uid://kujab86vchg6" path="res://temp_assets/hexa_tiles_128x128_2D.png" id="20_jj5n0"]
+[ext_resource type="PackedScene" uid="uid://ddj1l2ltroxa1" path="res://pieces/hex_tile/hex_tile.tscn" id="20_nqktq"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nqktq"]
+texture = ExtResource("20_jj5n0")
+texture_region_size = Vector2i(128, 128)
+0:0/0 = 0
+0:1/0 = 0
+0:2/0 = 0
+0:3/0 = 0
+0:4/0 = 0
+0:5/0 = 0
+0:6/0 = 0
+0:7/0 = 0
+0:8/0 = 0
+0:9/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_s30me"]
+tile_shape = 3
+tile_size = Vector2i(111, 128)
+sources/1 = SubResource("TileSetAtlasSource_nqktq")
+
+[node name="Board" type="Node2D" unique_id=1079994665]
+script = ExtResource("1_knxw1")
+chit_bag = Array[ExtResource("2_qoc4y")]([ExtResource("3_7j4k1"), ExtResource("4_61fl3"), ExtResource("4_61fl3"), ExtResource("5_plhpe"), ExtResource("5_plhpe"), ExtResource("6_itlwf"), ExtResource("6_itlwf"), ExtResource("7_kaxb0"), ExtResource("7_kaxb0"), ExtResource("8_psgsa"), ExtResource("8_psgsa"), ExtResource("9_sb4nf"), ExtResource("9_sb4nf"), ExtResource("10_jj5n0"), ExtResource("10_jj5n0"), ExtResource("11_nqktq"), ExtResource("11_nqktq"), ExtResource("12_rsoni")])
+tile_bag = Array[ExtResource("13_sb4nf")]([ExtResource("14_jj5n0"), ExtResource("15_nqktq"), ExtResource("15_nqktq"), ExtResource("15_nqktq"), ExtResource("15_nqktq"), ExtResource("16_rsoni"), ExtResource("16_rsoni"), ExtResource("16_rsoni"), ExtResource("16_rsoni"), ExtResource("17_xf4iq"), ExtResource("17_xf4iq"), ExtResource("17_xf4iq"), ExtResource("17_xf4iq"), ExtResource("18_xduwi"), ExtResource("18_xduwi"), ExtResource("18_xduwi"), ExtResource("19_ie54x"), ExtResource("19_ie54x"), ExtResource("19_ie54x")])
+hex_tile_scene = ExtResource("20_nqktq")
+
+[node name="Tilemap" type="Node2D" parent="." unique_id=1886770619]
+
+[node name="BoardTemplate" type="TileMapLayer" parent="Tilemap" unique_id=1286720156]
+unique_name_in_owner = true
+tile_map_data = PackedByteArray("AAACAAMAAQAAAAAAAAADAAEAAQAAAAAAAAADAAIAAQAAAAAAAAADAAMAAQAAAAAAAAADAAQAAQAAAAAAAAADAAUAAQAAAAAAAAAEAAEAAQAAAAAAAAAEAAIAAQAAAAAAAAAEAAMAAQAAAAAAAAAEAAQAAQAAAAAAAAAEAAUAAQAAAAAAAAAFAAEAAQAAAAAAAAAFAAIAAQAAAAAAAAAFAAMAAQAAAAAAAAAFAAQAAQAAAAAAAAAFAAUAAQAAAAAAAAAGAAIAAQAAAAAAAAAGAAMAAQAAAAAAAAAGAAQAAQAAAAAAAAA=")
+tile_set = SubResource("TileSet_s30me")
+
+[node name="BoardTiles" type="Node2D" parent="Tilemap" unique_id=1702678651]
+unique_name_in_owner = true
+
+[node name="Button" type="Button" parent="." unique_id=1994314535]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 104.0
+offset_bottom = 41.0
+text = "regenerate"
+
+[connection signal="pressed" from="Button" to="." method="generate"]

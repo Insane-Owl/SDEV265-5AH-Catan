@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://ddj1l2ltroxa1"]
+
+[ext_resource type="Script" uid="uid://dyol3xltivp82" path="res://pieces/hex_tile/hex_tile.gd" id="1_coyju"]
+[ext_resource type="Texture2D" uid="uid://kujab86vchg6" path="res://temp_assets/hexa_tiles_128x128_2D.png" id="2_txp4n"]
+[ext_resource type="Texture2D" uid="uid://bkd10qw7altok" path="res://icon.svg" id="3_n3lls"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uj2wk"]
+atlas = ExtResource("2_txp4n")
+region = Rect2(0, 0, 128, 128)
+
+[node name="HexTile" type="Node2D" unique_id=1057187505]
+script = ExtResource("1_coyju")
+
+[node name="TileSprite" type="Sprite2D" parent="." unique_id=330921795]
+texture = SubResource("AtlasTexture_uj2wk")
+
+[node name="ChitSprite" type="Sprite2D" parent="." unique_id=497858411]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("3_n3lls")

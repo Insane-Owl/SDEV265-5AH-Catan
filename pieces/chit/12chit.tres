@@ -5,6 +5,6 @@
 
 [resource]
 script = ExtResource("2_5u1gd")
-number = 11
+number = 12
 art = ExtResource("1_l7fsm")
 metadata/_custom_type_script = "uid://dkd0atcknkour"
