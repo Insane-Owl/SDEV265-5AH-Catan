@@ -6,12 +6,14 @@ extends Node2D
 @export var hex_tile_scene: PackedScene
 @export var intersection_scene: PackedScene
 @export var edge_scene: PackedScene
+@export var robber_scene: PackedScene
 @export var grid_snap_threshold: float = 2.0
 
 @onready var board_template: TileMapLayer = %BoardTemplate
 @onready var board_tiles: Node2D = %BoardTiles
 @onready var board_edges: Node2D = %BoardEdges
 @onready var board_intersections: Node2D = %BoardIntersections
+@onready var robber_container: Node2D = %RobberContainer
 
 var tiles: Array[HexTile] = []
 var intersections: Array[HexIntersection] = []
@@ -22,15 +24,26 @@ func _ready() -> void:
     generate()
 
 func generate() -> void:
-    _clear_tiles()
+    _clear_board()
     _spread_tiles()
     _spread_chits()
     _build_board_graph()
 
-func _clear_tiles() -> void:
-    tiles.clear()
-    for child: Node in board_tiles.get_children():
-        child.queue_free()
+    for tile in tiles:
+        if tile.data is DesertHexTileData:
+            place_robber(tile)
+            break
+
+func _clear_board() -> void:
+    var piece_arrays = [tiles, intersections, edges]
+
+    for array in piece_arrays:
+        array.clear()
+    
+    var containers = [board_tiles, board_edges, board_intersections, robber_container]
+    for container: Node in containers:
+        for child: Node in container.get_children():
+            child.free()
 
 func _spread_tiles() -> void:
     var shuffled_tile_bag := tile_bag.duplicate()
@@ -140,5 +153,25 @@ func _get_or_create_edge(midpoint: Vector2, a: HexIntersection, b: HexIntersecti
     edges.append(edge)
     return edge
 
-func place_robber(_tile: HexTile) -> void:
-    pass
+func place_robber(tile: HexTile) -> void:
+    # if robber doesn't exist, create it
+    if robber_container.get_child_count() == 0:
+        var robber: Robber = robber_scene.instantiate()
+        robber.position = tile.position
+        robber_container.add_child(robber)
+    # else move it
+    else:
+        var robber: Robber = robber_container.get_child(0)
+        robber.move(tile.position)
+    
+    # update tile data
+    var current_robber_tile := get_robber_tile()
+    if current_robber_tile:
+        current_robber_tile.has_robber = false
+    tile.has_robber = true
+    
+func get_robber_tile() -> HexTile:
+    for tile in tiles:
+        if tile.has_robber:
+            return tile
+    return null
