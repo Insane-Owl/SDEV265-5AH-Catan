@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ResourceHexTileData" format=3 uid="uid://i366qjfs2slv"]
+
+[ext_resource type="Texture2D" uid="uid://b4tb1csujukja" path="res://assets/art/Resource Tiles/Plain tile.png" id="1_nc5ue"]
+[ext_resource type="Resource" uid="uid://di1h7clrre8td" path="res://resources/wool.tres" id="1_om3cj"]
+[ext_resource type="Script" uid="uid://dnbbs3oxilab4" path="res://pieces/hex_tile/resource_hex_tile_data.gd" id="1_ualtf"]
+
+[resource]
+script = ExtResource("1_ualtf")
+art = ExtResource("1_nc5ue")
+resource = ExtResource("1_om3cj")
+metadata/_custom_type_script = "uid://dnbbs3oxilab4"

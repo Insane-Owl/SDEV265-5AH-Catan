@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://bxb7mlpa2l8ly"]
+
+[ext_resource type="Script" uid="uid://xficffphc25y" path="res://pieces/hex_tile/edge.gd" id="1_m4x34"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_17yn8"]
+size = Vector2(80, 30)
+
+[node name="Edge" type="Area2D" unique_id=1178865113]
+script = ExtResource("1_m4x34")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1999192600]
+shape = SubResource("RectangleShape2D_17yn8")
+debug_color = Color(0, 0.5359405, 0.97292894, 0.41960785)
+
+[node name="RoadSprite" type="Sprite2D" parent="." unique_id=1168851323]
+scale = Vector2(0.4, 0.4)

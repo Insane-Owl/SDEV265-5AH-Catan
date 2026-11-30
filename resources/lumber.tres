@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="GameResource" format=3 uid="uid://cpl4glj3exege"]
+
+[ext_resource type="Script" uid="uid://cptcnfnhc76u5" path="res://resources/base/game_resource.gd" id="1_8nxod"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_8nxod"]
+load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
+
+[resource]
+script = ExtResource("1_8nxod")
+name = "Lumber"
+icon = SubResource("CompressedTexture2D_8nxod")
+metadata/_custom_type_script = "uid://cptcnfnhc76u5"

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="ResourceHexTileData" format=3 uid="uid://clc3fyelt6rux"]
+
+[ext_resource type="Texture2D" uid="uid://cu2sc55gcjucx" path="res://assets/art/Resource Tiles/Mesa tile.png" id="1_d75jf"]
+[ext_resource type="Script" uid="uid://dnbbs3oxilab4" path="res://pieces/hex_tile/resource_hex_tile_data.gd" id="1_dqfg2"]
+[ext_resource type="Resource" uid="uid://dmgwbfklex32j" path="res://resources/brick.tres" id="1_hd45e"]
+
+[resource]
+script = ExtResource("1_dqfg2")
+art = ExtResource("1_d75jf")
+resource = ExtResource("1_hd45e")
+metadata/_custom_type_script = "uid://dnbbs3oxilab4"
