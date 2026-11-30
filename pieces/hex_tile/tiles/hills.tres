@@ -1,17 +1,11 @@
-[gd_resource type="Resource" script_class="ResourceTile" format=3 uid="uid://clc3fyelt6rux"]
+[gd_resource type="Resource" script_class="ResourceHexTileData" format=3 uid="uid://clc3fyelt6rux"]
 
+[ext_resource type="Texture2D" uid="uid://cu2sc55gcjucx" path="res://assets/art/Resource Tiles/Mesa tile.png" id="1_d75jf"]
 [ext_resource type="Script" uid="uid://dnbbs3oxilab4" path="res://pieces/hex_tile/resource_hex_tile_data.gd" id="1_dqfg2"]
 [ext_resource type="Resource" uid="uid://dmgwbfklex32j" path="res://resources/brick.tres" id="1_hd45e"]
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_d75jf"]
-load_path = "res://.godot/imported/hexa_tiles_128x128_2D.png-7855b7c3a7a1bff48070aa55b27bea5c.ctex"
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_k3nsk"]
-atlas = SubResource("CompressedTexture2D_d75jf")
-region = Rect2(0, 512, 128, 128)
-
 [resource]
 script = ExtResource("1_dqfg2")
-art = SubResource("AtlasTexture_k3nsk")
+art = ExtResource("1_d75jf")
 resource = ExtResource("1_hd45e")
 metadata/_custom_type_script = "uid://dnbbs3oxilab4"

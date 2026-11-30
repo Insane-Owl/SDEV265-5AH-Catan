@@ -1,17 +1,11 @@
-[gd_resource type="Resource" script_class="ResourceTile" format=3 uid="uid://i366qjfs2slv"]
+[gd_resource type="Resource" script_class="ResourceHexTileData" format=3 uid="uid://i366qjfs2slv"]
 
+[ext_resource type="Texture2D" uid="uid://b4tb1csujukja" path="res://assets/art/Resource Tiles/Plain tile.png" id="1_nc5ue"]
 [ext_resource type="Resource" uid="uid://di1h7clrre8td" path="res://resources/wool.tres" id="1_om3cj"]
 [ext_resource type="Script" uid="uid://dnbbs3oxilab4" path="res://pieces/hex_tile/resource_hex_tile_data.gd" id="1_ualtf"]
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nc5ue"]
-load_path = "res://.godot/imported/hexa_tiles_128x128_2D.png-7855b7c3a7a1bff48070aa55b27bea5c.ctex"
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_ngk6r"]
-atlas = SubResource("CompressedTexture2D_nc5ue")
-region = Rect2(0, 0, 128, 128)
-
 [resource]
 script = ExtResource("1_ualtf")
-art = SubResource("AtlasTexture_ngk6r")
+art = ExtResource("1_nc5ue")
 resource = ExtResource("1_om3cj")
 metadata/_custom_type_script = "uid://dnbbs3oxilab4"

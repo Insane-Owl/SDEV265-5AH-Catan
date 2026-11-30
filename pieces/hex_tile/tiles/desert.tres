@@ -1,13 +1,9 @@
-[gd_resource type="Resource" script_class="DesertTile" format=3 uid="uid://bo7vkfoqobdch"]
+[gd_resource type="Resource" script_class="DesertHexTileData" format=3 uid="uid://bo7vkfoqobdch"]
 
-[ext_resource type="Texture2D" uid="uid://kujab86vchg6" path="res://temp_assets/hexa_tiles_128x128_2D.png" id="1_pd4rb"]
+[ext_resource type="Texture2D" uid="uid://dnqll526tw0fd" path="res://assets/art/Resource Tiles/desert tile.png" id="1_pd4rb"]
 [ext_resource type="Script" uid="uid://bw2twrolmtc8h" path="res://pieces/hex_tile/desert_hex_tile_data.gd" id="2_16eaw"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_wp7yo"]
-atlas = ExtResource("1_pd4rb")
-region = Rect2(0, 1152, 128, 128)
 
 [resource]
 script = ExtResource("2_16eaw")
-art = SubResource("AtlasTexture_wp7yo")
+art = ExtResource("1_pd4rb")
 metadata/_custom_type_script = "uid://bw2twrolmtc8h"

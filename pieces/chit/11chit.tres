@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Chit" format=3 uid="uid://r5hssys20i45"]
 
-[ext_resource type="Texture2D" uid="uid://bkd10qw7altok" path="res://icon.svg" id="1_u0gj7"]
+[ext_resource type="Texture2D" uid="uid://cl3wg8cauuw43" path="res://assets/art/Number Chits/11 number chit.png" id="1_u0gj7"]
 [ext_resource type="Script" uid="uid://dkd0atcknkour" path="res://pieces/chit/base/chit.gd" id="2_oy7yo"]
 
 [resource]

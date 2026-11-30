@@ -19,43 +19,67 @@
 [ext_resource type="Resource" uid="uid://i366qjfs2slv" path="res://pieces/hex_tile/tiles/pasture.tres" id="17_xf4iq"]
 [ext_resource type="Resource" uid="uid://clc3fyelt6rux" path="res://pieces/hex_tile/tiles/hills.tres" id="18_xduwi"]
 [ext_resource type="Resource" uid="uid://oxi8x07ds7da" path="res://pieces/hex_tile/tiles/mountains.tres" id="19_ie54x"]
-[ext_resource type="Texture2D" uid="uid://kujab86vchg6" path="res://temp_assets/hexa_tiles_128x128_2D.png" id="20_jj5n0"]
 [ext_resource type="PackedScene" uid="uid://ddj1l2ltroxa1" path="res://pieces/hex_tile/hex_tile.tscn" id="20_nqktq"]
+[ext_resource type="PackedScene" uid="uid://b3g3t0urwx0il" path="res://pieces/hex_tile/intersection.tscn" id="21_ie54x"]
+[ext_resource type="Texture2D" uid="uid://bch1g720tqrmh" path="res://assets/development/template_tile.png" id="21_nqktq"]
+[ext_resource type="Script" uid="uid://dgi2vpck8ucup" path="res://managers/board/center_container.gd" id="21_rsoni"]
+[ext_resource type="Texture2D" uid="uid://c3hdqipqjriv" path="res://assets/art/Main game background/Main game scene Background.png" id="21_xf4iq"]
+[ext_resource type="PackedScene" uid="uid://bxb7mlpa2l8ly" path="res://pieces/hex_tile/edge.tscn" id="22_ohxak"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_nqktq"]
-texture = ExtResource("20_jj5n0")
-texture_region_size = Vector2i(128, 128)
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rsoni"]
+texture = ExtResource("21_nqktq")
+texture_region_size = Vector2i(236, 256)
 0:0/0 = 0
-0:1/0 = 0
-0:2/0 = 0
-0:3/0 = 0
-0:4/0 = 0
-0:5/0 = 0
-0:6/0 = 0
-0:7/0 = 0
-0:8/0 = 0
-0:9/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_s30me"]
 tile_shape = 3
-tile_size = Vector2i(111, 128)
-sources/1 = SubResource("TileSetAtlasSource_nqktq")
+tile_size = Vector2i(230, 256)
+sources/2 = SubResource("TileSetAtlasSource_rsoni")
+
+[sub_resource type="Environment" id="Environment_17yn8"]
+background_mode = 3
+adjustment_saturation = 1.25
 
 [node name="Board" type="Node2D" unique_id=1079994665]
 script = ExtResource("1_knxw1")
 chit_bag = Array[ExtResource("2_qoc4y")]([ExtResource("3_7j4k1"), ExtResource("4_61fl3"), ExtResource("4_61fl3"), ExtResource("5_plhpe"), ExtResource("5_plhpe"), ExtResource("6_itlwf"), ExtResource("6_itlwf"), ExtResource("7_kaxb0"), ExtResource("7_kaxb0"), ExtResource("8_psgsa"), ExtResource("8_psgsa"), ExtResource("9_sb4nf"), ExtResource("9_sb4nf"), ExtResource("10_jj5n0"), ExtResource("10_jj5n0"), ExtResource("11_nqktq"), ExtResource("11_nqktq"), ExtResource("12_rsoni")])
 tile_bag = Array[ExtResource("13_sb4nf")]([ExtResource("14_jj5n0"), ExtResource("15_nqktq"), ExtResource("15_nqktq"), ExtResource("15_nqktq"), ExtResource("15_nqktq"), ExtResource("16_rsoni"), ExtResource("16_rsoni"), ExtResource("16_rsoni"), ExtResource("16_rsoni"), ExtResource("17_xf4iq"), ExtResource("17_xf4iq"), ExtResource("17_xf4iq"), ExtResource("17_xf4iq"), ExtResource("18_xduwi"), ExtResource("18_xduwi"), ExtResource("18_xduwi"), ExtResource("19_ie54x"), ExtResource("19_ie54x"), ExtResource("19_ie54x")])
 hex_tile_scene = ExtResource("20_nqktq")
+intersection_scene = ExtResource("21_ie54x")
+edge_scene = ExtResource("22_ohxak")
 
-[node name="Tilemap" type="Node2D" parent="." unique_id=1886770619]
+[node name="Background" type="Sprite2D" parent="." unique_id=1761364371]
+position = Vector2(960, 540)
+texture = ExtResource("21_xf4iq")
+metadata/_edit_lock_ = true
 
-[node name="BoardTemplate" type="TileMapLayer" parent="Tilemap" unique_id=1286720156]
+[node name="CenterContainer" type="Node2D" parent="." unique_id=1886770619]
+position = Vector2(960, 540)
+scale = Vector2(0.9, 0.9)
+script = ExtResource("21_rsoni")
+
+[node name="BoardTemplate" type="TileMapLayer" parent="CenterContainer" unique_id=1286720156]
 unique_name_in_owner = true
-tile_map_data = PackedByteArray("AAACAAMAAQAAAAAAAAADAAEAAQAAAAAAAAADAAIAAQAAAAAAAAADAAMAAQAAAAAAAAADAAQAAQAAAAAAAAADAAUAAQAAAAAAAAAEAAEAAQAAAAAAAAAEAAIAAQAAAAAAAAAEAAMAAQAAAAAAAAAEAAQAAQAAAAAAAAAEAAUAAQAAAAAAAAAFAAEAAQAAAAAAAAAFAAIAAQAAAAAAAAAFAAMAAQAAAAAAAAAFAAQAAQAAAAAAAAAFAAUAAQAAAAAAAAAGAAIAAQAAAAAAAAAGAAMAAQAAAAAAAAAGAAQAAQAAAAAAAAA=")
+modulate = Color(1, 1, 1, 0.4627451)
+position = Vector2(0, 64)
+tile_map_data = PackedByteArray("AAD/////AgAAAAAAAAD+////AgAAAAAAAAD///7/AgAAAAAAAAAAAP7/AgAAAAAAAAAAAP//AgAAAAAAAAAAAAAAAgAAAAAAAAD//wAAAgAAAAAAAAD+//3/AgAAAAAAAAD///3/AgAAAAAAAAAAAP3/AgAAAAAAAAD+/wEAAgAAAAAAAAD//wEAAgAAAAAAAAAAAAEAAgAAAAAAAAABAAAAAgAAAAAAAAABAP7/AgAAAAAAAAABAP//AgAAAAAAAAD+/wAAAgAAAAAAAAD9////AgAAAAAAAAD+//7/AgAAAAAAAAA=")
 tile_set = SubResource("TileSet_s30me")
+metadata/_edit_lock_ = true
 
-[node name="BoardTiles" type="Node2D" parent="Tilemap" unique_id=1702678651]
+[node name="BoardTiles" type="Node2D" parent="CenterContainer" unique_id=1702678651]
 unique_name_in_owner = true
+position = Vector2(0, 64)
+metadata/_edit_lock_ = true
+
+[node name="BoardEdges" type="Node2D" parent="CenterContainer" unique_id=427503919]
+unique_name_in_owner = true
+position = Vector2(0, 64)
+metadata/_edit_lock_ = true
+
+[node name="BoardIntersections" type="Node2D" parent="CenterContainer" unique_id=254316981]
+unique_name_in_owner = true
+position = Vector2(0, 64)
+metadata/_edit_lock_ = true
 
 [node name="Button" type="Button" parent="." unique_id=1994314535]
 offset_left = 10.0
@@ -63,5 +87,8 @@ offset_top = 10.0
 offset_right = 104.0
 offset_bottom = 41.0
 text = "regenerate"
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2104578682]
+environment = SubResource("Environment_17yn8")
 
 [connection signal="pressed" from="Button" to="." method="generate"]
