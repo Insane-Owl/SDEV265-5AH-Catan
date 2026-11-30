@@ -21,20 +21,31 @@
 [ext_resource type="Resource" uid="uid://oxi8x07ds7da" path="res://pieces/hex_tile/tiles/mountains.tres" id="19_ie54x"]
 [ext_resource type="PackedScene" uid="uid://ddj1l2ltroxa1" path="res://pieces/hex_tile/hex_tile.tscn" id="20_nqktq"]
 [ext_resource type="PackedScene" uid="uid://b3g3t0urwx0il" path="res://pieces/hex_tile/intersection.tscn" id="21_ie54x"]
-[ext_resource type="Texture2D" uid="uid://bch1g720tqrmh" path="res://assets/development/template_tile.png" id="21_nqktq"]
 [ext_resource type="Script" uid="uid://dgi2vpck8ucup" path="res://managers/board/center_container.gd" id="21_rsoni"]
 [ext_resource type="Texture2D" uid="uid://c3hdqipqjriv" path="res://assets/art/Main game background/Main game scene Background.png" id="21_xf4iq"]
 [ext_resource type="PackedScene" uid="uid://bxb7mlpa2l8ly" path="res://pieces/hex_tile/edge.tscn" id="22_ohxak"]
+[ext_resource type="Texture2D" uid="uid://4baklklqnga7" path="res://assets/development/template_tile.png" id="26_1ej2v"]
+[ext_resource type="PackedScene" uid="uid://dkuo5yvnjwu15" path="res://pieces/robber/robber.tscn" id="26_ohxak"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_rsoni"]
-texture = ExtResource("21_nqktq")
-texture_region_size = Vector2i(236, 256)
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_01wf0"]
+texture = ExtResource("26_1ej2v")
+texture_region_size = Vector2i(234, 256)
 0:0/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_s30me"]
 tile_shape = 3
 tile_size = Vector2i(230, 256)
-sources/2 = SubResource("TileSetAtlasSource_rsoni")
+sources/1 = SubResource("TileSetAtlasSource_01wf0")
+
+[sub_resource type="GDScript" id="GDScript_a8y0q"]
+resource_name = "move_robber"
+script/source = "extends Button
+
+@export var board: Board
+
+func _on_pressed() -> void:
+    board.place_robber(board.tiles.pick_random())
+"
 
 [sub_resource type="Environment" id="Environment_17yn8"]
 background_mode = 3
@@ -47,6 +58,7 @@ tile_bag = Array[ExtResource("13_sb4nf")]([ExtResource("14_jj5n0"), ExtResource(
 hex_tile_scene = ExtResource("20_nqktq")
 intersection_scene = ExtResource("21_ie54x")
 edge_scene = ExtResource("22_ohxak")
+robber_scene = ExtResource("26_ohxak")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1761364371]
 position = Vector2(960, 540)
@@ -62,7 +74,7 @@ script = ExtResource("21_rsoni")
 unique_name_in_owner = true
 modulate = Color(1, 1, 1, 0.4627451)
 position = Vector2(0, 64)
-tile_map_data = PackedByteArray("AAD/////AgAAAAAAAAD+////AgAAAAAAAAD///7/AgAAAAAAAAAAAP7/AgAAAAAAAAAAAP//AgAAAAAAAAAAAAAAAgAAAAAAAAD//wAAAgAAAAAAAAD+//3/AgAAAAAAAAD///3/AgAAAAAAAAAAAP3/AgAAAAAAAAD+/wEAAgAAAAAAAAD//wEAAgAAAAAAAAAAAAEAAgAAAAAAAAABAAAAAgAAAAAAAAABAP7/AgAAAAAAAAABAP//AgAAAAAAAAD+/wAAAgAAAAAAAAD9////AgAAAAAAAAD+//7/AgAAAAAAAAA=")
+tile_map_data = PackedByteArray("AAAAAAAAAQAAAAAAAAD//wAAAQAAAAAAAAD+////AQAAAAAAAAD///7/AQAAAAAAAAAAAP7/AQAAAAAAAAAAAP//AQAAAAAAAAABAP7/AQAAAAAAAAD+//7/AQAAAAAAAAD+/wAAAQAAAAAAAAABAAAAAQAAAAAAAAD+/wEAAQAAAAAAAAD//wEAAQAAAAAAAAAAAAEAAQAAAAAAAAD+//3/AQAAAAAAAAD///3/AQAAAAAAAAAAAP3/AQAAAAAAAAABAP//AQAAAAAAAAD9////AQAAAAAAAAD/////AQAAAAAAAAA=")
 tile_set = SubResource("TileSet_s30me")
 metadata/_edit_lock_ = true
 
@@ -81,14 +93,29 @@ unique_name_in_owner = true
 position = Vector2(0, 64)
 metadata/_edit_lock_ = true
 
-[node name="Button" type="Button" parent="." unique_id=1994314535]
+[node name="RobberContainer" type="Node2D" parent="CenterContainer" unique_id=14778594]
+unique_name_in_owner = true
+position = Vector2(0, 64)
+metadata/_edit_lock_ = true
+
+[node name="regenerate" type="Button" parent="." unique_id=1994314535]
 offset_left = 10.0
 offset_top = 10.0
 offset_right = 104.0
 offset_bottom = 41.0
 text = "regenerate"
 
+[node name="move robber" type="Button" parent="." unique_id=1701662129 node_paths=PackedStringArray("board")]
+offset_left = 10.0
+offset_top = 53.0
+offset_right = 104.0
+offset_bottom = 84.0
+text = "move robber"
+script = SubResource("GDScript_a8y0q")
+board = NodePath("..")
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2104578682]
 environment = SubResource("Environment_17yn8")
 
-[connection signal="pressed" from="Button" to="." method="generate"]
+[connection signal="pressed" from="regenerate" to="." method="generate"]
+[connection signal="pressed" from="move robber" to="move robber" method="_on_pressed"]
