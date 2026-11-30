@@ -47,10 +47,6 @@ func _on_pressed() -> void:
     board.place_robber(board.tiles.pick_random())
 "
 
-[sub_resource type="Environment" id="Environment_17yn8"]
-background_mode = 3
-adjustment_saturation = 1.25
-
 [node name="Board" type="Node2D" unique_id=1079994665]
 script = ExtResource("1_knxw1")
 chit_bag = Array[ExtResource("2_qoc4y")]([ExtResource("3_7j4k1"), ExtResource("4_61fl3"), ExtResource("4_61fl3"), ExtResource("5_plhpe"), ExtResource("5_plhpe"), ExtResource("6_itlwf"), ExtResource("6_itlwf"), ExtResource("7_kaxb0"), ExtResource("7_kaxb0"), ExtResource("8_psgsa"), ExtResource("8_psgsa"), ExtResource("9_sb4nf"), ExtResource("9_sb4nf"), ExtResource("10_jj5n0"), ExtResource("10_jj5n0"), ExtResource("11_nqktq"), ExtResource("11_nqktq"), ExtResource("12_rsoni")])
@@ -113,9 +109,6 @@ offset_bottom = 84.0
 text = "move robber"
 script = SubResource("GDScript_a8y0q")
 board = NodePath("..")
-
-[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2104578682]
-environment = SubResource("Environment_17yn8")
 
 [connection signal="pressed" from="regenerate" to="." method="generate"]
 [connection signal="pressed" from="move robber" to="move robber" method="_on_pressed"]
