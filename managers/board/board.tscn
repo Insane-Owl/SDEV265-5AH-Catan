@@ -106,7 +106,7 @@ offset_left = 10.0
 offset_top = 53.0
 offset_right = 104.0
 offset_bottom = 84.0
-text = "move robber"
+text = "randomly move robber"
 script = SubResource("GDScript_a8y0q")
 board = NodePath("..")
 

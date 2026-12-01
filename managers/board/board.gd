@@ -26,8 +26,8 @@ func _ready() -> void:
 func generate() -> void:
     _clear_board()
     _spread_tiles()
-    _spread_chits()
     _build_board_graph()
+    _spread_chits()
 
     for tile in tiles:
         if tile.data is DesertHexTileData:
@@ -65,12 +65,13 @@ func _spread_tiles() -> void:
         board_tiles.add_child(tile)
 
 func _spread_chits() -> void:
-    var shuffled_chits_bag := chit_bag.duplicate()
-    shuffled_chits_bag.shuffle()
-
     var evenly_spread: bool = false
+    const unfair_chits: Array[int] = [6, 8]
 
     while not evenly_spread:
+        var shuffled_chits_bag := chit_bag.duplicate()
+        shuffled_chits_bag.shuffle()
+
         # spread tiles
         for tile in tiles:
             if tile.data is DesertHexTileData:
@@ -78,9 +79,17 @@ func _spread_chits() -> void:
             else:
                 tile.chit = shuffled_chits_bag.pop_front()
         
-        evenly_spread = true # changeme
-        # check that tiles are spread fairly
-        # TODO
+        # check if chits are spread evenly (no red chits next to each other)
+        evenly_spread = true
+        for tile in tiles:
+            if not evenly_spread:
+                break
+
+            if tile.chit and tile.chit.number in unfair_chits:
+                for adjacent_tile in get_adjacent_tiles(tile):
+                    if adjacent_tile.chit and adjacent_tile.chit.number in unfair_chits:
+                        evenly_spread = false
+                        break
 
 func _build_board_graph() -> void:
     var tile_size: Vector2 = Vector2(board_template.tile_set.tile_size)
@@ -175,3 +184,17 @@ func get_robber_tile() -> HexTile:
         if tile.has_robber:
             return tile
     return null
+
+func get_adjacent_tiles(tile: HexTile) -> Array[HexTile]:
+    var adjacent: Array[HexTile] = []
+
+    # intersections are the glue that hold everything together lol
+    for inter: HexIntersection in intersections: 
+        if tile not in inter.adjacent_tiles:
+            continue
+        
+        for other_tile: HexTile in inter.adjacent_tiles:
+            if other_tile != tile and other_tile not in adjacent:
+                adjacent.append(other_tile)
+    
+    return adjacent
