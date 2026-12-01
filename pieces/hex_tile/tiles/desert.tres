@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="DesertHexTileData" format=3 uid="uid://bo7vkfoqobdch"]
+
+[ext_resource type="Texture2D" uid="uid://dnqll526tw0fd" path="res://assets/art/Resource Tiles/desert tile.png" id="1_pd4rb"]
+[ext_resource type="Script" uid="uid://bw2twrolmtc8h" path="res://pieces/hex_tile/desert_hex_tile_data.gd" id="2_16eaw"]
+
+[resource]
+script = ExtResource("2_16eaw")
+art = ExtResource("1_pd4rb")
+metadata/_custom_type_script = "uid://bw2twrolmtc8h"

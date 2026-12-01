@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="GameResource" format=3 uid="uid://dmgwbfklex32j"]
+
+[ext_resource type="Script" uid="uid://cptcnfnhc76u5" path="res://resources/base/game_resource.gd" id="1_8k5a3"]
+[ext_resource type="Texture2D" uid="uid://bkd10qw7altok" path="res://icon.svg" id="1_j2wul"]
+
+[resource]
+script = ExtResource("1_8k5a3")
+name = "Brick"
+icon = ExtResource("1_j2wul")
+metadata/_custom_type_script = "uid://cptcnfnhc76u5"

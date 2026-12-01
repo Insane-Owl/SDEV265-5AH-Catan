@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://b3g3t0urwx0il"]
+
+[ext_resource type="Script" uid="uid://dfwh3e31mgv8g" path="res://pieces/hex_tile/intersection.gd" id="1_affb5"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_17yn8"]
+radius = 24.0
+
+[node name="Intersection" type="Area2D" unique_id=643112056]
+script = ExtResource("1_affb5")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1306212224]
+shape = SubResource("CircleShape2D_17yn8")
+debug_color = Color(0, 0.6491478, 0.16691318, 0.41960785)
+
+[node name="BuildingSprite" type="Sprite2D" parent="." unique_id=2011130251]
+scale = Vector2(0.2, 0.2)
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

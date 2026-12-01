@@ -1,0 +1,114 @@
+[gd_scene format=4 uid="uid://0lv80tixkuvd"]
+
+[ext_resource type="Script" uid="uid://ir4lrchumdf5" path="res://managers/board/board.gd" id="1_knxw1"]
+[ext_resource type="Script" uid="uid://dkd0atcknkour" path="res://pieces/chit/base/chit.gd" id="2_qoc4y"]
+[ext_resource type="Resource" uid="uid://deuqcfocrggc4" path="res://pieces/chit/2chit.tres" id="3_7j4k1"]
+[ext_resource type="Resource" uid="uid://cwjf1ij0h1wlc" path="res://pieces/chit/3chit.tres" id="4_61fl3"]
+[ext_resource type="Resource" uid="uid://df8tttsnl411o" path="res://pieces/chit/4chit.tres" id="5_plhpe"]
+[ext_resource type="Resource" uid="uid://bodiioknhw3ha" path="res://pieces/chit/5chit.tres" id="6_itlwf"]
+[ext_resource type="Resource" uid="uid://bjxfrd2jkt807" path="res://pieces/chit/6chit.tres" id="7_kaxb0"]
+[ext_resource type="Resource" uid="uid://5vdgtv4ehp4r" path="res://pieces/chit/8chit.tres" id="8_psgsa"]
+[ext_resource type="Resource" uid="uid://n88lap41565f" path="res://pieces/chit/9chit.tres" id="9_sb4nf"]
+[ext_resource type="Resource" uid="uid://cjsimee8ixbvh" path="res://pieces/chit/10chit.tres" id="10_jj5n0"]
+[ext_resource type="Resource" uid="uid://r5hssys20i45" path="res://pieces/chit/11chit.tres" id="11_nqktq"]
+[ext_resource type="Resource" uid="uid://dhhmymdx5juj2" path="res://pieces/chit/12chit.tres" id="12_rsoni"]
+[ext_resource type="Script" uid="uid://cpn2hif1loeyd" path="res://pieces/hex_tile/hex_tile_data.gd" id="13_sb4nf"]
+[ext_resource type="Resource" uid="uid://bo7vkfoqobdch" path="res://pieces/hex_tile/tiles/desert.tres" id="14_jj5n0"]
+[ext_resource type="Resource" uid="uid://i0qilrtprih5" path="res://pieces/hex_tile/tiles/fields.tres" id="15_nqktq"]
+[ext_resource type="Resource" uid="uid://b8q07075vtmxe" path="res://pieces/hex_tile/tiles/forest.tres" id="16_rsoni"]
+[ext_resource type="Resource" uid="uid://i366qjfs2slv" path="res://pieces/hex_tile/tiles/pasture.tres" id="17_xf4iq"]
+[ext_resource type="Resource" uid="uid://clc3fyelt6rux" path="res://pieces/hex_tile/tiles/hills.tres" id="18_xduwi"]
+[ext_resource type="Resource" uid="uid://oxi8x07ds7da" path="res://pieces/hex_tile/tiles/mountains.tres" id="19_ie54x"]
+[ext_resource type="PackedScene" uid="uid://ddj1l2ltroxa1" path="res://pieces/hex_tile/hex_tile.tscn" id="20_nqktq"]
+[ext_resource type="PackedScene" uid="uid://b3g3t0urwx0il" path="res://pieces/hex_tile/intersection.tscn" id="21_ie54x"]
+[ext_resource type="Script" uid="uid://dgi2vpck8ucup" path="res://managers/board/center_container.gd" id="21_rsoni"]
+[ext_resource type="Texture2D" uid="uid://c3hdqipqjriv" path="res://assets/art/Main game background/Main game scene Background.png" id="21_xf4iq"]
+[ext_resource type="PackedScene" uid="uid://bxb7mlpa2l8ly" path="res://pieces/hex_tile/edge.tscn" id="22_ohxak"]
+[ext_resource type="Texture2D" uid="uid://4baklklqnga7" path="res://assets/development/template_tile.png" id="26_1ej2v"]
+[ext_resource type="PackedScene" uid="uid://dkuo5yvnjwu15" path="res://pieces/robber/robber.tscn" id="26_ohxak"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_01wf0"]
+texture = ExtResource("26_1ej2v")
+texture_region_size = Vector2i(234, 256)
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_s30me"]
+tile_shape = 3
+tile_size = Vector2i(230, 256)
+sources/1 = SubResource("TileSetAtlasSource_01wf0")
+
+[sub_resource type="GDScript" id="GDScript_a8y0q"]
+resource_name = "move_robber"
+script/source = "extends Button
+
+@export var board: Board
+
+func _on_pressed() -> void:
+    board.place_robber(board.tiles.pick_random())
+"
+
+[node name="Board" type="Node2D" unique_id=1079994665]
+script = ExtResource("1_knxw1")
+chit_bag = Array[ExtResource("2_qoc4y")]([ExtResource("3_7j4k1"), ExtResource("4_61fl3"), ExtResource("4_61fl3"), ExtResource("5_plhpe"), ExtResource("5_plhpe"), ExtResource("6_itlwf"), ExtResource("6_itlwf"), ExtResource("7_kaxb0"), ExtResource("7_kaxb0"), ExtResource("8_psgsa"), ExtResource("8_psgsa"), ExtResource("9_sb4nf"), ExtResource("9_sb4nf"), ExtResource("10_jj5n0"), ExtResource("10_jj5n0"), ExtResource("11_nqktq"), ExtResource("11_nqktq"), ExtResource("12_rsoni")])
+tile_bag = Array[ExtResource("13_sb4nf")]([ExtResource("14_jj5n0"), ExtResource("15_nqktq"), ExtResource("15_nqktq"), ExtResource("15_nqktq"), ExtResource("15_nqktq"), ExtResource("16_rsoni"), ExtResource("16_rsoni"), ExtResource("16_rsoni"), ExtResource("16_rsoni"), ExtResource("17_xf4iq"), ExtResource("17_xf4iq"), ExtResource("17_xf4iq"), ExtResource("17_xf4iq"), ExtResource("18_xduwi"), ExtResource("18_xduwi"), ExtResource("18_xduwi"), ExtResource("19_ie54x"), ExtResource("19_ie54x"), ExtResource("19_ie54x")])
+hex_tile_scene = ExtResource("20_nqktq")
+intersection_scene = ExtResource("21_ie54x")
+edge_scene = ExtResource("22_ohxak")
+robber_scene = ExtResource("26_ohxak")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1761364371]
+position = Vector2(960, 540)
+texture = ExtResource("21_xf4iq")
+metadata/_edit_lock_ = true
+
+[node name="CenterContainer" type="Node2D" parent="." unique_id=1886770619]
+position = Vector2(960, 540)
+scale = Vector2(0.9, 0.9)
+script = ExtResource("21_rsoni")
+
+[node name="BoardTemplate" type="TileMapLayer" parent="CenterContainer" unique_id=1286720156]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.4627451)
+position = Vector2(0, 64)
+tile_map_data = PackedByteArray("AAAAAAAAAQAAAAAAAAD//wAAAQAAAAAAAAD+////AQAAAAAAAAD///7/AQAAAAAAAAAAAP7/AQAAAAAAAAAAAP//AQAAAAAAAAABAP7/AQAAAAAAAAD+//7/AQAAAAAAAAD+/wAAAQAAAAAAAAABAAAAAQAAAAAAAAD+/wEAAQAAAAAAAAD//wEAAQAAAAAAAAAAAAEAAQAAAAAAAAD+//3/AQAAAAAAAAD///3/AQAAAAAAAAAAAP3/AQAAAAAAAAABAP//AQAAAAAAAAD9////AQAAAAAAAAD/////AQAAAAAAAAA=")
+tile_set = SubResource("TileSet_s30me")
+metadata/_edit_lock_ = true
+
+[node name="BoardTiles" type="Node2D" parent="CenterContainer" unique_id=1702678651]
+unique_name_in_owner = true
+position = Vector2(0, 64)
+metadata/_edit_lock_ = true
+
+[node name="BoardEdges" type="Node2D" parent="CenterContainer" unique_id=427503919]
+unique_name_in_owner = true
+position = Vector2(0, 64)
+metadata/_edit_lock_ = true
+
+[node name="BoardIntersections" type="Node2D" parent="CenterContainer" unique_id=254316981]
+unique_name_in_owner = true
+position = Vector2(0, 64)
+metadata/_edit_lock_ = true
+
+[node name="RobberContainer" type="Node2D" parent="CenterContainer" unique_id=14778594]
+unique_name_in_owner = true
+position = Vector2(0, 64)
+metadata/_edit_lock_ = true
+
+[node name="regenerate" type="Button" parent="." unique_id=1994314535]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 104.0
+offset_bottom = 41.0
+text = "regenerate"
+
+[node name="move robber" type="Button" parent="." unique_id=1701662129 node_paths=PackedStringArray("board")]
+offset_left = 10.0
+offset_top = 53.0
+offset_right = 104.0
+offset_bottom = 84.0
+text = "randomly move robber"
+script = SubResource("GDScript_a8y0q")
+board = NodePath("..")
+
+[connection signal="pressed" from="regenerate" to="." method="generate"]
+[connection signal="pressed" from="move robber" to="move robber" method="_on_pressed"]

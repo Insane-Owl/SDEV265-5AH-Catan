@@ -11,5 +11,16 @@ config_version=5
 [application]
 
 config/name="Catan"
+run/main_scene="uid://0lv80tixkuvd"
 config/features=PackedStringArray("4.7")
-config/icon="res://icon.svg"
+config/icon="uid://c33fseyoni1wr"
+
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+window/stretch/mode="canvas_items"
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=2
