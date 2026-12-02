@@ -3,11 +3,14 @@ extends Node2D
 
 @export var chit_bag: Array[Chit] = []
 @export var tile_bag: Array[HexTileData] = []
+@export var grid_snap_threshold: float = 2.0
+@export_category("Scenes")
 @export var hex_tile_scene: PackedScene
 @export var intersection_scene: PackedScene
 @export var edge_scene: PackedScene
 @export var robber_scene: PackedScene
-@export var grid_snap_threshold: float = 2.0
+@export var building_scene: PackedScene
+@export var road_scene: PackedScene
 
 @onready var board_template: TileMapLayer = %BoardTemplate
 @onready var board_tiles: Node2D = %BoardTiles
@@ -198,3 +201,37 @@ func get_adjacent_tiles(tile: HexTile) -> Array[HexTile]:
                 adjacent.append(other_tile)
     
     return adjacent
+
+func create_road(edge: HexEdge, node_owner: Player) -> void:
+    if edge.road:
+        printerr("tried to assign road to a filled edge")
+        return
+
+    var road: Road = road_scene.instantiate()
+    road.owner_node = node_owner
+    edge.road = road
+
+func create_building(intersection: HexIntersection, owner_node: Player, building_data: BuildingLevelData) -> void:
+    if intersection.building:
+        printerr("tried to assign building to a filled intersection")
+        return
+    
+    var building: Building = building_scene.instantiate()
+    building.owner_node = owner_node
+    building.data = building_data
+    intersection.building = building
+
+func upgrade_building(intersection: HexIntersection, node_owner: Player, building_data: BuildingLevelData) -> void:
+    if not intersection.building:
+        printerr("tried to upgrade a non-existent building")
+        return
+    
+    if not intersection.building.owner_node == node_owner:
+        printerr("tried to upgrade a building owner by a different owner")
+        return
+    
+    if not intersection.building.data.building_level == (building_data.building_level - 1):
+        printerr("tried to non-incrementally upgrade a building")
+        return
+    
+    intersection.building.data = building_data

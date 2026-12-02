@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cx0fcp77ct8je"]
+
+[ext_resource type="Script" uid="uid://t3li5wivperx" path="res://pieces/constructs/road/road.gd" id="1_wnnop"]
+[ext_resource type="Texture2D" uid="uid://4dnfvy3wxy2l" path="res://assets/art/Roads, Settlments, Cities/Blue Road.png" id="2_nqwmy"]
+[ext_resource type="Texture2D" uid="uid://01b5i05hy8x7" path="res://assets/art/Roads, Settlments, Cities/Red Road.png" id="3_fuhnu"]
+[ext_resource type="Texture2D" uid="uid://bomjgelcoo5t1" path="res://assets/art/Roads, Settlments, Cities/Green Road.png" id="4_lbchy"]
+[ext_resource type="Texture2D" uid="uid://dnsf4gtcjojcy" path="res://assets/art/Roads, Settlments, Cities/White Road.png" id="5_bnlve"]
+
+[node name="Road" type="Node2D" unique_id=1854693547]
+script = ExtResource("1_wnnop")
+textures_by_color = Dictionary[int, Texture2D]({
+0: ExtResource("2_nqwmy"),
+1: ExtResource("3_fuhnu"),
+2: ExtResource("4_lbchy"),
+3: ExtResource("5_bnlve")
+})
+
+[node name="RoadSprite" type="Sprite2D" parent="." unique_id=771261358]
+unique_name_in_owner = true
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_nqwmy")
