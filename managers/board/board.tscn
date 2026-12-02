@@ -22,15 +22,11 @@
 [ext_resource type="PackedScene" uid="uid://ddj1l2ltroxa1" path="res://pieces/hex_tile/hex_tile.tscn" id="20_nqktq"]
 [ext_resource type="PackedScene" uid="uid://b3g3t0urwx0il" path="res://pieces/hex_tile/intersection.tscn" id="21_ie54x"]
 [ext_resource type="Script" uid="uid://dgi2vpck8ucup" path="res://managers/board/center_container.gd" id="21_rsoni"]
-[ext_resource type="Texture2D" uid="uid://c3hdqipqjriv" path="res://assets/art/Main game background/Main game scene Background.png" id="21_xf4iq"]
 [ext_resource type="PackedScene" uid="uid://bxb7mlpa2l8ly" path="res://pieces/hex_tile/edge.tscn" id="22_ohxak"]
 [ext_resource type="Texture2D" uid="uid://4baklklqnga7" path="res://assets/development/template_tile.png" id="26_1ej2v"]
 [ext_resource type="PackedScene" uid="uid://dkuo5yvnjwu15" path="res://pieces/robber/robber.tscn" id="26_ohxak"]
 [ext_resource type="PackedScene" uid="uid://ddfl363djbqkk" path="res://pieces/constructs/building/building.tscn" id="27_01wf0"]
 [ext_resource type="PackedScene" uid="uid://cx0fcp77ct8je" path="res://pieces/constructs/road/road.tscn" id="28_ty7ha"]
-[ext_resource type="PackedScene" uid="uid://dwecca566c8py" path="res://player/player.tscn" id="29_ty7ha"]
-[ext_resource type="Resource" uid="uid://143ahjituwfc" path="res://pieces/constructs/building/building_levels/settlement.tres" id="29_vy8wv"]
-[ext_resource type="Resource" uid="uid://b0a8513jc06k5" path="res://pieces/constructs/building/building_levels/city.tres" id="30_t7kae"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_01wf0"]
 texture = ExtResource("26_1ej2v")
@@ -42,79 +38,6 @@ tile_shape = 3
 tile_size = Vector2i(230, 256)
 sources/1 = SubResource("TileSetAtlasSource_01wf0")
 
-[sub_resource type="GDScript" id="GDScript_a8y0q"]
-resource_name = "move_robber"
-script/source = "extends Button
-
-@export var board: Board
-
-func _on_pressed() -> void:
-    board.place_robber(board.tiles.pick_random())
-"
-
-[sub_resource type="GDScript" id="GDScript_01wf0"]
-resource_name = "create_building"
-script/source = "extends Button
-
-@export var board: Board
-@export var player: Player
-@export var building_data: BuildingLevelData
-
-func _on_pressed() -> void:
-    var intersection: HexIntersection
-    var intersections = board.intersections.duplicate()
-    intersections.shuffle()
-    for i: HexIntersection in intersections:
-        if not i.building:
-            intersection = i
-            break
-    
-    if intersection:
-        board.create_building(intersection, player, building_data)
-"
-
-[sub_resource type="GDScript" id="GDScript_ad2il"]
-resource_name = "upgrade_building"
-script/source = "extends Button
-
-@export var board: Board
-@export var player: Player
-@export var building_data: BuildingLevelData
-
-func _on_pressed() -> void:
-    var intersection: HexIntersection
-    var intersections = board.intersections.duplicate()
-    intersections.shuffle()
-    for i: HexIntersection in intersections:
-        if i.building:
-            if i.building.data.building_level == (building_data.building_level - 1):
-                intersection = i
-                break
-    
-    if intersection:
-        board.upgrade_building(intersection, player, building_data)
-"
-
-[sub_resource type="GDScript" id="GDScript_t7kae"]
-resource_name = "create_road"
-script/source = "extends Button
-
-@export var board: Board
-@export var player: Player
-
-func _on_pressed() -> void:
-    var edge: HexEdge
-    var edges = board.edges.duplicate()
-    edges.shuffle()
-    for i: HexEdge in edges:
-        if not i.road:
-            edge = i
-            break
-    
-    if edge:
-        board.create_road(edge, player)
-"
-
 [node name="Board" type="Node2D" unique_id=1079994665]
 script = ExtResource("1_knxw1")
 chit_bag = Array[ExtResource("2_qoc4y")]([ExtResource("3_7j4k1"), ExtResource("4_61fl3"), ExtResource("4_61fl3"), ExtResource("5_plhpe"), ExtResource("5_plhpe"), ExtResource("6_itlwf"), ExtResource("6_itlwf"), ExtResource("7_kaxb0"), ExtResource("7_kaxb0"), ExtResource("8_psgsa"), ExtResource("8_psgsa"), ExtResource("9_sb4nf"), ExtResource("9_sb4nf"), ExtResource("10_jj5n0"), ExtResource("10_jj5n0"), ExtResource("11_nqktq"), ExtResource("11_nqktq"), ExtResource("12_rsoni")])
@@ -125,12 +48,6 @@ edge_scene = ExtResource("22_ohxak")
 robber_scene = ExtResource("26_ohxak")
 building_scene = ExtResource("27_01wf0")
 road_scene = ExtResource("28_ty7ha")
-
-[node name="Background" type="Sprite2D" parent="." unique_id=1761364371]
-z_index = -2
-position = Vector2(960, 540)
-texture = ExtResource("21_xf4iq")
-metadata/_edit_lock_ = true
 
 [node name="CenterContainer" type="Node2D" parent="." unique_id=1886770619]
 position = Vector2(960, 540)
@@ -164,65 +81,3 @@ metadata/_edit_lock_ = true
 unique_name_in_owner = true
 position = Vector2(0, 64)
 metadata/_edit_lock_ = true
-
-[node name="TestControls" type="CanvasLayer" parent="." unique_id=500549320]
-
-[node name="Control" type="Control" parent="TestControls" unique_id=92931535]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 221.0
-offset_bottom = 139.0
-
-[node name="MarginContainer" type="MarginContainer" parent="TestControls/Control" unique_id=305982804]
-layout_mode = 1
-offset_right = 207.0
-offset_bottom = 156.0
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 10
-
-[node name="VBoxContainer" type="VBoxContainer" parent="TestControls/Control/MarginContainer" unique_id=417338396]
-layout_mode = 2
-
-[node name="regenerate" type="Button" parent="TestControls/Control/MarginContainer/VBoxContainer" unique_id=1994314535]
-layout_mode = 2
-text = "regenerate board"
-
-[node name="move robber" type="Button" parent="TestControls/Control/MarginContainer/VBoxContainer" unique_id=1701662129 node_paths=PackedStringArray("board")]
-layout_mode = 2
-text = "randomly move robber"
-script = SubResource("GDScript_a8y0q")
-board = NodePath("../../../../..")
-
-[node name="create building" type="Button" parent="TestControls/Control/MarginContainer/VBoxContainer" unique_id=439848179 node_paths=PackedStringArray("board", "player")]
-layout_mode = 2
-text = "create building"
-script = SubResource("GDScript_01wf0")
-board = NodePath("../../../../..")
-player = NodePath("../../../../../TestPlayer")
-building_data = ExtResource("29_vy8wv")
-
-[node name="upgrade building" type="Button" parent="TestControls/Control/MarginContainer/VBoxContainer" unique_id=832463376 node_paths=PackedStringArray("board", "player")]
-layout_mode = 2
-text = "upgrade building"
-script = SubResource("GDScript_ad2il")
-board = NodePath("../../../../..")
-player = NodePath("../../../../../TestPlayer")
-building_data = ExtResource("30_t7kae")
-
-[node name="create road" type="Button" parent="TestControls/Control/MarginContainer/VBoxContainer" unique_id=423624910 node_paths=PackedStringArray("board", "player")]
-layout_mode = 2
-text = "create road"
-script = SubResource("GDScript_t7kae")
-board = NodePath("../../../../..")
-player = NodePath("../../../../../TestPlayer")
-
-[node name="TestPlayer" parent="." unique_id=1174624861 instance=ExtResource("29_ty7ha")]
-color = 1
-
-[connection signal="pressed" from="TestControls/Control/MarginContainer/VBoxContainer/regenerate" to="." method="generate"]
-[connection signal="pressed" from="TestControls/Control/MarginContainer/VBoxContainer/move robber" to="TestControls/Control/MarginContainer/VBoxContainer/move robber" method="_on_pressed"]
-[connection signal="pressed" from="TestControls/Control/MarginContainer/VBoxContainer/create building" to="TestControls/Control/MarginContainer/VBoxContainer/create building" method="_on_pressed"]
-[connection signal="pressed" from="TestControls/Control/MarginContainer/VBoxContainer/upgrade building" to="TestControls/Control/MarginContainer/VBoxContainer/upgrade building" method="_on_pressed"]
-[connection signal="pressed" from="TestControls/Control/MarginContainer/VBoxContainer/create road" to="TestControls/Control/MarginContainer/VBoxContainer/create road" method="_on_pressed"]

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Catan"
-run/main_scene="uid://0lv80tixkuvd"
+run/main_scene="uid://dh3wpr0of6ifj"
 config/features=PackedStringArray("4.7")
 config/icon="uid://c33fseyoni1wr"
 
