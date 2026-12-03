@@ -5,6 +5,18 @@
 [ext_resource type="PackedScene" uid="uid://dwecca566c8py" path="res://player/player.tscn" id="3_ohdf0"]
 [ext_resource type="Resource" uid="uid://143ahjituwfc" path="res://pieces/constructs/building/building_levels/settlement.tres" id="4_c8nn8"]
 [ext_resource type="Resource" uid="uid://b0a8513jc06k5" path="res://pieces/constructs/building/building_levels/city.tres" id="5_8ghks"]
+[ext_resource type="Texture2D" uid="uid://nyyro4ap2d6" path="res://assets/art/Main Game buttons/Main game build button.png" id="6_0ib2h"]
+[ext_resource type="Texture2D" uid="uid://2s52h2ev2rg5" path="res://assets/art/Main Game buttons/Main game build button Down.png" id="7_8dgup"]
+[ext_resource type="Texture2D" uid="uid://bluf31fg3wmah" path="res://assets/art/Main Game buttons/Main game build button Over.png" id="8_7hm2a"]
+[ext_resource type="Texture2D" uid="uid://bdvpivukg58ow" path="res://assets/art/Main Game buttons/Main game trade button.png" id="9_5kvia"]
+[ext_resource type="Texture2D" uid="uid://c5e56jjleh265" path="res://assets/art/Main Game buttons/Main game trade button Down.png" id="10_nowd2"]
+[ext_resource type="Texture2D" uid="uid://dlspj48exaxtp" path="res://assets/art/Main Game buttons/Main game trade button Over.png" id="11_iwp5b"]
+[ext_resource type="Texture2D" uid="uid://bt28tr177y2xn" path="res://assets/art/Main Game buttons/Main game end turn button.png" id="12_ubtuv"]
+[ext_resource type="Texture2D" uid="uid://cjhk5vpijmwco" path="res://assets/art/Main Game buttons/Main game end turn button Down.png" id="13_t721j"]
+[ext_resource type="Texture2D" uid="uid://bujyn1k3i3mc3" path="res://assets/art/Main Game buttons/Main game end turn button Over.png" id="14_dj3sv"]
+[ext_resource type="Texture2D" uid="uid://bhom45ynxmpua" path="res://assets/art/Main Game buttons/Main game roll dice button.png" id="15_5kvia"]
+[ext_resource type="Texture2D" uid="uid://b4j4qks24ffu7" path="res://assets/art/Main Game buttons/Main game roll dice button Down.png" id="16_nowd2"]
+[ext_resource type="Texture2D" uid="uid://cgntskptoguvr" path="res://assets/art/Main Game buttons/Main game roll dice button Over.png" id="17_iwp5b"]
 
 [sub_resource type="GDScript" id="GDScript_vhjck"]
 resource_name = "move_robber"
@@ -145,6 +157,77 @@ text = "create road"
 script = SubResource("GDScript_dmgyf")
 board = NodePath("../../../../../Board")
 player = NodePath("../../../../../Players/TestPlayer1")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1956282517]
+
+[node name="MarginContainer" type="MarginContainer" parent="UI" unique_id=967386844]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="Control" type="Control" parent="UI/MarginContainer" unique_id=629824727]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/MarginContainer/Control" unique_id=1909917796]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -400.0
+offset_top = -115.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="BuildButton" type="TextureButton" parent="UI/MarginContainer/Control/VBoxContainer" unique_id=561792547]
+custom_maximum_size = Vector2(400, 115)
+layout_mode = 2
+texture_normal = ExtResource("6_0ib2h")
+texture_pressed = ExtResource("7_8dgup")
+texture_hover = ExtResource("8_7hm2a")
+stretch_mode = 4
+
+[node name="TradeButton" type="TextureButton" parent="UI/MarginContainer/Control/VBoxContainer" unique_id=1800322347]
+custom_maximum_size = Vector2(400, 115)
+layout_mode = 2
+texture_normal = ExtResource("9_5kvia")
+texture_pressed = ExtResource("10_nowd2")
+texture_hover = ExtResource("11_iwp5b")
+stretch_mode = 4
+
+[node name="EndTurnButton" type="TextureButton" parent="UI/MarginContainer/Control/VBoxContainer" unique_id=511822466]
+custom_maximum_size = Vector2(400, 115)
+layout_mode = 2
+texture_normal = ExtResource("12_ubtuv")
+texture_pressed = ExtResource("13_t721j")
+texture_hover = ExtResource("14_dj3sv")
+stretch_mode = 4
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="UI/MarginContainer/Control" unique_id=1281286785]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -115.0
+offset_right = 400.0
+grow_vertical = 0
+
+[node name="RollDiceButton" type="TextureButton" parent="UI/MarginContainer/Control/VBoxContainer2" unique_id=1583404462]
+custom_maximum_size = Vector2(400, 115)
+layout_mode = 2
+texture_normal = ExtResource("15_5kvia")
+texture_pressed = ExtResource("16_nowd2")
+texture_hover = ExtResource("17_iwp5b")
+stretch_mode = 4
 
 [connection signal="pressed" from="TestControls/Control/MarginContainer/VBoxContainer/regenerate" to="Board" method="generate"]
 [connection signal="pressed" from="TestControls/Control/MarginContainer/VBoxContainer/move robber" to="TestControls/Control/MarginContainer/VBoxContainer/move robber" method="_on_pressed"]
