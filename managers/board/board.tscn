@@ -64,20 +64,15 @@ metadata/_edit_lock_ = true
 
 [node name="BoardTiles" type="Node2D" parent="CenterContainer" unique_id=1702678651]
 unique_name_in_owner = true
-position = Vector2(0, 64)
 metadata/_edit_lock_ = true
 
 [node name="BoardEdges" type="Node2D" parent="CenterContainer" unique_id=427503919]
 unique_name_in_owner = true
-position = Vector2(0, 64)
 metadata/_edit_lock_ = true
 
 [node name="BoardIntersections" type="Node2D" parent="CenterContainer" unique_id=254316981]
 unique_name_in_owner = true
-position = Vector2(0, 64)
 metadata/_edit_lock_ = true
 
-[node name="RobberContainer" type="Node2D" parent="CenterContainer" unique_id=14778594]
+[node name="Robber" parent="CenterContainer" unique_id=774024499 instance=ExtResource("26_ohxak")]
 unique_name_in_owner = true
-position = Vector2(0, 64)
-metadata/_edit_lock_ = true

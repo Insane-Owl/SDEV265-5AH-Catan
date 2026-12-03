@@ -16,7 +16,7 @@ extends Node2D
 @onready var board_tiles: Node2D = %BoardTiles
 @onready var board_edges: Node2D = %BoardEdges
 @onready var board_intersections: Node2D = %BoardIntersections
-@onready var robber_container: Node2D = %RobberContainer
+@onready var robber: Robber = %Robber
 
 var tiles: Array[HexTile] = []
 var intersections: Array[HexIntersection] = []
@@ -34,7 +34,7 @@ func generate() -> void:
 
     for tile in tiles:
         if tile.data is DesertHexTileData:
-            place_robber(tile)
+            place_robber(tile, true)
             break
 
 func _clear_board() -> void:
@@ -43,10 +43,12 @@ func _clear_board() -> void:
     for array in piece_arrays:
         array.clear()
     
-    var containers = [board_tiles, board_edges, board_intersections, robber_container]
+    var containers = [board_tiles, board_edges, board_intersections]
     for container: Node in containers:
         for child: Node in container.get_children():
             child.free()
+    
+    robber.current_tile = null
 
 func _spread_tiles() -> void:
     var shuffled_tile_bag := tile_bag.duplicate()
@@ -64,7 +66,7 @@ func _spread_tiles() -> void:
         var tile: HexTile = hex_tile_scene.instantiate()
         tile.data = tile_data
         tiles.append(tile)
-        tile.position = board_template.map_to_local(cell_coord)
+        tile.position = board_template.map_to_local(cell_coord) + board_template.position # add template position to match the offset
         board_tiles.add_child(tile)
 
 func _spread_chits() -> void:
@@ -165,22 +167,13 @@ func _get_or_create_edge(midpoint: Vector2, a: HexIntersection, b: HexIntersecti
     edges.append(edge)
     return edge
 
-func place_robber(tile: HexTile) -> void:
-    # if robber doesn't exist, create it
-    if robber_container.get_child_count() == 0:
-        var robber: Robber = robber_scene.instantiate()
-        robber.position = tile.position
-        robber_container.add_child(robber)
-    # else move it
-    else:
-        var robber: Robber = robber_container.get_child(0)
-        robber.move(tile.position)
-    
-    # update tile data
-    var current_robber_tile := get_robber_tile()
-    if current_robber_tile:
-        current_robber_tile.has_robber = false
-    tile.has_robber = true
+func place_robber(tile: HexTile, instant: bool = false) -> void:
+        robber.current_tile = tile
+
+        if instant:
+            robber.position = tile.position
+        else:
+            robber.move(tile.position)
     
 func get_robber_tile() -> HexTile:
     for tile in tiles:
@@ -240,7 +233,7 @@ func get_matching_tiles(chit_number) -> Array[HexTile]:
     var matching_tiles: Array[HexTile] = []
 
     for tile in tiles:
-        if (tile.chit.number == chit_number) and not (tile.has_robber):
+        if (tile.chit.number == chit_number) and not (robber.current_tile == tile):
             matching_tiles.append(tile)
     
     return matching_tiles
