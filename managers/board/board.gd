@@ -235,3 +235,12 @@ func upgrade_building(intersection: HexIntersection, node_owner: Player, buildin
         return
     
     intersection.building.data = building_data
+
+func get_matching_tiles(chit_number) -> Array[HexTile]:
+    var matching_tiles: Array[HexTile] = []
+
+    for tile in tiles:
+        if (tile.chit.number == chit_number) and not (tile.has_robber):
+            matching_tiles.append(tile)
+    
+    return matching_tiles
