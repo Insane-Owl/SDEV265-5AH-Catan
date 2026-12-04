@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://c0uorj5krjotd"]
+
+[ext_resource type="Script" uid="uid://xy6kygmwwse3" path="res://UI/dice_visuals.gd" id="1_jsuku"]
+[ext_resource type="Texture2D" uid="uid://rlky6uoevm3f" path="res://assets/art/Game dice/Right Die 5.png" id="2_2rghx"]
+[ext_resource type="PackedScene" uid="uid://cokklqxf3ekkj" path="res://UI/visual_die.tscn" id="2_mdphm"]
+[ext_resource type="Texture2D" uid="uid://bn653v7j1e3el" path="res://assets/art/Game dice/Left Die 3.png" id="3_prp0c"]
+[ext_resource type="Texture2D" uid="uid://d212d0prc552b" path="res://assets/art/Game dice/Right Die 1.png" id="3_x0w6r"]
+[ext_resource type="Texture2D" uid="uid://cdc6cevndgvm2" path="res://assets/art/Game dice/Right Die 2.png" id="4_l267s"]
+[ext_resource type="Texture2D" uid="uid://dtyaolbsqhofb" path="res://assets/art/Game dice/Right Die 3.png" id="5_rhifg"]
+[ext_resource type="Texture2D" uid="uid://d3borl56j43n4" path="res://assets/art/Game dice/Right Die 4.png" id="6_tqvvo"]
+[ext_resource type="Texture2D" uid="uid://sh15534k10s7" path="res://assets/art/Game dice/Right Die 6.png" id="8_qq6ym"]
+[ext_resource type="Texture2D" uid="uid://c5gcqgafg1b3n" path="res://assets/art/Game dice/Left Die 1.png" id="9_vytat"]
+[ext_resource type="Texture2D" uid="uid://g48tkabjaowe" path="res://assets/art/Game dice/Left Die 2.png" id="10_r6cxt"]
+[ext_resource type="Texture2D" uid="uid://lhlnnq4600wu" path="res://assets/art/Game dice/Left Die 4.png" id="12_bmhem"]
+[ext_resource type="Texture2D" uid="uid://cwbcl2486v28p" path="res://assets/art/Game dice/Left Die 5.png" id="13_txdq3"]
+[ext_resource type="Texture2D" uid="uid://bjlqf1dxbequt" path="res://assets/art/Game dice/Left Die 6.png" id="14_y0avs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_17yn8"]
+size = Vector2(200, 100)
+
+[sub_resource type="Curve2D" id="Curve2D_bq0jf"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -350, -200, 0, 0, 0, 0, -350, 375, 0, 0, 0, 0, 238, 375)
+}
+point_count = 3
+
+[node name="DiceVisuals" type="Node2D" unique_id=2100794946]
+script = ExtResource("1_jsuku")
+
+[node name="SettleArea" type="Area2D" parent="." unique_id=1293973225]
+
+[node name="SettleAreaShape" type="CollisionShape2D" parent="SettleArea" unique_id=1936517318]
+unique_name_in_owner = true
+shape = SubResource("RectangleShape2D_17yn8")
+
+[node name="SpawnPath" type="Path2D" parent="." unique_id=1635110282]
+unique_name_in_owner = true
+curve = SubResource("Curve2D_bq0jf")
+
+[node name="Dice" type="Node2D" parent="." unique_id=1467390151]
+
+[node name="YellowDie" parent="Dice" unique_id=905681998 instance=ExtResource("2_mdphm")]
+unique_name_in_owner = true
+visible = false
+textures = Dictionary[int, Texture2D]({
+1: ExtResource("3_x0w6r"),
+2: ExtResource("4_l267s"),
+3: ExtResource("5_rhifg"),
+4: ExtResource("6_tqvvo"),
+5: ExtResource("2_2rghx"),
+6: ExtResource("8_qq6ym")
+})
+
+[node name="RedDie" parent="Dice" unique_id=752979234 instance=ExtResource("2_mdphm")]
+unique_name_in_owner = true
+visible = false
+textures = Dictionary[int, Texture2D]({
+1: ExtResource("9_vytat"),
+2: ExtResource("10_r6cxt"),
+3: ExtResource("3_prp0c"),
+4: ExtResource("12_bmhem"),
+5: ExtResource("13_txdq3"),
+6: ExtResource("14_y0avs")
+})

@@ -7,3 +7,4 @@ extends Construct
 func _on_owner_set() -> void:
     if owner_node:
         %RoadSprite.texture = textures_by_color[owner_node.color]
+        %BuildParticles.trigger()

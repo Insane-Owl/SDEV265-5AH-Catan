@@ -5,6 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://01b5i05hy8x7" path="res://assets/art/Roads, Settlments, Cities/Red Road.png" id="3_fuhnu"]
 [ext_resource type="Texture2D" uid="uid://bomjgelcoo5t1" path="res://assets/art/Roads, Settlments, Cities/Green Road.png" id="4_lbchy"]
 [ext_resource type="Texture2D" uid="uid://dnsf4gtcjojcy" path="res://assets/art/Roads, Settlments, Cities/White Road.png" id="5_bnlve"]
+[ext_resource type="PackedScene" uid="uid://clymiusikw11m" path="res://pieces/constructs/build_particles.tscn" id="6_fuhnu"]
 
 [node name="Road" type="Node2D" unique_id=1854693547]
 script = ExtResource("1_wnnop")
@@ -19,3 +20,6 @@ textures_by_color = Dictionary[int, Texture2D]({
 unique_name_in_owner = true
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("2_nqwmy")
+
+[node name="BuildParticles" parent="." unique_id=942490524 instance=ExtResource("6_fuhnu")]
+unique_name_in_owner = true

@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://dema4qlk40kcp"]
+
+[ext_resource type="Texture2D" uid="uid://dxe040sdnl3fh" path="res://assets/art/Resource cards/Resource card Brick.png" id="1_j1joc"]
+
+[node name="ResourceCard" type="TextureRect" unique_id=1352160746]
+custom_minimum_size = Vector2(250, 375)
+custom_maximum_size = Vector2(250, 375)
+offset_right = 250.0
+offset_bottom = 375.0
+texture = ExtResource("1_j1joc")
+expand_mode = 1
+stretch_mode = 4
