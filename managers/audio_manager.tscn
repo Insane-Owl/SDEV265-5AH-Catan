@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cjk8obsem6t71"]
+
+[ext_resource type="AudioStream" uid="uid://b7s0d2ejq3ujw" path="res://assets/audio/harvest_season.mp3" id="1_1k0gc"]
+[ext_resource type="AudioStream" uid="uid://blnruh5hv74et" path="res://assets/audio/ocean_waves.mp3" id="2_o384a"]
+
+[node name="AudioManager" type="Node" unique_id=1980639671]
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="." unique_id=928123270]
+stream = ExtResource("1_1k0gc")
+volume_db = -7.0
+autoplay = true
+
+[node name="OceanAmbience" type="AudioStreamPlayer" parent="." unique_id=1295036779]
+stream = ExtResource("2_o384a")
+volume_db = -5.0
+autoplay = true
