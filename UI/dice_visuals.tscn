@@ -14,6 +14,15 @@
 [ext_resource type="Texture2D" uid="uid://lhlnnq4600wu" path="res://assets/art/Game dice/Left Die 4.png" id="12_bmhem"]
 [ext_resource type="Texture2D" uid="uid://cwbcl2486v28p" path="res://assets/art/Game dice/Left Die 5.png" id="13_txdq3"]
 [ext_resource type="Texture2D" uid="uid://bjlqf1dxbequt" path="res://assets/art/Game dice/Left Die 6.png" id="14_y0avs"]
+[ext_resource type="PackedScene" uid="uid://cholpefoxp1xq" path="res://UI/texture_label.tscn" id="15_l267s"]
+[ext_resource type="Texture2D" uid="uid://bkd10qw7altok" path="res://icon.svg" id="16_rhifg"]
+[ext_resource type="Texture2D" uid="uid://d3h7kfuvdory5" path="res://assets/art/Number Chits/2 number chit.png" id="17_txdq3"]
+[ext_resource type="Texture2D" uid="uid://des5hj0yjpmhe" path="res://assets/art/Number Chits/3 number chit.png" id="18_y0avs"]
+[ext_resource type="Texture2D" uid="uid://q6f1gh81tp0q" path="res://assets/art/Number Chits/4 number chit.png" id="19_412yl"]
+[ext_resource type="Texture2D" uid="uid://xc4s61i5j2am" path="res://assets/art/Number Chits/5 number chit.png" id="20_hwrxf"]
+[ext_resource type="Texture2D" uid="uid://co1baponpfrr6" path="res://assets/art/Number Chits/6 number chit.png" id="21_25nlh"]
+[ext_resource type="Texture2D" uid="uid://n0l1yjawdevj" path="res://assets/art/Number Chits/8 number chit.png" id="22_ih2wl"]
+[ext_resource type="Texture2D" uid="uid://6rtwixalfwna" path="res://assets/art/Number Chits/9 number chit.png" id="23_fp1sw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_17yn8"]
 size = Vector2(200, 100)
@@ -62,3 +71,23 @@ textures = Dictionary[int, Texture2D]({
 5: ExtResource("13_txdq3"),
 6: ExtResource("14_y0avs")
 })
+
+[node name="NumLabelContainer" type="Node2D" parent="." unique_id=1176810932]
+unique_name_in_owner = true
+position = Vector2(200, 0)
+
+[node name="TextureLabel" parent="NumLabelContainer" unique_id=1890405701 instance=ExtResource("15_l267s")]
+unique_name_in_owner = true
+characters = Dictionary[String, Texture2D]({
+"0": ExtResource("16_rhifg"),
+"1": ExtResource("16_rhifg"),
+"2": ExtResource("17_txdq3"),
+"3": ExtResource("18_y0avs"),
+"4": ExtResource("19_412yl"),
+"5": ExtResource("20_hwrxf"),
+"6": ExtResource("21_25nlh"),
+"7": ExtResource("16_rhifg"),
+"8": ExtResource("22_ih2wl"),
+"9": ExtResource("23_fp1sw")
+})
+text_size = 48.0

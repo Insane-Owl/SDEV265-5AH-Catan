@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cholpefoxp1xq"]
+
+[ext_resource type="Script" uid="uid://dge65ynxm31sw" path="res://UI/texture_label.gd" id="1_c2htt"]
+
+[node name="TextureLabel" type="Control" unique_id=1890405701]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_c2htt")
+
+[node name="CharContainer" type="HBoxContainer" parent="." unique_id=1707767128]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -38.0
+offset_top = -20.0
+offset_right = 38.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 0

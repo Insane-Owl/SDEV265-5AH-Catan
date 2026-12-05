@@ -104,7 +104,8 @@ script/source = "extends TextureButton
 @export var dice_visuals: DiceVisuals
 
 func _on_pressed() -> void:
-    dice_visuals.show_roll([3, 2])
+    await dice_visuals.reset()
+    dice_visuals.show_roll([5, 6])
 "
 
 [node name="Game" type="Node2D" unique_id=2042156156]
@@ -313,4 +314,5 @@ offset_right = -422.0
 [connection signal="pressed" from="TestControls/Control/MarginContainer/VBoxContainer/create road" to="TestControls/Control/MarginContainer/VBoxContainer/create road" method="_on_pressed"]
 [connection signal="pressed" from="UI/MarginContainer/Control/VBoxContainer2/RollDiceButton" to="UI/MarginContainer/Control/VBoxContainer2/RollDiceButton" method="_on_pressed"]
 
+[editable path="UI/DiceVisuals"]
 [editable path="UI/DeckContainer"]
