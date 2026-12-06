@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="BuildingLevelData" format=3 uid="uid://b0a8513jc06k5"]
+
+[ext_resource type="Script" uid="uid://dl1suw5bsq4jn" path="res://pieces/constructs/building/building_level_data.gd" id="1_1v321"]
+[ext_resource type="Texture2D" uid="uid://f8kfhl82wq08" path="res://assets/art/Roads, Settlments, Cities/Blue Citie.png" id="2_rmaxn"]
+[ext_resource type="Texture2D" uid="uid://d0cclq36gtpna" path="res://assets/art/Roads, Settlments, Cities/Red Citie.png" id="3_xobpf"]
+[ext_resource type="Texture2D" uid="uid://cnoj31snrw1fd" path="res://assets/art/Roads, Settlments, Cities/Green Citie.png" id="4_6wkdy"]
+[ext_resource type="Texture2D" uid="uid://df56jmdqa40f6" path="res://assets/art/Roads, Settlments, Cities/White Citie.png" id="5_2a3pb"]
+
+[resource]
+script = ExtResource("1_1v321")
+building_level = 2
+victory_points = 2
+textures_by_color = Dictionary[int, Texture2D]({
+0: ExtResource("2_rmaxn"),
+1: ExtResource("3_xobpf"),
+2: ExtResource("4_6wkdy"),
+3: ExtResource("5_2a3pb")
+})
+metadata/_custom_type_script = "uid://dl1suw5bsq4jn"

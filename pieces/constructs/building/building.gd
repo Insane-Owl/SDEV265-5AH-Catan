@@ -1,0 +1,14 @@
+class_name Building
+extends Construct
+
+@export var data: BuildingLevelData:
+    set(value):
+        data = value
+        _refresh_visuals()
+
+func _on_owner_set() -> void:
+    _refresh_visuals()
+
+func _refresh_visuals() -> void:
+    if data and owner_node:
+        %BuildingSprite.texture = data.textures_by_color[owner_node.color]

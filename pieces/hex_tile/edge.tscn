@@ -12,5 +12,5 @@ script = ExtResource("1_m4x34")
 shape = SubResource("RectangleShape2D_17yn8")
 debug_color = Color(0, 0.5359405, 0.97292894, 0.41960785)
 
-[node name="RoadSprite" type="Sprite2D" parent="." unique_id=1168851323]
-scale = Vector2(0.4, 0.4)
+[node name="RoadContainer" type="Node2D" parent="." unique_id=1803384951]
+unique_name_in_owner = true

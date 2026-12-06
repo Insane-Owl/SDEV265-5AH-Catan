@@ -1,7 +1,6 @@
 class_name HexTile
 extends Node2D
 
-@export var has_robber: bool = false
 @export var data: HexTileData:
     set(value):
         data = value

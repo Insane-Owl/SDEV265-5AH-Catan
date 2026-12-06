@@ -22,10 +22,11 @@
 [ext_resource type="PackedScene" uid="uid://ddj1l2ltroxa1" path="res://pieces/hex_tile/hex_tile.tscn" id="20_nqktq"]
 [ext_resource type="PackedScene" uid="uid://b3g3t0urwx0il" path="res://pieces/hex_tile/intersection.tscn" id="21_ie54x"]
 [ext_resource type="Script" uid="uid://dgi2vpck8ucup" path="res://managers/board/center_container.gd" id="21_rsoni"]
-[ext_resource type="Texture2D" uid="uid://c3hdqipqjriv" path="res://assets/art/Main game background/Main game scene Background.png" id="21_xf4iq"]
 [ext_resource type="PackedScene" uid="uid://bxb7mlpa2l8ly" path="res://pieces/hex_tile/edge.tscn" id="22_ohxak"]
 [ext_resource type="Texture2D" uid="uid://4baklklqnga7" path="res://assets/development/template_tile.png" id="26_1ej2v"]
 [ext_resource type="PackedScene" uid="uid://dkuo5yvnjwu15" path="res://pieces/robber/robber.tscn" id="26_ohxak"]
+[ext_resource type="PackedScene" uid="uid://ddfl363djbqkk" path="res://pieces/constructs/building/building.tscn" id="27_01wf0"]
+[ext_resource type="PackedScene" uid="uid://cx0fcp77ct8je" path="res://pieces/constructs/road/road.tscn" id="28_ty7ha"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_01wf0"]
 texture = ExtResource("26_1ej2v")
@@ -37,16 +38,6 @@ tile_shape = 3
 tile_size = Vector2i(230, 256)
 sources/1 = SubResource("TileSetAtlasSource_01wf0")
 
-[sub_resource type="GDScript" id="GDScript_a8y0q"]
-resource_name = "move_robber"
-script/source = "extends Button
-
-@export var board: Board
-
-func _on_pressed() -> void:
-    board.place_robber(board.tiles.pick_random())
-"
-
 [node name="Board" type="Node2D" unique_id=1079994665]
 script = ExtResource("1_knxw1")
 chit_bag = Array[ExtResource("2_qoc4y")]([ExtResource("3_7j4k1"), ExtResource("4_61fl3"), ExtResource("4_61fl3"), ExtResource("5_plhpe"), ExtResource("5_plhpe"), ExtResource("6_itlwf"), ExtResource("6_itlwf"), ExtResource("7_kaxb0"), ExtResource("7_kaxb0"), ExtResource("8_psgsa"), ExtResource("8_psgsa"), ExtResource("9_sb4nf"), ExtResource("9_sb4nf"), ExtResource("10_jj5n0"), ExtResource("10_jj5n0"), ExtResource("11_nqktq"), ExtResource("11_nqktq"), ExtResource("12_rsoni")])
@@ -55,11 +46,8 @@ hex_tile_scene = ExtResource("20_nqktq")
 intersection_scene = ExtResource("21_ie54x")
 edge_scene = ExtResource("22_ohxak")
 robber_scene = ExtResource("26_ohxak")
-
-[node name="Background" type="Sprite2D" parent="." unique_id=1761364371]
-position = Vector2(960, 540)
-texture = ExtResource("21_xf4iq")
-metadata/_edit_lock_ = true
+building_scene = ExtResource("27_01wf0")
+road_scene = ExtResource("28_ty7ha")
 
 [node name="CenterContainer" type="Node2D" parent="." unique_id=1886770619]
 position = Vector2(960, 540)
@@ -76,39 +64,15 @@ metadata/_edit_lock_ = true
 
 [node name="BoardTiles" type="Node2D" parent="CenterContainer" unique_id=1702678651]
 unique_name_in_owner = true
-position = Vector2(0, 64)
 metadata/_edit_lock_ = true
 
 [node name="BoardEdges" type="Node2D" parent="CenterContainer" unique_id=427503919]
 unique_name_in_owner = true
-position = Vector2(0, 64)
 metadata/_edit_lock_ = true
 
 [node name="BoardIntersections" type="Node2D" parent="CenterContainer" unique_id=254316981]
 unique_name_in_owner = true
-position = Vector2(0, 64)
 metadata/_edit_lock_ = true
 
-[node name="RobberContainer" type="Node2D" parent="CenterContainer" unique_id=14778594]
+[node name="Robber" parent="CenterContainer" unique_id=774024499 instance=ExtResource("26_ohxak")]
 unique_name_in_owner = true
-position = Vector2(0, 64)
-metadata/_edit_lock_ = true
-
-[node name="regenerate" type="Button" parent="." unique_id=1994314535]
-offset_left = 10.0
-offset_top = 10.0
-offset_right = 104.0
-offset_bottom = 41.0
-text = "regenerate"
-
-[node name="move robber" type="Button" parent="." unique_id=1701662129 node_paths=PackedStringArray("board")]
-offset_left = 10.0
-offset_top = 53.0
-offset_right = 104.0
-offset_bottom = 84.0
-text = "randomly move robber"
-script = SubResource("GDScript_a8y0q")
-board = NodePath("..")
-
-[connection signal="pressed" from="regenerate" to="." method="generate"]
-[connection signal="pressed" from="move robber" to="move robber" method="_on_pressed"]

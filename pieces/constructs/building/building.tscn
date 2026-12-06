@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://ddfl363djbqkk"]
+
+[ext_resource type="Script" uid="uid://c8fnkcb4te1cd" path="res://pieces/constructs/building/building.gd" id="1_v0ct7"]
+[ext_resource type="Texture2D" uid="uid://dwtrhseaqvfpp" path="res://assets/art/Roads, Settlments, Cities/Blue settlment.png" id="2_22xki"]
+
+[node name="Building" type="Node2D" unique_id=1872503231]
+script = ExtResource("1_v0ct7")
+
+[node name="BuildingSprite" type="Sprite2D" parent="." unique_id=1086969388]
+unique_name_in_owner = true
+z_index = 2
+scale = Vector2(0.24, 0.24)
+texture = ExtResource("2_22xki")

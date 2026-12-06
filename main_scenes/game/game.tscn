@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://b5w6uaikvfc3e"]
+
+[ext_resource type="Texture2D" uid="uid://c3hdqipqjriv" path="res://assets/art/Main game background/Main game scene Background.png" id="1_pt34k"]
+[ext_resource type="PackedScene" uid="uid://0lv80tixkuvd" path="res://managers/board/board.tscn" id="2_ohdf0"]
+[ext_resource type="PackedScene" uid="uid://dwecca566c8py" path="res://player/player.tscn" id="3_ohdf0"]
+[ext_resource type="Resource" uid="uid://143ahjituwfc" path="res://pieces/constructs/building/building_levels/settlement.tres" id="4_c8nn8"]
+[ext_resource type="Resource" uid="uid://b0a8513jc06k5" path="res://pieces/constructs/building/building_levels/city.tres" id="5_8ghks"]
+
+[sub_resource type="GDScript" id="GDScript_vhjck"]
+resource_name = "move_robber"
+script/source = "extends Button
+
+@export var board: Board
+
+func _on_pressed() -> void:
+    board.place_robber(board.tiles.pick_random())
+"
+
+[sub_resource type="GDScript" id="GDScript_c8nn8"]
+resource_name = "create_building"
+script/source = "extends Button
+
+@export var board: Board
+@export var player: Player
+@export var building_data: BuildingLevelData
+
+func _on_pressed() -> void:
+    var intersection: HexIntersection
+    var intersections = board.intersections.duplicate()
+    intersections.shuffle()
+    for i: HexIntersection in intersections:
+        if not i.building:
+            intersection = i
+            break
+    
+    if intersection:
+        board.create_building(intersection, player, building_data)
+"
+
+[sub_resource type="GDScript" id="GDScript_8ghks"]
+resource_name = "upgrade_building"
+script/source = "extends Button
+
+@export var board: Board
+@export var player: Player
+@export var building_data: BuildingLevelData
+
+func _on_pressed() -> void:
+    var intersection: HexIntersection
+    var intersections = board.intersections.duplicate()
+    intersections.shuffle()
+    for i: HexIntersection in intersections:
+        if i.building:
+            if i.building.data.building_level == (building_data.building_level - 1):
+                intersection = i
+                break
+    
+    if intersection:
+        board.upgrade_building(intersection, player, building_data)
+"
+
+[sub_resource type="GDScript" id="GDScript_dmgyf"]
+resource_name = "create_road"
+script/source = "extends Button
+
+@export var board: Board
+@export var player: Player
+
+func _on_pressed() -> void:
+    var edge: HexEdge
+    var edges = board.edges.duplicate()
+    edges.shuffle()
+    for i: HexEdge in edges:
+        if not i.road:
+            edge = i
+            break
+    
+    if edge:
+        board.create_road(edge, player)
+"
+
+[node name="Game" type="Node2D" unique_id=2042156156]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1933081973]
+z_index = -2
+position = Vector2(960, 540)
+texture = ExtResource("1_pt34k")
+metadata/_edit_lock_ = true
+
+[node name="Board" parent="." unique_id=1079994665 instance=ExtResource("2_ohdf0")]
+
+[node name="Players" type="Node" parent="." unique_id=1065899399]
+
+[node name="TestPlayer1" parent="Players" unique_id=1174624861 instance=ExtResource("3_ohdf0")]
+
+[node name="TestControls" type="CanvasLayer" parent="." unique_id=1629966584]
+
+[node name="Control" type="Control" parent="TestControls" unique_id=1687466713]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 221.0
+offset_bottom = 214.0
+
+[node name="MarginContainer" type="MarginContainer" parent="TestControls/Control" unique_id=1927096195]
+layout_mode = 1
+offset_right = 207.0
+offset_bottom = 156.0
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="TestControls/Control/MarginContainer" unique_id=1551370068]
+layout_mode = 2
+
+[node name="regenerate" type="Button" parent="TestControls/Control/MarginContainer/VBoxContainer" unique_id=970744473]
+layout_mode = 2
+text = "regenerate board"
+
+[node name="move robber" type="Button" parent="TestControls/Control/MarginContainer/VBoxContainer" unique_id=1775898824 node_paths=PackedStringArray("board")]
+layout_mode = 2
+text = "randomly move robber"
+script = SubResource("GDScript_vhjck")
+board = NodePath("../../../../../Board")
+
+[node name="create building" type="Button" parent="TestControls/Control/MarginContainer/VBoxContainer" unique_id=518391895 node_paths=PackedStringArray("board", "player")]
+layout_mode = 2
+text = "create building"
+script = SubResource("GDScript_c8nn8")
+board = NodePath("../../../../../Board")
+player = NodePath("../../../../../Players/TestPlayer1")
+building_data = ExtResource("4_c8nn8")
+
+[node name="upgrade building" type="Button" parent="TestControls/Control/MarginContainer/VBoxContainer" unique_id=642712653 node_paths=PackedStringArray("board", "player")]
+layout_mode = 2
+text = "upgrade building"
+script = SubResource("GDScript_8ghks")
+board = NodePath("../../../../../Board")
+player = NodePath("../../../../../Players/TestPlayer1")
+building_data = ExtResource("5_8ghks")
+
+[node name="create road" type="Button" parent="TestControls/Control/MarginContainer/VBoxContainer" unique_id=232154519 node_paths=PackedStringArray("board", "player")]
+layout_mode = 2
+text = "create road"
+script = SubResource("GDScript_dmgyf")
+board = NodePath("../../../../../Board")
+player = NodePath("../../../../../Players/TestPlayer1")
+
+[connection signal="pressed" from="TestControls/Control/MarginContainer/VBoxContainer/regenerate" to="Board" method="generate"]
+[connection signal="pressed" from="TestControls/Control/MarginContainer/VBoxContainer/move robber" to="TestControls/Control/MarginContainer/VBoxContainer/move robber" method="_on_pressed"]
+[connection signal="pressed" from="TestControls/Control/MarginContainer/VBoxContainer/create building" to="TestControls/Control/MarginContainer/VBoxContainer/create building" method="_on_pressed"]
+[connection signal="pressed" from="TestControls/Control/MarginContainer/VBoxContainer/upgrade building" to="TestControls/Control/MarginContainer/VBoxContainer/upgrade building" method="_on_pressed"]
+[connection signal="pressed" from="TestControls/Control/MarginContainer/VBoxContainer/create road" to="TestControls/Control/MarginContainer/VBoxContainer/create road" method="_on_pressed"]

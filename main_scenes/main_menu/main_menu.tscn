@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://dh3wpr0of6ifj"]
+
+[ext_resource type="Texture2D" uid="uid://b14kn1aj340u0" path="res://assets/art/Main Menu Background/Main menu scene Background.png" id="1_chnvp"]
+[ext_resource type="Script" uid="uid://dhjye3qqv0xkv" path="res://main_scenes/main_menu/main_menu.gd" id="1_jy3dc"]
+[ext_resource type="PackedScene" uid="uid://b5w6uaikvfc3e" path="res://main_scenes/game/game.tscn" id="2_i2t14"]
+[ext_resource type="Texture2D" uid="uid://d32gtqvukeqrw" path="res://assets/art/Main Menu Buttons/Menu play button.png" id="2_scvrb"]
+[ext_resource type="Texture2D" uid="uid://dvek4ivl21743" path="res://assets/art/Main Menu Buttons/Menu play button Down.png" id="3_jy3dc"]
+[ext_resource type="Texture2D" uid="uid://depwxur3yc0kn" path="res://assets/art/Main Menu Buttons/Menu play button Over.png" id="4_i2t14"]
+[ext_resource type="Texture2D" uid="uid://folk5k07yfgd" path="res://assets/art/Main Menu Buttons/Menu settings button.png" id="5_37mft"]
+[ext_resource type="BitMap" uid="uid://br8onj1osjv38" path="res://assets/art/Main Menu Buttons/Menu click mask.png" id="5_scvrb"]
+[ext_resource type="Texture2D" uid="uid://kg1y61a3wv1f" path="res://assets/art/Main Menu Buttons/Menu settings button Down.png" id="6_jg681"]
+[ext_resource type="Texture2D" uid="uid://idlmxx0o1fj8" path="res://assets/art/Main Menu Buttons/Menu settings button Over.png" id="7_h8623"]
+[ext_resource type="Texture2D" uid="uid://d138enu4g2ifc" path="res://assets/art/Main Menu Buttons/Menu quit button.png" id="8_r3g6p"]
+[ext_resource type="Texture2D" uid="uid://5dj5shq2kd40" path="res://assets/art/Main Menu Buttons/Menu quit button Down.png" id="9_l4s3f"]
+[ext_resource type="Texture2D" uid="uid://b6yggem4rnhqk" path="res://assets/art/Main Menu Buttons/Menu quit button Over.png" id="10_5fcng"]
+
+[node name="MainMenu" type="Control" unique_id=170350382]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_jy3dc")
+game_scene = ExtResource("2_i2t14")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=699963504]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_chnvp")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1603895718]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_top = 400
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer" unique_id=374633408]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/CenterContainer" unique_id=309102820]
+layout_mode = 2
+
+[node name="PlayButton" type="TextureButton" parent="MarginContainer/CenterContainer/VBoxContainer" unique_id=815777936]
+layout_mode = 2
+texture_normal = ExtResource("2_scvrb")
+texture_pressed = ExtResource("3_jy3dc")
+texture_hover = ExtResource("4_i2t14")
+texture_click_mask = ExtResource("5_scvrb")
+
+[node name="SettingsButton" type="TextureButton" parent="MarginContainer/CenterContainer/VBoxContainer" unique_id=214241238]
+layout_mode = 2
+texture_normal = ExtResource("5_37mft")
+texture_pressed = ExtResource("6_jg681")
+texture_hover = ExtResource("7_h8623")
+texture_click_mask = ExtResource("5_scvrb")
+
+[node name="QuitButton" type="TextureButton" parent="MarginContainer/CenterContainer/VBoxContainer" unique_id=413983948]
+layout_mode = 2
+texture_normal = ExtResource("8_r3g6p")
+texture_pressed = ExtResource("9_l4s3f")
+texture_hover = ExtResource("10_5fcng")
+texture_click_mask = ExtResource("5_scvrb")
+
+[connection signal="pressed" from="MarginContainer/CenterContainer/VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="MarginContainer/CenterContainer/VBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="MarginContainer/CenterContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
