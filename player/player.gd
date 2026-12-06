@@ -5,9 +5,6 @@ extends Node
 
 enum PlayerColor { BLUE, RED, GREEN, WHITE }
 
-class_name Player
-extends Node
-
 var player_id: int
 var victory_points : int = 0
 var settlements : Array = []
