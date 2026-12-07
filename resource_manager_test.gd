@@ -9,7 +9,7 @@ func _ready() -> void:
 	var player = Player.new()
 	player.player_id = 1
 	player.color = Player.PlayerColor.BLUE
-	var matching_tiles: Array[HexTile] = resource_manager.matching_tile(board.tiles, 8)
+	var matching_tiles: Array[HexTile] = resource_manager.matching_tile(board, 8)
 	if not matching_tiles.is_empty():
 		var selected_tile : HexTile = matching_tiles[0]
 		for intersection in board.intersections:
