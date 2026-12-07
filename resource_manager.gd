@@ -16,7 +16,6 @@ func distribute_resources(board: Board, total: int) -> void:
 		if tile.data is ResourceHexTileData:
 			if tile.data.resource != null:
 				var resource_name : String = tile.data.resource.name.to_lower()
-				print("Resource name: ", resource_name)
 				for intersection in board.intersections:
 					if tile in intersection.adjacent_tiles:
 						if intersection.building != null:
