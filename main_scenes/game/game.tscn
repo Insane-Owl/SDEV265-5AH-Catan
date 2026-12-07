@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://b5w6uaikvfc3e"]
 
+[ext_resource type="Script" uid="uid://luusw5v1y0hw" path="res://managers/game manager/Game_manager.gd" id="1_6dm7f"]
 [ext_resource type="Texture2D" uid="uid://c3hdqipqjriv" path="res://assets/art/Main game background/Main game scene Background.png" id="1_pt34k"]
 [ext_resource type="PackedScene" uid="uid://0lv80tixkuvd" path="res://managers/board/board.tscn" id="2_ohdf0"]
 [ext_resource type="PackedScene" uid="uid://dwecca566c8py" path="res://player/player.tscn" id="3_ohdf0"]
@@ -97,18 +98,8 @@ func _on_pressed() -> void:
         board.create_road(edge, player)
 "
 
-[sub_resource type="GDScript" id="GDScript_wc1cq"]
-resource_name = "test_roll"
-script/source = "extends TextureButton
-
-@export var dice_visuals: DiceVisuals
-
-func _on_pressed() -> void:
-    await dice_visuals.reset()
-    dice_visuals.show_roll([5, 6])
-"
-
 [node name="Game" type="Node2D" unique_id=2042156156]
+script = ExtResource("1_6dm7f")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1933081973]
 z_index = -2
@@ -241,7 +232,7 @@ offset_top = -115.0
 offset_right = 400.0
 grow_vertical = 0
 
-[node name="RollDiceButton" type="TextureButton" parent="UI/MarginContainer/Control/VBoxContainer2" unique_id=1583404462 node_paths=PackedStringArray("dice_visuals")]
+[node name="RollDiceButton" type="TextureButton" parent="UI/MarginContainer/Control/VBoxContainer2" unique_id=1583404462]
 custom_maximum_size = Vector2(400, 115)
 layout_mode = 2
 texture_normal = ExtResource("15_4q6s5")
@@ -249,8 +240,6 @@ texture_pressed = ExtResource("16_tern2")
 texture_hover = ExtResource("17_j8ktj")
 texture_click_mask = ExtResource("9_nowd2")
 stretch_mode = 4
-script = SubResource("GDScript_wc1cq")
-dice_visuals = NodePath("../../../../DiceVisuals")
 
 [node name="Control" type="Control" parent="UI" unique_id=1797917948]
 visible = false
@@ -300,6 +289,7 @@ texture = ExtResource("21_dj3sv")
 expand_mode = 3
 
 [node name="DiceVisuals" parent="UI" unique_id=2100794946 instance=ExtResource("24_yf8p6")]
+unique_name_in_owner = true
 position = Vector2(223, 836)
 
 [node name="DeckContainer" parent="UI" unique_id=124898332 instance=ExtResource("24_6dm7f")]
@@ -312,6 +302,6 @@ offset_right = -422.0
 [connection signal="pressed" from="TestControls/Control/MarginContainer/VBoxContainer/create building" to="TestControls/Control/MarginContainer/VBoxContainer/create building" method="_on_pressed"]
 [connection signal="pressed" from="TestControls/Control/MarginContainer/VBoxContainer/upgrade building" to="TestControls/Control/MarginContainer/VBoxContainer/upgrade building" method="_on_pressed"]
 [connection signal="pressed" from="TestControls/Control/MarginContainer/VBoxContainer/create road" to="TestControls/Control/MarginContainer/VBoxContainer/create road" method="_on_pressed"]
-[connection signal="pressed" from="UI/MarginContainer/Control/VBoxContainer2/RollDiceButton" to="UI/MarginContainer/Control/VBoxContainer2/RollDiceButton" method="_on_pressed"]
+[connection signal="pressed" from="UI/MarginContainer/Control/VBoxContainer2/RollDiceButton" to="." method="roll_dice"]
 
 [editable path="UI/DeckContainer"]
