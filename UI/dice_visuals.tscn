@@ -15,14 +15,16 @@
 [ext_resource type="Texture2D" uid="uid://cwbcl2486v28p" path="res://assets/art/Game dice/Left Die 5.png" id="13_txdq3"]
 [ext_resource type="Texture2D" uid="uid://bjlqf1dxbequt" path="res://assets/art/Game dice/Left Die 6.png" id="14_y0avs"]
 [ext_resource type="PackedScene" uid="uid://cholpefoxp1xq" path="res://UI/texture_label.tscn" id="15_l267s"]
-[ext_resource type="Texture2D" uid="uid://bkd10qw7altok" path="res://icon.svg" id="16_rhifg"]
-[ext_resource type="Texture2D" uid="uid://d3h7kfuvdory5" path="res://assets/art/Number Chits/2 number chit.png" id="17_txdq3"]
-[ext_resource type="Texture2D" uid="uid://des5hj0yjpmhe" path="res://assets/art/Number Chits/3 number chit.png" id="18_y0avs"]
-[ext_resource type="Texture2D" uid="uid://q6f1gh81tp0q" path="res://assets/art/Number Chits/4 number chit.png" id="19_412yl"]
-[ext_resource type="Texture2D" uid="uid://xc4s61i5j2am" path="res://assets/art/Number Chits/5 number chit.png" id="20_hwrxf"]
-[ext_resource type="Texture2D" uid="uid://co1baponpfrr6" path="res://assets/art/Number Chits/6 number chit.png" id="21_25nlh"]
-[ext_resource type="Texture2D" uid="uid://n0l1yjawdevj" path="res://assets/art/Number Chits/8 number chit.png" id="22_ih2wl"]
-[ext_resource type="Texture2D" uid="uid://6rtwixalfwna" path="res://assets/art/Number Chits/9 number chit.png" id="23_fp1sw"]
+[ext_resource type="Texture2D" uid="uid://dilk8jyvc71qs" path="res://assets/art/Numbers/Number 0.png" id="16_412yl"]
+[ext_resource type="Texture2D" uid="uid://b2j2yrj6h641w" path="res://assets/art/Numbers/Number 1.png" id="17_hwrxf"]
+[ext_resource type="Texture2D" uid="uid://ctnxy3tnwygix" path="res://assets/art/Numbers/Number 2.png" id="18_25nlh"]
+[ext_resource type="Texture2D" uid="uid://cevxasqm2n3so" path="res://assets/art/Numbers/Number 3.png" id="19_ih2wl"]
+[ext_resource type="Texture2D" uid="uid://b8cqcmxlcceyg" path="res://assets/art/Numbers/Number 4.png" id="20_fp1sw"]
+[ext_resource type="Texture2D" uid="uid://cv4trlwwnsxhm" path="res://assets/art/Numbers/Number 5.png" id="21_g6lfy"]
+[ext_resource type="Texture2D" uid="uid://bm1iycjr175qy" path="res://assets/art/Numbers/Number 6.png" id="22_lobfs"]
+[ext_resource type="Texture2D" uid="uid://i6ahucui887" path="res://assets/art/Numbers/Red 7.png" id="23_p1bo2"]
+[ext_resource type="Texture2D" uid="uid://cievqvcd8f5h4" path="res://assets/art/Numbers/Number 8.png" id="24_a224h"]
+[ext_resource type="Texture2D" uid="uid://dc81xrui0ob30" path="res://assets/art/Numbers/Number 9.png" id="25_7ynoq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_17yn8"]
 size = Vector2(200, 100)
@@ -74,20 +76,20 @@ textures = Dictionary[int, Texture2D]({
 
 [node name="NumLabelContainer" type="Node2D" parent="." unique_id=1176810932]
 unique_name_in_owner = true
-position = Vector2(200, 0)
+position = Vector2(230, 0)
 
 [node name="TextureLabel" parent="NumLabelContainer" unique_id=1890405701 instance=ExtResource("15_l267s")]
 unique_name_in_owner = true
 characters = Dictionary[String, Texture2D]({
-"0": ExtResource("16_rhifg"),
-"1": ExtResource("16_rhifg"),
-"2": ExtResource("17_txdq3"),
-"3": ExtResource("18_y0avs"),
-"4": ExtResource("19_412yl"),
-"5": ExtResource("20_hwrxf"),
-"6": ExtResource("21_25nlh"),
-"7": ExtResource("16_rhifg"),
-"8": ExtResource("22_ih2wl"),
-"9": ExtResource("23_fp1sw")
+"0": ExtResource("16_412yl"),
+"1": ExtResource("17_hwrxf"),
+"2": ExtResource("18_25nlh"),
+"3": ExtResource("19_ih2wl"),
+"4": ExtResource("20_fp1sw"),
+"5": ExtResource("21_g6lfy"),
+"6": ExtResource("22_lobfs"),
+"7": ExtResource("23_p1bo2"),
+"8": ExtResource("24_a224h"),
+"9": ExtResource("25_7ynoq")
 })
-text_size = 48.0
+text_size = 64.0
