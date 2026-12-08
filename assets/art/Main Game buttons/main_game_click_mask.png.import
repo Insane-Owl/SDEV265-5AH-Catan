@@ -1,0 +1,16 @@
+[remap]
+
+importer="bitmap"
+type="BitMap"
+uid="uid://shjyq0j6btwj"
+path="res://.godot/imported/main_game_click_mask.png-dadbb5f52b6086c311acc5ae1129d57f.res"
+
+[deps]
+
+source_file="res://assets/art/Main Game buttons/main_game_click_mask.png"
+dest_files=["res://.godot/imported/main_game_click_mask.png-dadbb5f52b6086c311acc5ae1129d57f.res"]
+
+[params]
+
+create_from=0
+threshold=0.5

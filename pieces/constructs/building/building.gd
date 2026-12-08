@@ -12,3 +12,4 @@ func _on_owner_set() -> void:
 func _refresh_visuals() -> void:
     if data and owner_node:
         %BuildingSprite.texture = data.textures_by_color[owner_node.color]
+        %BuildParticles.trigger()
