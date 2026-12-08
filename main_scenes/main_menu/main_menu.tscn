@@ -3,6 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://b14kn1aj340u0" path="res://assets/art/Main Menu Background/Main menu scene Background.png" id="1_chnvp"]
 [ext_resource type="Script" uid="uid://dhjye3qqv0xkv" path="res://main_scenes/main_menu/main_menu.gd" id="1_jy3dc"]
 [ext_resource type="PackedScene" uid="uid://b5w6uaikvfc3e" path="res://main_scenes/game/game.tscn" id="2_i2t14"]
+[ext_resource type="AudioStream" uid="uid://cdmbg46h1hkgf" path="res://assets/audio/sound_effects/buttons/button_click.mp3" id="3_37mft"]
 [ext_resource type="Texture2D" uid="uid://bvbe3vxmhmlte" path="res://assets/art/Main Menu Buttons/Play button.png" id="4_i2t14"]
 [ext_resource type="Texture2D" uid="uid://b8rqolv05a78k" path="res://assets/art/Main Menu Buttons/Play button down.png" id="5_37mft"]
 [ext_resource type="Texture2D" uid="uid://b5vssbvstee5i" path="res://assets/art/Main Menu Buttons/Play button over.png" id="6_jg681"]
@@ -23,6 +24,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_jy3dc")
 game_scene = ExtResource("2_i2t14")
+button_sound = ExtResource("3_37mft")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=699963504]
 layout_mode = 1

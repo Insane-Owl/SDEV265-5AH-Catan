@@ -6,6 +6,9 @@ extends Node2D
 @export var cast_time: float = 1.0
 @export var reset_time: float = 0.2
 @export var num_speed: float = 0.1
+@export var roll_sound: AudioStream
+@export var click_sound: AudioStream
+@export var robber_sound: AudioStream
 
 @onready var settle_area: CollisionShape2D = %SettleAreaShape
 @onready var spawn_path: Path2D = %SpawnPath
@@ -26,6 +29,9 @@ func show_roll(nums: Array[int]) -> void:
     _snap_to_roll_start(dice, spawn_points, nums)
 
     tween = create_tween()
+
+    # roll sfx
+    AudioManager.play_sfx(roll_sound)
 
     # cast dice
     for i in dice.size():
@@ -65,6 +71,11 @@ func _add_pop(die: VisualDie, total: int, die_pop: float, label_pop: float) -> v
         num_label_container.show()
         die.scale = Vector2.ONE * 0.8
         num_label_container.scale = Vector2.ONE * 0.8
+        
+        # play sfx
+        if total == 7:
+            AudioManager.play_sfx(robber_sound, 15)
+        AudioManager.play_sfx(click_sound)
     )
 
     # pop out
