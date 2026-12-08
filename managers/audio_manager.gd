@@ -48,7 +48,24 @@ func play_dice_roll() -> void:
 	
 func play_button_click() -> void:
 	play_sound(preload("res://assets/audio/sound_effects/button_click.mp3"), -8.0)
+	
+	
+	
+	
+	
+	
+	
+func play_button_hover() -> void:
+		play_sound(preload("res://assets/audio/sound_effects/button_hover.ogg"), -15.0)
 		
+func play_tile_place() -> void:
+	play_sound(preload("res://assets/audio/sound_effects/tile_place.ogg"), -12.0)
+	
+func play_chit_place() -> void:
+	play_sound(preload("res://assets/audio/sound_effects/chit_place.ogg"), -15.0)
+				
+		
+			
 	
 	
 	
