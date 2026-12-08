@@ -1,0 +1,16 @@
+[remap]
+
+importer="bitmap"
+type="BitMap"
+uid="uid://b8yhp1xwjjy83"
+path="res://.godot/imported/main_menu_click_mask.png-f742416612b8216f5e5d7e2e0b557168.res"
+
+[deps]
+
+source_file="res://assets/art/Main Menu Buttons/main_menu_click_mask.png"
+dest_files=["res://.godot/imported/main_menu_click_mask.png-f742416612b8216f5e5d7e2e0b557168.res"]
+
+[params]
+
+create_from=0
+threshold=0.5

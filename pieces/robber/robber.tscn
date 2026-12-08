@@ -45,6 +45,7 @@ script = ExtResource("1_7r14l")
 
 [node name="Visuals" type="Node2D" parent="." unique_id=437924287]
 unique_name_in_owner = true
+z_index = 5
 
 [node name="Sprite2D" type="Sprite2D" parent="Visuals" unique_id=130956948]
 scale = Vector2(0.6, 0.6)

@@ -3,16 +3,17 @@
 [ext_resource type="Texture2D" uid="uid://b14kn1aj340u0" path="res://assets/art/Main Menu Background/Main menu scene Background.png" id="1_chnvp"]
 [ext_resource type="Script" uid="uid://dhjye3qqv0xkv" path="res://main_scenes/main_menu/main_menu.gd" id="1_jy3dc"]
 [ext_resource type="PackedScene" uid="uid://b5w6uaikvfc3e" path="res://main_scenes/game/game.tscn" id="2_i2t14"]
-[ext_resource type="Texture2D" uid="uid://d32gtqvukeqrw" path="res://assets/art/Main Menu Buttons/Menu play button.png" id="2_scvrb"]
-[ext_resource type="Texture2D" uid="uid://dvek4ivl21743" path="res://assets/art/Main Menu Buttons/Menu play button Down.png" id="3_jy3dc"]
-[ext_resource type="Texture2D" uid="uid://depwxur3yc0kn" path="res://assets/art/Main Menu Buttons/Menu play button Over.png" id="4_i2t14"]
-[ext_resource type="Texture2D" uid="uid://folk5k07yfgd" path="res://assets/art/Main Menu Buttons/Menu settings button.png" id="5_37mft"]
-[ext_resource type="BitMap" uid="uid://br8onj1osjv38" path="res://assets/art/Main Menu Buttons/Menu click mask.png" id="5_scvrb"]
-[ext_resource type="Texture2D" uid="uid://kg1y61a3wv1f" path="res://assets/art/Main Menu Buttons/Menu settings button Down.png" id="6_jg681"]
-[ext_resource type="Texture2D" uid="uid://idlmxx0o1fj8" path="res://assets/art/Main Menu Buttons/Menu settings button Over.png" id="7_h8623"]
-[ext_resource type="Texture2D" uid="uid://d138enu4g2ifc" path="res://assets/art/Main Menu Buttons/Menu quit button.png" id="8_r3g6p"]
-[ext_resource type="Texture2D" uid="uid://5dj5shq2kd40" path="res://assets/art/Main Menu Buttons/Menu quit button Down.png" id="9_l4s3f"]
-[ext_resource type="Texture2D" uid="uid://b6yggem4rnhqk" path="res://assets/art/Main Menu Buttons/Menu quit button Over.png" id="10_5fcng"]
+[ext_resource type="AudioStream" uid="uid://cdmbg46h1hkgf" path="res://assets/audio/sound_effects/buttons/button_click.mp3" id="3_37mft"]
+[ext_resource type="Texture2D" uid="uid://bvbe3vxmhmlte" path="res://assets/art/Main Menu Buttons/Play button.png" id="4_i2t14"]
+[ext_resource type="Texture2D" uid="uid://b8rqolv05a78k" path="res://assets/art/Main Menu Buttons/Play button down.png" id="5_37mft"]
+[ext_resource type="Texture2D" uid="uid://b5vssbvstee5i" path="res://assets/art/Main Menu Buttons/Play button over.png" id="6_jg681"]
+[ext_resource type="BitMap" uid="uid://b8yhp1xwjjy83" path="res://assets/art/Main Menu Buttons/main_menu_click_mask.png" id="7_i2t14"]
+[ext_resource type="Texture2D" uid="uid://dpk44n2w767bf" path="res://assets/art/Main Menu Buttons/Settings button.png" id="8_h8623"]
+[ext_resource type="Texture2D" uid="uid://dgg0bu6qk5ein" path="res://assets/art/Main Menu Buttons/Settings button down.png" id="9_r3g6p"]
+[ext_resource type="Texture2D" uid="uid://cpdmub2xnqs8t" path="res://assets/art/Main Menu Buttons/Settings button over.png" id="10_l4s3f"]
+[ext_resource type="Texture2D" uid="uid://dl1r6b86j2vkf" path="res://assets/art/Main Menu Buttons/Quit button.png" id="11_5fcng"]
+[ext_resource type="Texture2D" uid="uid://dcuqwegk15bpb" path="res://assets/art/Main Menu Buttons/Quit button down.png" id="12_isob7"]
+[ext_resource type="Texture2D" uid="uid://p3qwmr4tslsi" path="res://assets/art/Main Menu Buttons/Quit button over.png" id="13_jo77p"]
 
 [node name="MainMenu" type="Control" unique_id=170350382]
 layout_mode = 3
@@ -23,6 +24,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_jy3dc")
 game_scene = ExtResource("2_i2t14")
+button_sound = ExtResource("3_37mft")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=699963504]
 layout_mode = 1
@@ -50,24 +52,24 @@ layout_mode = 2
 
 [node name="PlayButton" type="TextureButton" parent="MarginContainer/CenterContainer/VBoxContainer" unique_id=815777936]
 layout_mode = 2
-texture_normal = ExtResource("2_scvrb")
-texture_pressed = ExtResource("3_jy3dc")
-texture_hover = ExtResource("4_i2t14")
-texture_click_mask = ExtResource("5_scvrb")
+texture_normal = ExtResource("4_i2t14")
+texture_pressed = ExtResource("5_37mft")
+texture_hover = ExtResource("6_jg681")
+texture_click_mask = ExtResource("7_i2t14")
 
 [node name="SettingsButton" type="TextureButton" parent="MarginContainer/CenterContainer/VBoxContainer" unique_id=214241238]
 layout_mode = 2
-texture_normal = ExtResource("5_37mft")
-texture_pressed = ExtResource("6_jg681")
-texture_hover = ExtResource("7_h8623")
-texture_click_mask = ExtResource("5_scvrb")
+texture_normal = ExtResource("8_h8623")
+texture_pressed = ExtResource("9_r3g6p")
+texture_hover = ExtResource("10_l4s3f")
+texture_click_mask = ExtResource("7_i2t14")
 
 [node name="QuitButton" type="TextureButton" parent="MarginContainer/CenterContainer/VBoxContainer" unique_id=413983948]
 layout_mode = 2
-texture_normal = ExtResource("8_r3g6p")
-texture_pressed = ExtResource("9_l4s3f")
-texture_hover = ExtResource("10_5fcng")
-texture_click_mask = ExtResource("5_scvrb")
+texture_normal = ExtResource("11_5fcng")
+texture_pressed = ExtResource("12_isob7")
+texture_hover = ExtResource("13_jo77p")
+texture_click_mask = ExtResource("7_i2t14")
 
 [connection signal="pressed" from="MarginContainer/CenterContainer/VBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="MarginContainer/CenterContainer/VBoxContainer/SettingsButton" to="." method="_on_settings_button_pressed"]

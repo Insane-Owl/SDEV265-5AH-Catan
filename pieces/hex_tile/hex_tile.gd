@@ -14,5 +14,7 @@ extends Node2D
             $ChitSprite.texture = chit.art
         else:
             $ChitSprite.hide()
+@export var gather_click_sound: AudioStream
 
-        
+func _play_gather_click_sfx() -> void:
+    AudioManager.play_sfx(gather_click_sound)
