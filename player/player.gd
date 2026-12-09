@@ -5,38 +5,44 @@ extends Node
 
 enum PlayerColor { BLUE, RED, GREEN, WHITE }
 
+var LUMBER = preload("res://resources/lumber.tres")
+var BRICK = preload("res://resources/brick.tres")
+var GRAIN = preload("res://resources/grain.tres")
+var ORE = preload("res://resources/ore.tres")
+var WOOL = preload("res://resources/wool.tres")
+
 var player_id: int
 var victory_points : int = 0
 var settlements : Array = []
 var cities : Array = []
 var roads : Array = []
 var resources : Dictionary = {
-	"lumber": 0,
-	 "grain": 0,
-	 "wool": 0, 
-	"ore": 0, 
-	"brick": 0
+	LUMBER: 0,
+	GRAIN: 0,
+	WOOL: 0, 
+	ORE: 0, 
+	BRICK: 0
 	}
 	
-const BUILDING_COSTS: Dictionary = {
+var BUILDING_COSTS: Dictionary = {
 	"road": {
-		"lumber": 1,
-		"brick": 1
+		LUMBER: 1,
+		BRICK: 1
 	},
 	"settlement": {
-		"lumber": 1,
-		"brick": 1,
-		"wool": 1,
-		"grain": 1
+		LUMBER: 1,
+		BRICK: 1,
+		WOOL: 1,
+		GRAIN: 1
 		},
 		
 	"city": {
-		"grain": 2,
-		"ore": 3}
+		GRAIN: 2,
+		ORE: 3}
 }
 
 
-func add_resources(resource_type : String, amount: int) -> void: 
+func add_resources(resource_type : GameResource, amount: int) -> void: 
 	if resources.has(resource_type):
 		if amount > 0:
 			resources[resource_type] += amount
