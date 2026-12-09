@@ -98,8 +98,9 @@ func _on_pressed() -> void:
         board.create_road(edge, player)
 "
 
-[node name="Game" type="Node2D" unique_id=2042156156]
+[node name="Game" type="Node2D" unique_id=2042156156 node_paths=PackedStringArray("board")]
 script = ExtResource("1_6dm7f")
+board = NodePath("Board")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1933081973]
 z_index = -2
