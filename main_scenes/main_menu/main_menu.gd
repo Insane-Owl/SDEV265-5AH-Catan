@@ -16,7 +16,7 @@ func _on_quit_button_pressed() -> void:
 	get_tree().quit()
 	
 func _on_button_mouse_entered() -> void:
-	AudioManager.play_button_hover()	
+	AudioManager.play_sfx(preload("res://assets/audio/sound_effects/button_hover.ogg"), -15.0)
 	
 func _play_button_sfx() -> void:
 	AudioManager.play_sfx(button_sound)

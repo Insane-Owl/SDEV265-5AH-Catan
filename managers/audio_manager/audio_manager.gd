@@ -61,13 +61,3 @@ func _refresh_state() -> void:
 			music_tween.tween_property($BackgroundMusic, "volume_db", 3.0, 2.0)
 		AudioState.GAME:
 			music_tween.tween_property($BackgroundMusic, "volume_db", -18.0, 2.0)
-
-func play_button_hover() -> void:
-	play_sfx(preload("res://assets/audio/sound_effects/button_hover.ogg"), -15.0)
-
-func play_tile_place() -> void:
-	play_sfx(preload("res://assets/audio/sound_effects/tile_place.ogg"), -12.0)
-
-func play_chit_place() -> void:
-	play_sfx(preload("res://assets/audio/sound_effects/chit_place.ogg"), -15.0)
-			
