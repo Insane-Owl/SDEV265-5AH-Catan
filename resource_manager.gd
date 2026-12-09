@@ -15,7 +15,7 @@ func distribute_resources(board: Board, total: int) -> void:
 	for tile in matching_tiles:
 		if tile.data is ResourceHexTileData:
 			if tile.data.resource != null:
-				var resource_name : String = tile.data.resource.name.to_lower()
+				var resource : GameResource = tile.data.resource
 				for intersection in board.intersections:
 					if tile in intersection.adjacent_tiles:
 						if intersection.building != null:
@@ -23,7 +23,7 @@ func distribute_resources(board: Board, total: int) -> void:
 							if intersection.building.data != null:
 								var resource_amount : int = intersection.building.data.building_level
 								if player is Player:
-									player.add_resources(resource_name, resource_amount)
+									player.add_resources(resource, resource_amount)
 						
 					
 					
