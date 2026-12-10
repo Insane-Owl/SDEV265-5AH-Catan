@@ -5,6 +5,7 @@ extends Construct
     set(value):
         data = value
         _refresh_visuals()
+        level_changed.emit()
 
 func _on_owner_set() -> void:
     _refresh_visuals()
@@ -19,3 +20,5 @@ func _refresh_visuals() -> void:
 func play_gather_anim() -> void:
     %AnimationPlayer.stop()
     %AnimationPlayer.play("gather")
+
+signal level_changed

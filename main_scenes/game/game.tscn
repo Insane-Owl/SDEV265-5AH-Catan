@@ -53,19 +53,18 @@ script/source = "extends Button
 @export var building_data: BuildingLevelData
 
 func _on_pressed() -> void:
-    var intersection: HexIntersection
-    var intersections = board.intersections.duplicate()
-    var player = game_manager.get_current_player()
-    intersections.shuffle()
-    for i: HexIntersection in intersections:
-        if not i.building:
-            intersection = i
-            break
-    
-    if intersection:
-        board.create_building(intersection, player, building_data)
-        player.add_settlement(building_data.duplicate())
-        print(player.settlements)
+	var intersection: HexIntersection
+	var intersections = board.intersections.duplicate()
+	var player = game_manager.get_current_player()
+	intersections.shuffle()
+	for i: HexIntersection in intersections:
+		if not i.building:
+			intersection = i
+			break
+	
+	if intersection:
+		var building = board.create_building(intersection, player, building_data)
+		player.add_building(building)
 "
 
 [sub_resource type="GDScript" id="GDScript_8ghks"]
@@ -138,8 +137,9 @@ metadata/_edit_lock_ = true
 [node name="Control" type="Control" parent="TestControls" unique_id=1687466713]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 221.0
-offset_bottom = 214.0
+offset_top = 195.0
+offset_right = 216.0
+offset_bottom = 409.0
 
 [node name="MarginContainer" type="MarginContainer" parent="TestControls/Control" unique_id=1927096195]
 layout_mode = 1

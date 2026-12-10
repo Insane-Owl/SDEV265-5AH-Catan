@@ -29,8 +29,9 @@ margin = Rect2(0, 0.12, 0, 0)
 
 [node name="VictoryPointTally" type="HBoxContainer" unique_id=1146608499]
 custom_minimum_size = Vector2(0, 50)
-offset_right = 284.0
+offset_right = 323.0
 offset_bottom = 50.0
+offset_transform_enabled = true
 script = ExtResource("1_tqmpc")
 color_map = Dictionary[int, Texture2D]({
 0: ExtResource("1_qlmr8"),

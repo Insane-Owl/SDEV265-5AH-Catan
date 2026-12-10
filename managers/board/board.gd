@@ -205,7 +205,7 @@ func create_road(edge: HexEdge, node_owner: Player) -> void:
     edge.road = road
     road.owner_node = node_owner
 
-func create_building(intersection: HexIntersection, owner_node: Player, building_data: BuildingLevelData) -> void:
+func create_building(intersection: HexIntersection, owner_node: Player, building_data: BuildingLevelData) -> Building:
     if intersection.building:
         printerr("tried to assign building to a filled intersection")
         return
@@ -214,6 +214,8 @@ func create_building(intersection: HexIntersection, owner_node: Player, building
     building.owner_node = owner_node
     building.data = building_data
     intersection.building = building
+
+    return building
 
 func upgrade_building(intersection: HexIntersection, node_owner: Player, building_data: BuildingLevelData) -> void:
     if not intersection.building:
