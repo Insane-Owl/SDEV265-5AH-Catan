@@ -28,6 +28,10 @@ func _ready() -> void:
 						break
 		#board.robber.current_tile = selected_tile
 		#board.robber.move(selected_tile.position)
-		resource_manager.distribute_resources(board, 7)
-		print(player.get_inventory())
-		print(player2.get_inventory())
+		resource_manager.distribute_resources(board, 8)
+		#print(player.get_inventory())
+		#print(player2.get_inventory())
+		
+		for resource in player.get_inventory():
+			print(resource.name, ": ", player.resources[resource])
+	 

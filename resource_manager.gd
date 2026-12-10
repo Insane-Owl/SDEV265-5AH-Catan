@@ -15,7 +15,7 @@ func distribute_resources(board: Board, total: int) -> void:
     for tile in matching_tiles:
         if tile.data is ResourceHexTileData:
             if tile.data.resource != null:
-                var resource_name : String = tile.data.resource.name.to_lower()
+                var resource : GameResource = tile.data.resource
                 for intersection in board.intersections:
                     if tile in intersection.adjacent_tiles:
                         if intersection.building != null:
@@ -27,7 +27,7 @@ func distribute_resources(board: Board, total: int) -> void:
                                         tile.play_gather_anim()
                                         intersection.building.play_gather_anim()
                                         await get_tree().create_timer(0.2).timeout # add a small delay between each resource gathered so add suspense
-                                    player.add_resources(resource_name, resource_amount)
+                                    player.add_resources(resource, resource_amount)
                         
                     
                     
