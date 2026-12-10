@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://m660fy4lwujq"]
+
+[ext_resource type="Texture2D" uid="uid://cpkxtapmnvl0x" path="res://assets/art/Players/Player Blue.png" id="1_qlmr8"]
+[ext_resource type="Script" uid="uid://3ghqy0xpixff" path="res://UI/victory_point_tally.gd" id="1_tqmpc"]
+[ext_resource type="Texture2D" uid="uid://c2hlp33kglder" path="res://assets/art/Player Banner/Player 1 trimmed.png" id="2_tqmpc"]
+[ext_resource type="Texture2D" uid="uid://bdhrfef8fsjlu" path="res://assets/art/Road and Settlment placment textures/Road placment texture.png.png" id="3_ni6wc"]
+[ext_resource type="Texture2D" uid="uid://7bd7lafoj877" path="res://assets/art/Players/Player Red.png" id="3_x0rjb"]
+[ext_resource type="PackedScene" uid="uid://cholpefoxp1xq" path="res://UI/texture_label.tscn" id="4_0gpt4"]
+[ext_resource type="Texture2D" uid="uid://dlks4mi6qab78" path="res://assets/art/Players/Player Green.png" id="4_7mxfn"]
+[ext_resource type="Texture2D" uid="uid://dbga3aud5rmcn" path="res://assets/art/Players/Player White.png" id="5_di6mr"]
+[ext_resource type="Texture2D" uid="uid://dilk8jyvc71qs" path="res://assets/art/Numbers/Number 0.png" id="5_ktp18"]
+[ext_resource type="Texture2D" uid="uid://b2j2yrj6h641w" path="res://assets/art/Numbers/Number 1.png" id="6_7o5bl"]
+[ext_resource type="Texture2D" uid="uid://ctnxy3tnwygix" path="res://assets/art/Numbers/Number 2.png" id="7_jbbhr"]
+[ext_resource type="Texture2D" uid="uid://bsje5w8sxvt7i" path="res://assets/art/Player Banner/Player 2 trimmed.png" id="7_s7rfo"]
+[ext_resource type="Texture2D" uid="uid://cevxasqm2n3so" path="res://assets/art/Numbers/Number 3.png" id="8_s7rfo"]
+[ext_resource type="Texture2D" uid="uid://cnnmqwungsb0y" path="res://assets/art/Player Banner/Player 3 trimmed.png" id="8_x0rjb"]
+[ext_resource type="Texture2D" uid="uid://d4cpes3xd4u7h" path="res://assets/art/Player Banner/Player 4 trimmed.png" id="9_7mxfn"]
+[ext_resource type="Texture2D" uid="uid://b8cqcmxlcceyg" path="res://assets/art/Numbers/Number 4.png" id="9_x0rjb"]
+[ext_resource type="Texture2D" uid="uid://cv4trlwwnsxhm" path="res://assets/art/Numbers/Number 5.png" id="10_7mxfn"]
+[ext_resource type="Texture2D" uid="uid://bm1iycjr175qy" path="res://assets/art/Numbers/Number 6.png" id="11_di6mr"]
+[ext_resource type="Texture2D" uid="uid://dvp0aki6ey8hh" path="res://assets/art/Numbers/Number 7.png" id="12_g186m"]
+[ext_resource type="Texture2D" uid="uid://cievqvcd8f5h4" path="res://assets/art/Numbers/Number 8.png" id="13_pum6g"]
+[ext_resource type="Texture2D" uid="uid://dc81xrui0ob30" path="res://assets/art/Numbers/Number 9.png" id="14_r6y60"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lobfs"]
+atlas = ExtResource("3_ni6wc")
+region = Rect2(0, 16, 126.515, 96)
+margin = Rect2(0, 0.12, 0, 0)
+
+[node name="VictoryPointTally" type="HBoxContainer" unique_id=1146608499]
+custom_minimum_size = Vector2(0, 50)
+offset_right = 284.0
+offset_bottom = 50.0
+script = ExtResource("1_tqmpc")
+color_map = Dictionary[int, Texture2D]({
+0: ExtResource("1_qlmr8"),
+1: ExtResource("3_x0rjb"),
+2: ExtResource("4_7mxfn"),
+3: ExtResource("5_di6mr")
+})
+number_map = Dictionary[int, Texture2D]({
+1: ExtResource("2_tqmpc"),
+2: ExtResource("7_s7rfo"),
+3: ExtResource("8_x0rjb"),
+4: ExtResource("9_7mxfn")
+})
+
+[node name="PlayerColor" type="TextureRect" parent="." unique_id=599096627]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+texture = ExtResource("1_qlmr8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PlayerNumber" type="TextureRect" parent="." unique_id=1262619165]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(171.115, 0)
+layout_mode = 2
+texture = ExtResource("2_tqmpc")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TextureRect3" type="TextureRect" parent="." unique_id=966705581]
+self_modulate = Color(1, 1, 1, 0.6627451)
+layout_mode = 2
+size_flags_horizontal = 3
+texture = SubResource("AtlasTexture_lobfs")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TextureRect3" unique_id=129153238]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+alignment = 1
+
+[node name="PlayerVP" parent="TextureRect3/HBoxContainer" unique_id=1890405701 instance=ExtResource("4_0gpt4")]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0"
+characters = Dictionary[String, Texture2D]({
+"0": ExtResource("5_ktp18"),
+"1": ExtResource("6_7o5bl"),
+"2": ExtResource("7_jbbhr"),
+"3": ExtResource("8_s7rfo"),
+"4": ExtResource("9_x0rjb"),
+"5": ExtResource("10_7mxfn"),
+"6": ExtResource("11_di6mr"),
+"7": ExtResource("12_g186m"),
+"8": ExtResource("13_pum6g"),
+"9": ExtResource("14_r6y60")
+})
+text_size = 30.0
+character_separation = 2

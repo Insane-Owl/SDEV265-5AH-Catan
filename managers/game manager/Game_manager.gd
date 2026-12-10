@@ -1,9 +1,11 @@
 class_name GameManager
 extends Node
-var current_player : int = 1
+var current_player : int = 1:
+    set(value):
+        current_player = value
+        player_changed.emit(get_current_player())
 var game_status : String = "Start"
 var players : Array[Player] = []
-var resource_manager: ResourceManager
 var dice_roll_pending: bool = false:
     set(value):
         dice_roll_pending = value
@@ -12,14 +14,16 @@ var robber_pending : bool = false
 @export var board : Board
 @export var player_container : Node
 @export var dice_visuals : DiceVisuals
+@export var resource_manager: ResourceManager
 
 signal dice_roll_pending_changed(pending: bool)
 signal roll_phase_complete
 signal turn_ended
+signal player_created(player: Player)
+signal player_changed(player: Player)
+signal victory_points_changed(player: Player)
 
 func _ready() -> void:
-    resource_manager = ResourceManager.new()
-    add_child(resource_manager)
     start_game()
     
 func roll_dice() -> void: 
@@ -55,9 +59,7 @@ func next_turn()-> void:
         return
     if check_winner():
         return
-    current_player += 1
-    if current_player > 4:
-        current_player = 1
+    current_player = wrapi(current_player + 1, 1, 5) # wrap current player back to one once it passes 4. max is exclusive, hence 5 and not 4
     dice_roll_pending = true
     print("Current player:", current_player)
     turn_ended.emit()
@@ -74,10 +76,12 @@ func start_game():
     # create players
     for i in range (4):
         var player = Player.new()
+        player.victory_points_changed.connect(victory_points_changed.emit.bind(player)) # pass on the player's signal, binding the player to it
         player.player_id = i + 1
         player.color = Player.PlayerColor.values()[i]
         player_container.add_child(player)
         players.append(player)
+        player_created.emit(player)
     current_player = 1
     dice_roll_pending = true
     game_status = "playing"

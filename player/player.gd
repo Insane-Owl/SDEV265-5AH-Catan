@@ -12,7 +12,10 @@ var ORE = preload("res://resources/ore.tres")
 var WOOL = preload("res://resources/wool.tres")
 
 var player_id: int
-var victory_points : int = 0
+var victory_points : int = 0:
+	set(value):
+		victory_points = value
+		victory_points_changed.emit()
 var settlements : Array = []
 var cities : Array = []
 var roads : Array = []
@@ -41,6 +44,7 @@ var BUILDING_COSTS: Dictionary = {
 		ORE: 3}
 }
 
+signal victory_points_changed
 
 func add_resources(resource_type : GameResource, amount: int) -> void: 
 	if resources.has(resource_type):

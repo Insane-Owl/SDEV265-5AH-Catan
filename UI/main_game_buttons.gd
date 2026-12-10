@@ -12,6 +12,7 @@ func _on_game_roll_phase_complete() -> void:
 
 # make buttons go away
 func _on_game_turn_ended() -> void:
+    await get_tree().process_frame # so that the button click sound plays
     for btn in get_children():
         btn.disabled = true
     _animate_position(Vector2(430, 0))

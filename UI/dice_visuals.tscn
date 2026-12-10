@@ -101,6 +101,17 @@ position = Vector2(230, 0)
 
 [node name="TextureLabel" parent="NumLabelContainer" unique_id=1890405701 instance=ExtResource("15_l267s")]
 unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -13.0
+offset_top = -20.0
+offset_right = 13.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
 characters = Dictionary[String, Texture2D]({
 "0": ExtResource("16_412yl"),
 "1": ExtResource("17_hwrxf"),

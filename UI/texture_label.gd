@@ -17,7 +17,12 @@ extends Control
         text_size = maxf(value, 0.0)
         _refresh()
 
-@onready var _char_container: Node = %CharContainer
+@export var character_separation: int = 0:
+    set(value):
+        character_separation = value
+        _refresh()
+
+@onready var _char_container: HBoxContainer = %CharContainer
 
 func _ready() -> void:
     _char_container = get_node_or_null("%CharContainer")
@@ -47,6 +52,13 @@ func _refresh() -> void:
         var lbl := _char_container.get_child(i) as TextureRect
         if lbl == null:
             continue
-        lbl.custom_minimum_size = Vector2(text_size, text_size)
         var ch := text[i]
-        lbl.texture = characters.get(ch, null)
+        var texture: Texture2D = characters.get(ch, null)
+        lbl.texture = texture
+
+        if texture != null and texture.get_height() > 0:
+            var aspect_ratio: float = texture.get_size().x / texture.get_size().y
+            lbl.custom_minimum_size = Vector2(text_size * aspect_ratio, text_size)
+     
+    # update character separation
+    _char_container.add_theme_constant_override("separation", character_separation)

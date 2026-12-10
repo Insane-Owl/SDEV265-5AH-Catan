@@ -3,12 +3,16 @@
 [ext_resource type="Script" uid="uid://luusw5v1y0hw" path="res://managers/game manager/Game_manager.gd" id="1_6dm7f"]
 [ext_resource type="Texture2D" uid="uid://c3hdqipqjriv" path="res://assets/art/Main game background/Main game scene Background.png" id="1_pt34k"]
 [ext_resource type="PackedScene" uid="uid://0lv80tixkuvd" path="res://managers/board/board.tscn" id="2_ohdf0"]
+[ext_resource type="Script" uid="uid://do1wlslb1cwvy" path="res://resource_manager.gd" id="2_onchf"]
 [ext_resource type="Resource" uid="uid://143ahjituwfc" path="res://pieces/constructs/building/building_levels/settlement.tres" id="4_c8nn8"]
 [ext_resource type="Resource" uid="uid://b0a8513jc06k5" path="res://pieces/constructs/building/building_levels/city.tres" id="5_8ghks"]
+[ext_resource type="Script" uid="uid://4n1g048jdh3d" path="res://UI/button_sounds.gd" id="6_4q6s5"]
 [ext_resource type="Texture2D" uid="uid://lxf8fcugx132" path="res://assets/art/Main Game buttons/Build button.png" id="6_5kvia"]
 [ext_resource type="Script" uid="uid://betkwd75uhkss" path="res://UI/main_game_buttons.gd" id="6_yf8p6"]
 [ext_resource type="Texture2D" uid="uid://b0i6uca60yxrb" path="res://assets/art/Main Game buttons/Build button down.png" id="7_nowd2"]
+[ext_resource type="AudioStream" uid="uid://cdmbg46h1hkgf" path="res://assets/audio/sound_effects/buttons/button_click.mp3" id="7_tern2"]
 [ext_resource type="Texture2D" uid="uid://dxbw4r6m6gr6k" path="res://assets/art/Main Game buttons/Build button over.png" id="8_iwp5b"]
+[ext_resource type="AudioStream" uid="uid://3l3rmwreij8f" path="res://assets/audio/sound_effects/buttons/button_hover.ogg" id="8_j8ktj"]
 [ext_resource type="BitMap" uid="uid://shjyq0j6btwj" path="res://assets/art/Main Game buttons/main_game_click_mask.png" id="9_nowd2"]
 [ext_resource type="Texture2D" uid="uid://dqydtkbsfx7gm" path="res://assets/art/Main Game buttons/Trade button.png" id="9_ubtuv"]
 [ext_resource type="Texture2D" uid="uid://c4n38wufowmnh" path="res://assets/art/Main Game buttons/Trade button down.png" id="10_t721j"]
@@ -23,7 +27,12 @@
 [ext_resource type="Texture2D" uid="uid://dxe040sdnl3fh" path="res://assets/art/Resource cards/Resource card Brick.png" id="19_iwp5b"]
 [ext_resource type="Texture2D" uid="uid://bydg71j1sxb62" path="res://assets/art/Resource cards/Resource card Ore.png" id="20_t721j"]
 [ext_resource type="Texture2D" uid="uid://cgrub4do033wf" path="res://assets/art/Resource cards/Resource card Wood.png" id="21_dj3sv"]
+[ext_resource type="Texture2D" uid="uid://brj71asisev6f" path="res://assets/art/Victory Points/Victory point board.png" id="24_j8ktj"]
 [ext_resource type="PackedScene" uid="uid://c0uorj5krjotd" path="res://UI/dice_visuals.tscn" id="24_yf8p6"]
+[ext_resource type="Script" uid="uid://caf0tjbw0yr" path="res://UI/current_player_indicator.gd" id="25_cesy7"]
+[ext_resource type="Script" uid="uid://du0dtltap2rxf" path="res://UI/victory_point_board_container.gd" id="25_josya"]
+[ext_resource type="PackedScene" uid="uid://m660fy4lwujq" path="res://UI/victory_point_tally.tscn" id="25_y00jc"]
+[ext_resource type="PackedScene" uid="uid://dcx7sniq5jwio" path="res://UI/player_banner.tscn" id="28_josya"]
 
 [sub_resource type="GDScript" id="GDScript_vhjck"]
 resource_name = "move_robber"
@@ -55,6 +64,8 @@ func _on_pressed() -> void:
     
     if intersection:
         board.create_building(intersection, player, building_data)
+        player.add_settlement(building_data.duplicate())
+        print(player.settlements)
 "
 
 [sub_resource type="GDScript" id="GDScript_8ghks"]
@@ -101,11 +112,16 @@ func _on_pressed() -> void:
         board.create_road(edge, player)
 "
 
-[node name="Game" type="Node2D" unique_id=2042156156 node_paths=PackedStringArray("board", "player_container", "dice_visuals")]
+[node name="Game" type="Node2D" unique_id=2042156156 node_paths=PackedStringArray("board", "player_container", "dice_visuals", "resource_manager")]
 script = ExtResource("1_6dm7f")
 board = NodePath("Board")
 player_container = NodePath("Players")
 dice_visuals = NodePath("UI/DiceVisuals")
+resource_manager = NodePath("ResourceManager")
+
+[node name="ResourceManager" type="Node" parent="." unique_id=1314074088]
+script = ExtResource("2_onchf")
+metadata/_custom_type_script = "uid://do1wlslb1cwvy"
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1933081973]
 z_index = -2
@@ -171,6 +187,13 @@ board = NodePath("../../../../../Board")
 game_manager = NodePath("../../../../..")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1956282517]
+
+[node name="ButtonSounds" type="Node" parent="UI" unique_id=816778600 node_paths=PackedStringArray("click_buttons", "hover_buttons")]
+script = ExtResource("6_4q6s5")
+click_buttons = [NodePath("../MarginContainer/Control/MainGameButtons/BuildButton"), NodePath("../MarginContainer/Control/MainGameButtons/TradeButton"), NodePath("../MarginContainer/Control/MainGameButtons/EndTurnButton")]
+hover_buttons = [NodePath("../MarginContainer/Control/MainGameButtons/BuildButton"), NodePath("../MarginContainer/Control/MainGameButtons/TradeButton"), NodePath("../MarginContainer/Control/MainGameButtons/EndTurnButton"), NodePath("../MarginContainer/Control/DiceButton/RollDiceButton")]
+click_sound = ExtResource("7_tern2")
+hover_sound = ExtResource("8_j8ktj")
 
 [node name="MarginContainer" type="MarginContainer" parent="UI" unique_id=967386844]
 anchors_preset = 15
@@ -238,7 +261,7 @@ texture_hover = ExtResource("14_yf8p6")
 texture_click_mask = ExtResource("9_nowd2")
 stretch_mode = 4
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="UI/MarginContainer/Control" unique_id=1281286785]
+[node name="DiceButton" type="VBoxContainer" parent="UI/MarginContainer/Control" unique_id=1281286785]
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
@@ -247,7 +270,7 @@ offset_top = -115.0
 offset_right = 400.0
 grow_vertical = 0
 
-[node name="RollDiceButton" type="TextureButton" parent="UI/MarginContainer/Control/VBoxContainer2" unique_id=1583404462]
+[node name="RollDiceButton" type="TextureButton" parent="UI/MarginContainer/Control/DiceButton" unique_id=1583404462]
 custom_maximum_size = Vector2(400, 115)
 layout_mode = 2
 offset_transform_enabled = true
@@ -257,6 +280,57 @@ texture_hover = ExtResource("17_j8ktj")
 texture_click_mask = ExtResource("9_nowd2")
 stretch_mode = 4
 script = ExtResource("19_6dm7f")
+
+[node name="VictoryPointBoard" type="TextureRect" parent="UI/MarginContainer/Control" unique_id=1851985964]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -406.0
+offset_bottom = 381.0
+grow_horizontal = 0
+texture = ExtResource("24_j8ktj")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/MarginContainer/Control/VictoryPointBoard" unique_id=1564338261]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 58
+theme_override_constants/margin_top = 90
+theme_override_constants/margin_right = 65
+theme_override_constants/margin_bottom = 80
+
+[node name="VictoryPointBoardContainer" type="VBoxContainer" parent="UI/MarginContainer/Control/VictoryPointBoard/MarginContainer" unique_id=1657211956]
+layout_mode = 2
+script = ExtResource("25_josya")
+tally_scene = ExtResource("25_y00jc")
+
+[node name="CurrentPlayerIndicator" type="Control" parent="UI/MarginContainer/Control" unique_id=1631014581]
+layout_mode = 1
+anchors_preset = 0
+offset_right = 450.0
+offset_bottom = 150.0
+mouse_filter = 2
+script = ExtResource("25_cesy7")
+
+[node name="PlayerBanner1" parent="UI/MarginContainer/Control/CurrentPlayerIndicator" unique_id=400141422 instance=ExtResource("28_josya")]
+layout_mode = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -200)
+mouse_filter = 2
+
+[node name="PlayerBanner2" parent="UI/MarginContainer/Control/CurrentPlayerIndicator" unique_id=648584032 instance=ExtResource("28_josya")]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -200)
+offset_transform_scale = Vector2(0.5, 0.5)
+mouse_filter = 2
 
 [node name="Control" type="Control" parent="UI" unique_id=1797917948]
 visible = false
@@ -309,14 +383,17 @@ expand_mode = 3
 unique_name_in_owner = true
 position = Vector2(223, 918)
 
-[connection signal="dice_roll_pending_changed" from="." to="UI/MarginContainer/Control/VBoxContainer2/RollDiceButton" method="_on_game_dice_roll_pending_changed"]
+[connection signal="dice_roll_pending_changed" from="." to="UI/MarginContainer/Control/DiceButton/RollDiceButton" method="_on_game_dice_roll_pending_changed"]
+[connection signal="player_changed" from="." to="UI/MarginContainer/Control/CurrentPlayerIndicator" method="_on_game_player_changed"]
+[connection signal="player_created" from="." to="UI/MarginContainer/Control/VictoryPointBoard/MarginContainer/VictoryPointBoardContainer" method="_on_game_player_created"]
 [connection signal="roll_phase_complete" from="." to="UI/MarginContainer/Control/MainGameButtons" method="_on_game_roll_phase_complete"]
 [connection signal="roll_phase_complete" from="." to="UI/DiceVisuals" method="reset"]
 [connection signal="turn_ended" from="." to="UI/MarginContainer/Control/MainGameButtons" method="_on_game_turn_ended"]
+[connection signal="victory_points_changed" from="." to="UI/MarginContainer/Control/VictoryPointBoard/MarginContainer/VictoryPointBoardContainer" method="_on_game_victory_points_changed"]
 [connection signal="pressed" from="TestControls/Control/MarginContainer/VBoxContainer/regenerate" to="Board" method="generate"]
 [connection signal="pressed" from="TestControls/Control/MarginContainer/VBoxContainer/move robber" to="TestControls/Control/MarginContainer/VBoxContainer/move robber" method="_on_pressed"]
 [connection signal="pressed" from="TestControls/Control/MarginContainer/VBoxContainer/create building" to="TestControls/Control/MarginContainer/VBoxContainer/create building" method="_on_pressed"]
 [connection signal="pressed" from="TestControls/Control/MarginContainer/VBoxContainer/upgrade building" to="TestControls/Control/MarginContainer/VBoxContainer/upgrade building" method="_on_pressed"]
 [connection signal="pressed" from="TestControls/Control/MarginContainer/VBoxContainer/create road" to="TestControls/Control/MarginContainer/VBoxContainer/create road" method="_on_pressed"]
 [connection signal="pressed" from="UI/MarginContainer/Control/MainGameButtons/EndTurnButton" to="." method="next_turn"]
-[connection signal="pressed" from="UI/MarginContainer/Control/VBoxContainer2/RollDiceButton" to="." method="roll_dice"]
+[connection signal="pressed" from="UI/MarginContainer/Control/DiceButton/RollDiceButton" to="." method="roll_dice"]
