@@ -22,6 +22,7 @@ signal turn_ended
 signal player_created(player: Player)
 signal player_changed(player: Player)
 signal victory_points_changed(player: Player)
+signal game_over(players: Array[Player])
 
 func _ready() -> void:
     start_game()
@@ -68,6 +69,7 @@ func check_winner() -> bool:
     if get_current_player().victory_points >= 10:
         print("The player has won")
         game_status = "Finished"
+        game_over.emit(players)
         return true
     else:
         return false
@@ -95,6 +97,4 @@ func move_robber() -> void:
         board.robber.must_move = true
         await board.robber.tile_changed
         robber_pending = false
-            
-    
     

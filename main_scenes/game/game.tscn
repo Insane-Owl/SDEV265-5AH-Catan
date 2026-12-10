@@ -33,6 +33,7 @@
 [ext_resource type="Script" uid="uid://du0dtltap2rxf" path="res://UI/victory_point_board_container.gd" id="25_josya"]
 [ext_resource type="PackedScene" uid="uid://m660fy4lwujq" path="res://UI/victory_point_tally.tscn" id="25_y00jc"]
 [ext_resource type="PackedScene" uid="uid://dcx7sniq5jwio" path="res://UI/player_banner.tscn" id="28_josya"]
+[ext_resource type="PackedScene" uid="uid://bvv7rgefr5eco" path="res://main_scenes/game_over/game_over.tscn" id="34_wh8m0"]
 
 [sub_resource type="GDScript" id="GDScript_vhjck"]
 resource_name = "move_robber"
@@ -289,6 +290,8 @@ anchor_right = 1.0
 offset_left = -406.0
 offset_bottom = 381.0
 grow_horizontal = 0
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -23.2)
 texture = ExtResource("24_j8ktj")
 expand_mode = 1
 stretch_mode = 4
@@ -382,6 +385,9 @@ expand_mode = 3
 [node name="DiceVisuals" parent="UI" unique_id=2100794946 instance=ExtResource("24_yf8p6")]
 unique_name_in_owner = true
 position = Vector2(223, 918)
+
+[node name="GameOver" parent="UI" unique_id=1224543345 instance=ExtResource("34_wh8m0")]
+visible = false
 
 [connection signal="dice_roll_pending_changed" from="." to="UI/MarginContainer/Control/DiceButton/RollDiceButton" method="_on_game_dice_roll_pending_changed"]
 [connection signal="player_changed" from="." to="UI/MarginContainer/Control/CurrentPlayerIndicator" method="_on_game_player_changed"]

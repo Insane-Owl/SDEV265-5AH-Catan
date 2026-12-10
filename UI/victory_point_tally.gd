@@ -12,4 +12,3 @@ func refresh() -> void:
     %PlayerColor.texture = color_map[player.color]
     %PlayerNumber.texture = number_map[player.player_id]
     %PlayerVP.text = str(player.victory_points)
-    
