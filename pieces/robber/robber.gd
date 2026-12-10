@@ -48,7 +48,9 @@ func _process(_delta: float) -> void:
 func move(pos: Vector2, time: float = 0.3) -> void:
     if robber_tween:
         robber_tween.kill()
-
+    if pick_up_sfx:
+        AudioManager.play_sfx(pick_up_sfx)
+     
     # anim_player.play("pick_up")
     robber_tween = create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
     robber_tween.tween_property(self, "position", pos, time)

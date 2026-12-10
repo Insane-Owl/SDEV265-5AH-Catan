@@ -17,6 +17,7 @@ var robber_pending : bool = false
 @export var resource_manager: ResourceManager
 @export var discard_box: DiscardBox
 
+@export var victory_sfx: AudioStream
 signal dice_roll_pending_changed(pending: bool)
 signal roll_phase_complete
 signal turn_ended
