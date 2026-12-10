@@ -26,8 +26,8 @@ func distribute_resources(board: Board, total: int) -> void:
                                     for i in resource_amount:
                                         tile.play_gather_anim()
                                         intersection.building.play_gather_anim()
+                                        player.add_resources(resource, 1)
                                         await get_tree().create_timer(0.2).timeout # add a small delay between each resource gathered so add suspense
-                                    player.add_resources(resource, resource_amount)
                         
                     
                     
