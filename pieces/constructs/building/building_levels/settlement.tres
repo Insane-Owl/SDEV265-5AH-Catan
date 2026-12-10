@@ -1,5 +1,6 @@
 [gd_resource type="Resource" script_class="BuildingLevelData" format=3 uid="uid://143ahjituwfc"]
 
+[ext_resource type="AudioStream" uid="uid://cqengxobbgf8l" path="res://assets/audio/sound_effects/chip_clicks/chips-stack-2.ogg" id="1_278i5"]
 [ext_resource type="Script" uid="uid://dl1suw5bsq4jn" path="res://pieces/constructs/building/building_level_data.gd" id="1_vctdh"]
 [ext_resource type="Texture2D" uid="uid://dwtrhseaqvfpp" path="res://assets/art/Roads, Settlments, Cities/Blue settlment.png" id="2_ad2il"]
 [ext_resource type="Texture2D" uid="uid://d1rgmuqsdqr7n" path="res://assets/art/Roads, Settlments, Cities/Red settlment.png" id="3_278i5"]
@@ -14,4 +15,5 @@ textures_by_color = Dictionary[int, Texture2D]({
 2: ExtResource("4_ssgsp"),
 3: ExtResource("5_1o6j7")
 })
+build_sound = ExtResource("1_278i5")
 metadata/_custom_type_script = "uid://dl1suw5bsq4jn"
