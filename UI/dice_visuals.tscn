@@ -4,7 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://rlky6uoevm3f" path="res://assets/art/Game dice/Right Die 5.png" id="2_2rghx"]
 [ext_resource type="AudioStream" uid="uid://bpkaoenkrkays" path="res://assets/audio/sound_effects/dice/dice_roll.mp3" id="2_lobfs"]
 [ext_resource type="PackedScene" uid="uid://cokklqxf3ekkj" path="res://UI/visual_die.tscn" id="2_mdphm"]
-[ext_resource type="AudioStream" uid="uid://c3i8jwx01yfei" path="res://assets/audio/sound_effects/chip_clicks/chip-lay-1.ogg" id="3_p1bo2"]
 [ext_resource type="Texture2D" uid="uid://bn653v7j1e3el" path="res://assets/art/Game dice/Left Die 3.png" id="3_prp0c"]
 [ext_resource type="Texture2D" uid="uid://d212d0prc552b" path="res://assets/art/Game dice/Right Die 1.png" id="3_x0w6r"]
 [ext_resource type="AudioStream" uid="uid://gijxykbv644u" path="res://assets/audio/sound_effects/chip_clicks/chips-stack-1.ogg" id="4_a224h"]
@@ -39,19 +38,18 @@ streams_count = 1
 stream_0/stream = ExtResource("2_lobfs")
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_jx5wv"]
-streams_count = 5
-stream_0/stream = ExtResource("3_p1bo2")
-stream_1/stream = ExtResource("4_a224h")
-stream_2/stream = ExtResource("5_7ynoq")
-stream_3/stream = ExtResource("6_wngas")
-stream_4/stream = ExtResource("7_cyvi5")
+streams_count = 4
+stream_0/stream = ExtResource("4_a224h")
+stream_1/stream = ExtResource("5_7ynoq")
+stream_2/stream = ExtResource("6_wngas")
+stream_3/stream = ExtResource("7_cyvi5")
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_17yn8"]
 size = Vector2(200, 100)
 
 [sub_resource type="Curve2D" id="Curve2D_bq0jf"]
 _data = {
-"points": PackedVector2Array(0, 0, 0, 0, -350, -200, 0, 0, 0, 0, -350, 375, 0, 0, 0, 0, 238, 375)
+"points": PackedVector2Array(0, 0, 0, 0, -350, -200, 0, 0, 0, 0, -350, 250, 0, 0, 0, 0, 238, 250)
 }
 point_count = 3
 

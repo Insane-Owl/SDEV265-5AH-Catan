@@ -19,7 +19,6 @@ extends Node2D
 
 var tween: Tween
 
-
 func show_roll(nums: Array[int]) -> void:
     var spawn_points := _get_start_points()
     var settle_points := _get_end_points()

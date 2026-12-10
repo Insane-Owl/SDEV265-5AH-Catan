@@ -58,6 +58,7 @@ texture_hover = ExtResource("6_jg681")
 texture_click_mask = ExtResource("7_i2t14")
 
 [node name="SettingsButton" type="TextureButton" parent="MarginContainer/CenterContainer/VBoxContainer" unique_id=214241238]
+visible = false
 layout_mode = 2
 texture_normal = ExtResource("8_h8623")
 texture_pressed = ExtResource("9_r3g6p")

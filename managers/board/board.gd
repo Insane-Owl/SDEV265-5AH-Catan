@@ -201,8 +201,8 @@ func create_road(edge: HexEdge, node_owner: Player) -> void:
         return
 
     var road: Road = road_scene.instantiate()
-    road.owner_node = node_owner
     edge.road = road
+    road.owner_node = node_owner
 
 func create_building(intersection: HexIntersection, owner_node: Player, building_data: BuildingLevelData) -> void:
     if intersection.building:

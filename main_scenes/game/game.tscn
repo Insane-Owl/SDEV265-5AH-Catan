@@ -3,10 +3,10 @@
 [ext_resource type="Script" uid="uid://luusw5v1y0hw" path="res://managers/game manager/Game_manager.gd" id="1_6dm7f"]
 [ext_resource type="Texture2D" uid="uid://c3hdqipqjriv" path="res://assets/art/Main game background/Main game scene Background.png" id="1_pt34k"]
 [ext_resource type="PackedScene" uid="uid://0lv80tixkuvd" path="res://managers/board/board.tscn" id="2_ohdf0"]
-[ext_resource type="PackedScene" uid="uid://dwecca566c8py" path="res://player/player.tscn" id="3_ohdf0"]
 [ext_resource type="Resource" uid="uid://143ahjituwfc" path="res://pieces/constructs/building/building_levels/settlement.tres" id="4_c8nn8"]
 [ext_resource type="Resource" uid="uid://b0a8513jc06k5" path="res://pieces/constructs/building/building_levels/city.tres" id="5_8ghks"]
 [ext_resource type="Texture2D" uid="uid://lxf8fcugx132" path="res://assets/art/Main Game buttons/Build button.png" id="6_5kvia"]
+[ext_resource type="Script" uid="uid://betkwd75uhkss" path="res://UI/main_game_buttons.gd" id="6_yf8p6"]
 [ext_resource type="Texture2D" uid="uid://b0i6uca60yxrb" path="res://assets/art/Main Game buttons/Build button down.png" id="7_nowd2"]
 [ext_resource type="Texture2D" uid="uid://dxbw4r6m6gr6k" path="res://assets/art/Main Game buttons/Build button over.png" id="8_iwp5b"]
 [ext_resource type="BitMap" uid="uid://shjyq0j6btwj" path="res://assets/art/Main Game buttons/main_game_click_mask.png" id="9_nowd2"]
@@ -19,10 +19,10 @@
 [ext_resource type="Texture2D" uid="uid://hnas35flx8gm" path="res://assets/art/Main Game buttons/Roll dice button.png" id="15_4q6s5"]
 [ext_resource type="Texture2D" uid="uid://41btrhtrw81o" path="res://assets/art/Main Game buttons/Roll dice button down.png" id="16_tern2"]
 [ext_resource type="Texture2D" uid="uid://c1ft0jybna5xp" path="res://assets/art/Main Game buttons/Roll dice button over.png" id="17_j8ktj"]
+[ext_resource type="Script" uid="uid://dwweqakh1hiyv" path="res://UI/roll_dice_button.gd" id="19_6dm7f"]
 [ext_resource type="Texture2D" uid="uid://dxe040sdnl3fh" path="res://assets/art/Resource cards/Resource card Brick.png" id="19_iwp5b"]
 [ext_resource type="Texture2D" uid="uid://bydg71j1sxb62" path="res://assets/art/Resource cards/Resource card Ore.png" id="20_t721j"]
 [ext_resource type="Texture2D" uid="uid://cgrub4do033wf" path="res://assets/art/Resource cards/Resource card Wood.png" id="21_dj3sv"]
-[ext_resource type="PackedScene" uid="uid://bpnen0nwin2yb" path="res://UI/deck_container.tscn" id="24_6dm7f"]
 [ext_resource type="PackedScene" uid="uid://c0uorj5krjotd" path="res://UI/dice_visuals.tscn" id="24_yf8p6"]
 
 [sub_resource type="GDScript" id="GDScript_vhjck"]
@@ -40,12 +40,13 @@ resource_name = "create_building"
 script/source = "extends Button
 
 @export var board: Board
-@export var player: Player
+@export var game_manager: GameManager
 @export var building_data: BuildingLevelData
 
 func _on_pressed() -> void:
     var intersection: HexIntersection
     var intersections = board.intersections.duplicate()
+    var player = game_manager.get_current_player()
     intersections.shuffle()
     for i: HexIntersection in intersections:
         if not i.building:
@@ -61,12 +62,13 @@ resource_name = "upgrade_building"
 script/source = "extends Button
 
 @export var board: Board
-@export var player: Player
+@export var game_manager: GameManager
 @export var building_data: BuildingLevelData
 
 func _on_pressed() -> void:
     var intersection: HexIntersection
     var intersections = board.intersections.duplicate()
+    var player = game_manager.get_current_player()
     intersections.shuffle()
     for i: HexIntersection in intersections:
         if i.building:
@@ -83,11 +85,12 @@ resource_name = "create_road"
 script/source = "extends Button
 
 @export var board: Board
-@export var player: Player
+@export var game_manager: GameManager
 
 func _on_pressed() -> void:
     var edge: HexEdge
     var edges = board.edges.duplicate()
+    var player = game_manager.get_current_player()
     edges.shuffle()
     for i: HexEdge in edges:
         if not i.road:
@@ -98,8 +101,11 @@ func _on_pressed() -> void:
         board.create_road(edge, player)
 "
 
-[node name="Game" type="Node2D" unique_id=2042156156]
+[node name="Game" type="Node2D" unique_id=2042156156 node_paths=PackedStringArray("board", "player_container", "dice_visuals")]
 script = ExtResource("1_6dm7f")
+board = NodePath("Board")
+player_container = NodePath("Players")
+dice_visuals = NodePath("UI/DiceVisuals")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=1933081973]
 z_index = -2
@@ -110,8 +116,6 @@ metadata/_edit_lock_ = true
 [node name="Board" parent="." unique_id=1079994665 instance=ExtResource("2_ohdf0")]
 
 [node name="Players" type="Node" parent="." unique_id=1065899399]
-
-[node name="TestPlayer1" parent="Players" unique_id=1174624861 instance=ExtResource("3_ohdf0")]
 
 [node name="TestControls" type="CanvasLayer" parent="." unique_id=1629966584]
 
@@ -143,28 +147,28 @@ text = "randomly move robber"
 script = SubResource("GDScript_vhjck")
 board = NodePath("../../../../../Board")
 
-[node name="create building" type="Button" parent="TestControls/Control/MarginContainer/VBoxContainer" unique_id=518391895 node_paths=PackedStringArray("board", "player")]
+[node name="create building" type="Button" parent="TestControls/Control/MarginContainer/VBoxContainer" unique_id=518391895 node_paths=PackedStringArray("board", "game_manager")]
 layout_mode = 2
 text = "create building"
 script = SubResource("GDScript_c8nn8")
 board = NodePath("../../../../../Board")
-player = NodePath("../../../../../Players/TestPlayer1")
+game_manager = NodePath("../../../../..")
 building_data = ExtResource("4_c8nn8")
 
-[node name="upgrade building" type="Button" parent="TestControls/Control/MarginContainer/VBoxContainer" unique_id=642712653 node_paths=PackedStringArray("board", "player")]
+[node name="upgrade building" type="Button" parent="TestControls/Control/MarginContainer/VBoxContainer" unique_id=642712653 node_paths=PackedStringArray("board", "game_manager")]
 layout_mode = 2
 text = "upgrade building"
 script = SubResource("GDScript_8ghks")
 board = NodePath("../../../../../Board")
-player = NodePath("../../../../../Players/TestPlayer1")
+game_manager = NodePath("../../../../..")
 building_data = ExtResource("5_8ghks")
 
-[node name="create road" type="Button" parent="TestControls/Control/MarginContainer/VBoxContainer" unique_id=232154519 node_paths=PackedStringArray("board", "player")]
+[node name="create road" type="Button" parent="TestControls/Control/MarginContainer/VBoxContainer" unique_id=232154519 node_paths=PackedStringArray("board", "game_manager")]
 layout_mode = 2
 text = "create road"
 script = SubResource("GDScript_dmgyf")
 board = NodePath("../../../../../Board")
-player = NodePath("../../../../../Players/TestPlayer1")
+game_manager = NodePath("../../../../..")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1956282517]
 
@@ -184,7 +188,7 @@ theme_override_constants/margin_bottom = 24
 layout_mode = 2
 mouse_filter = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/MarginContainer/Control" unique_id=1909917796]
+[node name="MainGameButtons" type="VBoxContainer" parent="UI/MarginContainer/Control" unique_id=1909917796]
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
@@ -195,28 +199,39 @@ offset_left = -400.0
 offset_top = -115.0
 grow_horizontal = 0
 grow_vertical = 0
+script = ExtResource("6_yf8p6")
 
-[node name="BuildButton" type="TextureButton" parent="UI/MarginContainer/Control/VBoxContainer" unique_id=561792547]
+[node name="BuildButton" type="TextureButton" parent="UI/MarginContainer/Control/MainGameButtons" unique_id=561792547]
 custom_maximum_size = Vector2(400, 115)
 layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(430, 0)
+disabled = true
 texture_normal = ExtResource("6_5kvia")
 texture_pressed = ExtResource("7_nowd2")
 texture_hover = ExtResource("8_iwp5b")
 texture_click_mask = ExtResource("9_nowd2")
 stretch_mode = 4
 
-[node name="TradeButton" type="TextureButton" parent="UI/MarginContainer/Control/VBoxContainer" unique_id=1800322347]
+[node name="TradeButton" type="TextureButton" parent="UI/MarginContainer/Control/MainGameButtons" unique_id=1800322347]
+visible = false
 custom_maximum_size = Vector2(400, 115)
 layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(430, 0)
+disabled = true
 texture_normal = ExtResource("9_ubtuv")
 texture_pressed = ExtResource("10_t721j")
 texture_hover = ExtResource("11_dj3sv")
 texture_click_mask = ExtResource("9_nowd2")
 stretch_mode = 4
 
-[node name="EndTurnButton" type="TextureButton" parent="UI/MarginContainer/Control/VBoxContainer" unique_id=511822466]
+[node name="EndTurnButton" type="TextureButton" parent="UI/MarginContainer/Control/MainGameButtons" unique_id=511822466]
 custom_maximum_size = Vector2(400, 115)
 layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(430, 0)
+disabled = true
 texture_normal = ExtResource("12_wc1cq")
 texture_pressed = ExtResource("13_6dm7f")
 texture_hover = ExtResource("14_yf8p6")
@@ -235,11 +250,13 @@ grow_vertical = 0
 [node name="RollDiceButton" type="TextureButton" parent="UI/MarginContainer/Control/VBoxContainer2" unique_id=1583404462]
 custom_maximum_size = Vector2(400, 115)
 layout_mode = 2
+offset_transform_enabled = true
 texture_normal = ExtResource("15_4q6s5")
 texture_pressed = ExtResource("16_tern2")
 texture_hover = ExtResource("17_j8ktj")
 texture_click_mask = ExtResource("9_nowd2")
 stretch_mode = 4
+script = ExtResource("19_6dm7f")
 
 [node name="Control" type="Control" parent="UI" unique_id=1797917948]
 visible = false
@@ -290,18 +307,16 @@ expand_mode = 3
 
 [node name="DiceVisuals" parent="UI" unique_id=2100794946 instance=ExtResource("24_yf8p6")]
 unique_name_in_owner = true
-position = Vector2(223, 836)
+position = Vector2(223, 918)
 
-[node name="DeckContainer" parent="UI" unique_id=124898332 instance=ExtResource("24_6dm7f")]
-offset_left = 422.0
-offset_top = 690.0
-offset_right = -422.0
-
+[connection signal="dice_roll_pending_changed" from="." to="UI/MarginContainer/Control/VBoxContainer2/RollDiceButton" method="_on_game_dice_roll_pending_changed"]
+[connection signal="roll_phase_complete" from="." to="UI/MarginContainer/Control/MainGameButtons" method="_on_game_roll_phase_complete"]
+[connection signal="roll_phase_complete" from="." to="UI/DiceVisuals" method="reset"]
+[connection signal="turn_ended" from="." to="UI/MarginContainer/Control/MainGameButtons" method="_on_game_turn_ended"]
 [connection signal="pressed" from="TestControls/Control/MarginContainer/VBoxContainer/regenerate" to="Board" method="generate"]
 [connection signal="pressed" from="TestControls/Control/MarginContainer/VBoxContainer/move robber" to="TestControls/Control/MarginContainer/VBoxContainer/move robber" method="_on_pressed"]
 [connection signal="pressed" from="TestControls/Control/MarginContainer/VBoxContainer/create building" to="TestControls/Control/MarginContainer/VBoxContainer/create building" method="_on_pressed"]
 [connection signal="pressed" from="TestControls/Control/MarginContainer/VBoxContainer/upgrade building" to="TestControls/Control/MarginContainer/VBoxContainer/upgrade building" method="_on_pressed"]
 [connection signal="pressed" from="TestControls/Control/MarginContainer/VBoxContainer/create road" to="TestControls/Control/MarginContainer/VBoxContainer/create road" method="_on_pressed"]
+[connection signal="pressed" from="UI/MarginContainer/Control/MainGameButtons/EndTurnButton" to="." method="next_turn"]
 [connection signal="pressed" from="UI/MarginContainer/Control/VBoxContainer2/RollDiceButton" to="." method="roll_dice"]
-
-[editable path="UI/DeckContainer"]
