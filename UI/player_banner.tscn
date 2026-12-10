@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://dcx7sniq5jwio"]
+
+[ext_resource type="Texture2D" uid="uid://dpyd0e5o6200x" path="res://assets/art/Player Banner/Player banner.png" id="1_7hfrj"]
+[ext_resource type="Script" uid="uid://bkgvl1lgj63lf" path="res://UI/player_banner.gd" id="1_blcgn"]
+[ext_resource type="Texture2D" uid="uid://cpkxtapmnvl0x" path="res://assets/art/Players/Player Blue.png" id="2_ivs4n"]
+[ext_resource type="Texture2D" uid="uid://b4r1ahyxo7xvc" path="res://assets/art/Player Banner/Player 1.png" id="3_blcgn"]
+[ext_resource type="Texture2D" uid="uid://7bd7lafoj877" path="res://assets/art/Players/Player Red.png" id="3_dm5wv"]
+[ext_resource type="Texture2D" uid="uid://dlks4mi6qab78" path="res://assets/art/Players/Player Green.png" id="4_03lu7"]
+[ext_resource type="Texture2D" uid="uid://dbga3aud5rmcn" path="res://assets/art/Players/Player White.png" id="5_2hhat"]
+[ext_resource type="Texture2D" uid="uid://dbc06v4g2cy2j" path="res://assets/art/Player Banner/Player 2.png" id="7_3sjok"]
+[ext_resource type="Texture2D" uid="uid://ie6jgplgk4e4" path="res://assets/art/Player Banner/Player 3.png" id="8_3om6c"]
+[ext_resource type="Texture2D" uid="uid://dodh87wr7do8r" path="res://assets/art/Player Banner/Player 4.png" id="9_xmbek"]
+
+[node name="PlayerBanner" type="Control" unique_id=400141422]
+custom_minimum_size = Vector2(450, 150)
+custom_maximum_size = Vector2(450, 150)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 450.0
+offset_bottom = 150.0
+script = ExtResource("1_blcgn")
+color_map = Dictionary[int, Texture2D]({
+0: ExtResource("2_ivs4n"),
+1: ExtResource("3_dm5wv"),
+2: ExtResource("4_03lu7"),
+3: ExtResource("5_2hhat")
+})
+number_map = Dictionary[int, Texture2D]({
+1: ExtResource("3_blcgn"),
+2: ExtResource("7_3sjok"),
+3: ExtResource("8_3om6c"),
+4: ExtResource("9_xmbek")
+})
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=806926701]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_7hfrj")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="PlayerNumber" type="TextureRect" parent="TextureRect" unique_id=1143544005]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_blcgn")
+expand_mode = 1
+stretch_mode = 4
+
+[node name="PlayerColor" type="TextureRect" parent="TextureRect" unique_id=337178570]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 19.0
+offset_top = -61.0
+offset_right = 131.0
+offset_bottom = 45.0
+grow_vertical = 2
+texture = ExtResource("2_ivs4n")
+expand_mode = 1
+stretch_mode = 5

@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bomjgelcoo5t1" path="res://assets/art/Roads, Settlments, Cities/Green Road.png" id="4_lbchy"]
 [ext_resource type="Texture2D" uid="uid://dnsf4gtcjojcy" path="res://assets/art/Roads, Settlments, Cities/White Road.png" id="5_bnlve"]
 [ext_resource type="PackedScene" uid="uid://clymiusikw11m" path="res://pieces/constructs/build_particles.tscn" id="6_fuhnu"]
+[ext_resource type="AudioStream" uid="uid://c45k04pgxdbg5" path="res://assets/audio/sound_effects/chip_clicks/chips-stack-6.ogg" id="6_lbchy"]
 
 [node name="Road" type="Node2D" unique_id=1854693547]
 script = ExtResource("1_wnnop")
@@ -15,6 +16,7 @@ textures_by_color = Dictionary[int, Texture2D]({
 2: ExtResource("4_lbchy"),
 3: ExtResource("5_bnlve")
 })
+build_sound = ExtResource("6_lbchy")
 
 [node name="RoadSprite" type="Sprite2D" parent="." unique_id=771261358]
 unique_name_in_owner = true

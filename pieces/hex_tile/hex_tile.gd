@@ -18,3 +18,7 @@ extends Node2D
 
 func _play_gather_click_sfx() -> void:
     AudioManager.play_sfx(gather_click_sound)
+
+func play_gather_anim() -> void:
+    %AnimationPlayer.stop()
+    %AnimationPlayer.play("gather")

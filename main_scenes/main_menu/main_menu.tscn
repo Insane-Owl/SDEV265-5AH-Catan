@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://b5w6uaikvfc3e" path="res://main_scenes/game/game.tscn" id="2_i2t14"]
 [ext_resource type="AudioStream" uid="uid://cdmbg46h1hkgf" path="res://assets/audio/sound_effects/buttons/button_click.mp3" id="3_37mft"]
 [ext_resource type="Texture2D" uid="uid://bvbe3vxmhmlte" path="res://assets/art/Main Menu Buttons/Play button.png" id="4_i2t14"]
+[ext_resource type="AudioStream" uid="uid://3l3rmwreij8f" path="res://assets/audio/sound_effects/buttons/button_hover.ogg" id="4_jg681"]
 [ext_resource type="Texture2D" uid="uid://b8rqolv05a78k" path="res://assets/art/Main Menu Buttons/Play button down.png" id="5_37mft"]
 [ext_resource type="Texture2D" uid="uid://b5vssbvstee5i" path="res://assets/art/Main Menu Buttons/Play button over.png" id="6_jg681"]
 [ext_resource type="BitMap" uid="uid://b8yhp1xwjjy83" path="res://assets/art/Main Menu Buttons/main_menu_click_mask.png" id="7_i2t14"]
@@ -25,6 +26,7 @@ grow_vertical = 2
 script = ExtResource("1_jy3dc")
 game_scene = ExtResource("2_i2t14")
 button_sound = ExtResource("3_37mft")
+hover_sound = ExtResource("4_jg681")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=699963504]
 layout_mode = 1
@@ -58,6 +60,7 @@ texture_hover = ExtResource("6_jg681")
 texture_click_mask = ExtResource("7_i2t14")
 
 [node name="SettingsButton" type="TextureButton" parent="MarginContainer/CenterContainer/VBoxContainer" unique_id=214241238]
+visible = false
 layout_mode = 2
 texture_normal = ExtResource("8_h8623")
 texture_pressed = ExtResource("9_r3g6p")
