@@ -5,15 +5,17 @@
 [ext_resource type="Texture2D" uid="uid://3rosy7cf4vog" path="res://assets/art/Building costs assets/Building costs road over.png" id="3_jc6ox"]
 [ext_resource type="Texture2D" uid="uid://dwcsu266jhvwg" path="res://assets/art/Building costs assets/Building costs settlement.png" id="4_hipsc"]
 [ext_resource type="Texture2D" uid="uid://4dnfvy3wxy2l" path="res://assets/art/Roads, Settlments, Cities/Blue Road.png" id="4_wefij"]
+[ext_resource type="Texture2D" uid="uid://bvll4nl7qbmyw" path="res://assets/art/Building costs assets/Building costs road disabled.png" id="4_xpjf8"]
 [ext_resource type="Texture2D" uid="uid://b8ya8yr5jduq1" path="res://assets/art/Building costs assets/Building costs settlement over.png" id="5_abga7"]
 [ext_resource type="Texture2D" uid="uid://w7vkl6v1cu88" path="res://assets/art/Building costs assets/Building costs City.png" id="6_ngnrg"]
 [ext_resource type="Texture2D" uid="uid://dwtrhseaqvfpp" path="res://assets/art/Roads, Settlments, Cities/Blue settlment.png" id="7_iufi0"]
 [ext_resource type="Texture2D" uid="uid://bm0jsuc7hpqhg" path="res://assets/art/Building costs assets/Building costs City over.png" id="7_wefij"]
 [ext_resource type="Texture2D" uid="uid://f8kfhl82wq08" path="res://assets/art/Roads, Settlments, Cities/Blue Citie.png" id="10_xpjf8"]
+[ext_resource type="Texture2D" uid="uid://bdo6wc6e20hpv" path="res://assets/art/Building costs assets/Building costs City disabled.png" id="11_nl6f8"]
 
 [node name="BuildingCostCard" type="TextureRect" unique_id=2102480348]
-offset_right = 491.4286
-offset_bottom = 690.0
+offset_right = 370.7143
+offset_bottom = 519.0
 texture = ExtResource("1_jltyd")
 expand_mode = 3
 stretch_mode = 4
@@ -25,53 +27,58 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 9
-theme_override_constants/margin_top = 155
-theme_override_constants/margin_right = 0
-theme_override_constants/margin_bottom = 134
+theme_override_constants/margin_left = 7
+theme_override_constants/margin_top = 117
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=1571718174]
 layout_mode = 2
 theme_override_constants/separation = 0
 
 [node name="TextureButton" type="TextureButton" parent="MarginContainer/VBoxContainer" unique_id=499301230]
-custom_minimum_size = Vector2(0, 130)
+custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 texture_normal = ExtResource("2_f3m7x")
 texture_hover = ExtResource("3_jc6ox")
+texture_disabled = ExtResource("4_xpjf8")
 ignore_texture_size = true
 stretch_mode = 4
 
 [node name="RoadSprite" type="Sprite2D" parent="MarginContainer/VBoxContainer/TextureButton" unique_id=252446206]
 unique_name_in_owner = true
+visible = false
 position = Vector2(371, 81.00001)
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("4_wefij")
 
 [node name="TextureButton2" type="TextureButton" parent="MarginContainer/VBoxContainer" unique_id=867842281]
-custom_minimum_size = Vector2(0, 130)
+custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 texture_normal = ExtResource("4_hipsc")
 texture_hover = ExtResource("5_abga7")
+texture_disabled = ExtResource("4_hipsc")
 ignore_texture_size = true
 stretch_mode = 4
 
 [node name="BuildingSprite" type="Sprite2D" parent="MarginContainer/VBoxContainer/TextureButton2" unique_id=1127052003]
 unique_name_in_owner = true
+visible = false
 z_index = 2
 position = Vector2(386, 81)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("7_iufi0")
 
 [node name="TextureButton3" type="TextureButton" parent="MarginContainer/VBoxContainer" unique_id=1163583507]
-custom_minimum_size = Vector2(0, 130)
+custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
+disabled = true
 texture_normal = ExtResource("6_ngnrg")
 texture_hover = ExtResource("7_wefij")
+texture_disabled = ExtResource("11_nl6f8")
 ignore_texture_size = true
 stretch_mode = 4
 
 [node name="BuildingSprite" type="Sprite2D" parent="MarginContainer/VBoxContainer/TextureButton3" unique_id=1762017780]
+visible = false
 z_index = 2
 position = Vector2(384, 83)
 scale = Vector2(0.25, 0.25)

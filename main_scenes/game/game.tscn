@@ -35,7 +35,6 @@
 [ext_resource type="PackedScene" uid="uid://m660fy4lwujq" path="res://UI/victory_point_tally.tscn" id="25_y00jc"]
 [ext_resource type="PackedScene" uid="uid://dcx7sniq5jwio" path="res://UI/player_banner.tscn" id="28_josya"]
 [ext_resource type="PackedScene" uid="uid://bvv7rgefr5eco" path="res://main_scenes/game_over/game_over.tscn" id="34_wh8m0"]
-[ext_resource type="PackedScene" uid="uid://baewdgeo14t7b" path="res://pieces/constructs/building/building_placement.tscn" id="36_hedxq"]
 
 [sub_resource type="GDScript" id="GDScript_vhjck"]
 resource_name = "move_robber"
@@ -397,9 +396,6 @@ position = Vector2(223, 918)
 [node name="GameOver" parent="UI" unique_id=1224543345 instance=ExtResource("34_wh8m0")]
 visible = false
 z_index = 99
-
-[node name="BuildingPlacement" parent="." unique_id=2057428308 instance=ExtResource("36_hedxq")]
-data = ExtResource("4_c8nn8")
 
 [connection signal="dice_roll_pending_changed" from="." to="UI/MarginContainer/Control/DiceButton/RollDiceButton" method="_on_game_dice_roll_pending_changed"]
 [connection signal="game_over" from="." to="UI/GameOver" method="show_screen"]

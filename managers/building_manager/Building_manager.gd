@@ -59,11 +59,9 @@ func build_settlement(intersection: HexIntersection, player: Player, building_da
 		if player.can_afford_building("settlement") == false:
 			return false
 			
-	
 	board.create_building(intersection, player, building_data)
 	if intersection.building == null:
 		return false
-		
 	
 	if initial_setup == false:
 		player.spend_resources("settlement")

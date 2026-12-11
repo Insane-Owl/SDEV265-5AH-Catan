@@ -2,6 +2,7 @@ class_name BuildingPlacement
 extends Node2D
 
 @export var data: BuildingLevelData
+@export var player: Player
 
 var grabbed: bool = true
 
