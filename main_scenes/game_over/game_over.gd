@@ -24,6 +24,7 @@ func show_screen(game_players: Array[Player]) -> void:
     show()
 
 func _on_play_button_pressed() -> void:
+    AudioManager.state = AudioManager.AudioState.GAME
     get_tree().reload_current_scene()
 
 func _on_main_menu_pressed() -> void:
