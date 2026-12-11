@@ -16,6 +16,7 @@ var robber_pending : bool = false
 @export var dice_visuals : DiceVisuals
 @export var resource_manager: ResourceManager
 @export var discard_box: DiscardBox
+@export var setup_box: SetupBox
 
 @export var victory_sfx: AudioStream
 signal dice_roll_pending_changed(pending: bool)
@@ -92,8 +93,12 @@ func start_game():
         players.append(player)
         player_created.emit(player)
     current_player = 1
-    dice_roll_pending = true
     game_status = "playing"
+    dice_roll_pending = false
+    if setup_box:
+        await setup_box.run_setup_phase(self)
+    current_player = 1
+    dice_roll_pending = true
     print("Start Playing")
         
 func get_current_player() -> Player:

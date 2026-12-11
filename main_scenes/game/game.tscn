@@ -38,6 +38,7 @@
 [ext_resource type="PackedScene" uid="uid://dema4qlk40kcp" path="res://UI/resource_card.tscn" id="34_hedxq"]
 [ext_resource type="PackedScene" uid="uid://bvv7rgefr5eco" path="res://main_scenes/game_over/game_over.tscn" id="34_wh8m0"]
 [ext_resource type="PackedScene" uid="uid://dl86r64bofyav" path="res://UI/building_cost_card.tscn" id="36_hedxq"]
+[ext_resource type="PackedScene" path="res://UI/setup_box.tscn" id="37_setup"]
 
 [sub_resource type="GDScript" id="GDScript_vhjck"]
 resource_name = "move_robber"
@@ -174,13 +175,14 @@ size = Vector2(196, 459)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t7pvp"]
 size = Vector2(409, 550)
 
-[node name="Game" type="Node2D" unique_id=2042156156 node_paths=PackedStringArray("board", "player_container", "dice_visuals", "resource_manager", "discard_box")]
+[node name="Game" type="Node2D" unique_id=2042156156 node_paths=PackedStringArray("board", "player_container", "dice_visuals", "resource_manager", "discard_box", "setup_box")]
 script = ExtResource("1_6dm7f")
 board = NodePath("Board")
 player_container = NodePath("Players")
 dice_visuals = NodePath("UI/DiceVisuals")
 resource_manager = NodePath("ResourceManager")
 discard_box = NodePath("UI/MarginContainer/Discard/DiscardBox")
+setup_box = NodePath("UI/MarginContainer/Control/SetupBox")
 victory_sfx = ExtResource("2_wh8m0")
 
 [node name="ResourceManager" type="Node" parent="." unique_id=1314074088]
@@ -198,6 +200,7 @@ metadata/_edit_lock_ = true
 [node name="Players" type="Node" parent="." unique_id=1065899399]
 
 [node name="TestControls" type="CanvasLayer" parent="." unique_id=1629966584]
+visible = false
 
 [node name="Control" type="Control" parent="TestControls" unique_id=1687466713]
 layout_mode = 3
@@ -363,9 +366,12 @@ offset_right = 400.0
 grow_vertical = 0
 
 [node name="RollDiceButton" type="TextureButton" parent="UI/MarginContainer/Control/DiceButton" unique_id=1583404462]
+modulate = Color(1, 1, 1, 0)
 custom_maximum_size = Vector2(400, 115)
 layout_mode = 2
 offset_transform_enabled = true
+offset_transform_position = Vector2(0, 150)
+offset_transform_scale = Vector2(0.5, 0.5)
 texture_normal = ExtResource("15_4q6s5")
 texture_pressed = ExtResource("16_tern2")
 texture_hover = ExtResource("17_j8ktj")
@@ -453,6 +459,17 @@ shape = SubResource("RectangleShape2D_17yn8")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="UI/MarginContainer/Control/BuildingCostContainer/HoverEndZone" unique_id=1077358656]
 position = Vector2(163.5, -233)
 shape = SubResource("RectangleShape2D_t7pvp")
+
+[node name="SetupBox" parent="UI/MarginContainer/Control" unique_id=884512934 node_paths=PackedStringArray("ui_layer") instance=ExtResource("37_setup")]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -170.0
+offset_bottom = 0.0
+grow_vertical = 0
+ui_layer = NodePath("../../..")
 
 [node name="Discard" type="Control" parent="UI/MarginContainer" unique_id=671902019]
 visible = false

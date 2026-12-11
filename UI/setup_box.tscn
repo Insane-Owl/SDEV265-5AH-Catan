@@ -1,0 +1,61 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" uid="uid://ck3l5g22q7g15" path="res://assets/art/NinePatchRect box/NinePatchRect box.png" id="1_box"]
+[ext_resource type="Script" path="res://UI/setup_box.gd" id="2_script"]
+[ext_resource type="Texture2D" uid="uid://4dnfvy3wxy2l" path="res://assets/art/Roads, Settlments, Cities/Blue Road.png" id="3_blueroad"]
+[ext_resource type="Texture2D" uid="uid://01b5i05hy8x7" path="res://assets/art/Roads, Settlments, Cities/Red Road.png" id="4_redroad"]
+[ext_resource type="Texture2D" uid="uid://bomjgelcoo5t1" path="res://assets/art/Roads, Settlments, Cities/Green Road.png" id="5_greenroad"]
+[ext_resource type="Texture2D" uid="uid://dnsf4gtcjojcy" path="res://assets/art/Roads, Settlments, Cities/White Road.png" id="6_whiteroad"]
+[ext_resource type="Texture2D" uid="uid://dwtrhseaqvfpp" path="res://assets/art/Roads, Settlments, Cities/Blue settlment.png" id="7_blueset"]
+
+[node name="SetupBox" type="NinePatchRect"]
+offset_right = 340.0
+offset_bottom = 170.0
+texture = ExtResource("1_box")
+patch_margin_left = 20
+patch_margin_top = 20
+patch_margin_right = 20
+patch_margin_bottom = 20
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+script = ExtResource("2_script")
+road_textures_by_color = Dictionary[int, Texture2D]({
+0: ExtResource("3_blueroad"),
+1: ExtResource("4_redroad"),
+2: ExtResource("5_greenroad"),
+3: ExtResource("6_whiteroad")
+})
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 24
+
+[node name="SlotsContainer" type="HBoxContainer" parent="MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="SettlementSlot" type="TextureRect" parent="MarginContainer/SlotsContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(105, 105)
+layout_mode = 2
+texture = ExtResource("7_blueset")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RoadSlot" type="TextureRect" parent="MarginContainer/SlotsContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(125, 105)
+layout_mode = 2
+texture = ExtResource("3_blueroad")
+expand_mode = 1
+stretch_mode = 5

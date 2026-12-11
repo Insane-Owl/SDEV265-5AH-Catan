@@ -148,6 +148,7 @@ z_index = 1
 
 [node name="PromptLine" type="Line2D" parent="PromptContainer" unique_id=591278965]
 unique_name_in_owner = true
+z_index = 5
 texture_repeat = 2
 position = Vector2(2, 3)
 points = PackedVector2Array(130, -75, 130, 75, 0, 150, -130, 75, -130, -75, 0, -150)

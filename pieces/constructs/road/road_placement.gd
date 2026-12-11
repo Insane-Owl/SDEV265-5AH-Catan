@@ -1,11 +1,15 @@
 class_name RoadPlacement
 extends Node2D
 
+signal finished(placed_edge: HexEdge)
+
 @export var textures_by_color: Dictionary[Player.PlayerColor, Texture2D] = {}
 @export var player: Player
 @export var board: Board
 
 var building_manager := BuildingManager.new()
+var initial_setup: bool = false
+var required_intersection: HexIntersection = null
 var grabbed: bool = true
 
 var hovered_edge: HexEdge = null:
@@ -50,8 +54,11 @@ func _get_hovered_edge() -> HexEdge:
 
 func _put_down() -> void:
     var target_edge := _get_hovered_edge()
+    var placed_on: HexEdge = null
     if target_edge:
-        building_manager.build_road(board, target_edge, player)
+        if building_manager.build_road(board, target_edge, player, initial_setup):
+            placed_on = target_edge
     grabbed = false
     hovered_edge = null
+    finished.emit(placed_on)
     $AnimationPlayer.play("drop")

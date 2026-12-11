@@ -28,7 +28,8 @@ func set_hovered(is_hovered: bool) -> void:
 
 func is_valid_building_target(building_placement: BuildingPlacement) -> bool:
     if building_placement.data.building_level == 1:
-        return building_placement.player.can_afford_building("settlement") and building_placement.building_manager.can_place_settlement(self, building_placement.player)
+        var can_afford := building_placement.initial_setup or building_placement.player.can_afford_building("settlement")
+        return can_afford and building_placement.building_manager.can_place_settlement(self, building_placement.player, building_placement.initial_setup)
     elif building_placement.data.building_level == 2:
         return building_placement.player.can_afford_building("city") and building_placement.building_manager.can_upgrade_to_city(self, building_placement.player)
     return false

@@ -1,11 +1,14 @@
 class_name BuildingPlacement
 extends Node2D
 
+signal finished(placed_intersection: HexIntersection)
+
 @export var data: BuildingLevelData
 @export var player: Player
 @export var board: Board
 
 var building_manager := BuildingManager.new()
+var initial_setup: bool = false
 var grabbed: bool = true 
 
 var hovered_intersection: HexIntersection = null:
@@ -46,11 +49,15 @@ func _get_hovered_intersection() -> HexIntersection:
 
 func _put_down() -> void:
     var target_intersection := _get_hovered_intersection()
+    var placed_on: HexIntersection = null
     if target_intersection:
         if data.building_level == 1:
-            building_manager.build_settlement(target_intersection, player, data, board)
+            if building_manager.build_settlement(target_intersection, player, data, board, initial_setup):
+                placed_on = target_intersection
         elif data.building_level == 2:
-            building_manager.upgrade_to_city(board, target_intersection, player, data)
+            if building_manager.upgrade_to_city(board, target_intersection, player, data):
+                placed_on = target_intersection
     grabbed = false
     hovered_intersection = null
+    finished.emit(placed_on)
     $AnimationPlayer.play("drop")

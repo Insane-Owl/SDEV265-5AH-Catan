@@ -26,5 +26,8 @@ func set_hovered(is_hovered: bool) -> void:
         prompt_tween.tween_property($PlacementIndicator, "width", 0.0, 0.2)
 
 func is_valid_road_target(road_placement: RoadPlacement) -> bool:
-    return road_placement.player.can_afford_building("road") and road_placement.building_manager.can_place_road(self, road_placement.player)
+    if road_placement.required_intersection and self not in road_placement.required_intersection.adjacent_edges:
+        return false
+    var can_afford := road_placement.initial_setup or road_placement.player.can_afford_building("road")
+    return can_afford and road_placement.building_manager.can_place_road(self, road_placement.player)
 
