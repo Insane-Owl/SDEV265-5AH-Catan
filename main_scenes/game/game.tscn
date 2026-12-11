@@ -11,6 +11,7 @@
 [ext_resource type="Script" uid="uid://betkwd75uhkss" path="res://UI/main_game_buttons.gd" id="6_yf8p6"]
 [ext_resource type="Texture2D" uid="uid://b0i6uca60yxrb" path="res://assets/art/Main Game buttons/Build button down.png" id="7_nowd2"]
 [ext_resource type="AudioStream" uid="uid://cdmbg46h1hkgf" path="res://assets/audio/sound_effects/buttons/button_click.mp3" id="7_tern2"]
+[ext_resource type="Texture2D" uid="uid://c8wfpdxsgp5t7" path="res://assets/art/Building costs assets/Building costs card.png" id="8_cawvl"]
 [ext_resource type="Texture2D" uid="uid://dxbw4r6m6gr6k" path="res://assets/art/Main Game buttons/Build button over.png" id="8_iwp5b"]
 [ext_resource type="AudioStream" uid="uid://3l3rmwreij8f" path="res://assets/audio/sound_effects/buttons/button_hover.ogg" id="8_j8ktj"]
 [ext_resource type="BitMap" uid="uid://shjyq0j6btwj" path="res://assets/art/Main Game buttons/main_game_click_mask.png" id="9_nowd2"]
@@ -34,6 +35,7 @@
 [ext_resource type="PackedScene" uid="uid://m660fy4lwujq" path="res://UI/victory_point_tally.tscn" id="25_y00jc"]
 [ext_resource type="PackedScene" uid="uid://dcx7sniq5jwio" path="res://UI/player_banner.tscn" id="28_josya"]
 [ext_resource type="PackedScene" uid="uid://bvv7rgefr5eco" path="res://main_scenes/game_over/game_over.tscn" id="34_wh8m0"]
+[ext_resource type="PackedScene" uid="uid://baewdgeo14t7b" path="res://pieces/constructs/building/building_placement.tscn" id="36_hedxq"]
 
 [sub_resource type="GDScript" id="GDScript_vhjck"]
 resource_name = "move_robber"
@@ -186,6 +188,12 @@ text = "create road"
 script = SubResource("GDScript_dmgyf")
 board = NodePath("../../../../../Board")
 game_manager = NodePath("../../../../..")
+
+[node name="BuildingCostsCard" type="Sprite2D" parent="TestControls/Control/MarginContainer/VBoxContainer" unique_id=1274423594]
+visible = false
+position = Vector2(214, 580)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("8_cawvl")
 
 [node name="UI" type="CanvasLayer" parent="." unique_id=1956282517]
 
@@ -389,6 +397,9 @@ position = Vector2(223, 918)
 [node name="GameOver" parent="UI" unique_id=1224543345 instance=ExtResource("34_wh8m0")]
 visible = false
 z_index = 99
+
+[node name="BuildingPlacement" parent="." unique_id=2057428308 instance=ExtResource("36_hedxq")]
+data = ExtResource("4_c8nn8")
 
 [connection signal="dice_roll_pending_changed" from="." to="UI/MarginContainer/Control/DiceButton/RollDiceButton" method="_on_game_dice_roll_pending_changed"]
 [connection signal="game_over" from="." to="UI/GameOver" method="show_screen"]

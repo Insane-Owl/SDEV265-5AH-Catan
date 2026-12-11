@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://baewdgeo14t7b"]
+
+[ext_resource type="Script" uid="uid://dslcduenmtak4" path="res://pieces/constructs/building/building_placement.gd" id="1_khiwe"]
+[ext_resource type="Texture2D" uid="uid://dwtrhseaqvfpp" path="res://assets/art/Roads, Settlments, Cities/Blue settlment.png" id="1_wg5qb"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_17yn8"]
+radius = 1.0
+
+[node name="BuildingPlacement" type="Node2D" unique_id=2057428308]
+script = ExtResource("1_khiwe")
+
+[node name="BuildingSprite" type="Sprite2D" parent="." unique_id=1212529475]
+unique_name_in_owner = true
+z_index = 6
+position = Vector2(0, -7)
+scale = Vector2(0.25, 0.25)
+texture = ExtResource("1_wg5qb")
+
+[node name="DropHitbox" type="Area2D" parent="." unique_id=490061658]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DropHitbox" unique_id=692068349]
+shape = SubResource("CircleShape2D_17yn8")

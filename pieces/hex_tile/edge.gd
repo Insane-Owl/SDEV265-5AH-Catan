@@ -13,3 +13,4 @@ extends Area2D
 
 var endpoint_a: HexIntersection
 var endpoint_b: HexIntersection
+

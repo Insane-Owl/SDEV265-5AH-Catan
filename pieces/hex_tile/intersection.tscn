@@ -1,12 +1,59 @@
 [gd_scene format=3 uid="uid://b3g3t0urwx0il"]
 
 [ext_resource type="Script" uid="uid://dfwh3e31mgv8g" path="res://pieces/hex_tile/intersection.gd" id="1_affb5"]
+[ext_resource type="Texture2D" uid="uid://bwijagn5ibp5r" path="res://assets/art/Road and Settlment placment textures/Settlment placment texture.png" id="2_o6d48"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_17yn8"]
-radius = 24.0
+radius = 48.0
 
-[node name="Intersection" type="Area2D" unique_id=643112056]
+[sub_resource type="Animation" id="Animation_mgefi"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlacementIndicator/Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.28125, 0.28125)]
+}
+
+[sub_resource type="Animation" id="Animation_irhip"]
+resource_name = "loop"
+length = 2.0
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("PlacementIndicator/Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(-2, -2, -2),
+"update": 0,
+"values": [Vector2(0.35, 0.35), Vector2(0.4, 0.4), Vector2(0.35, 0.35)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_xleet"]
+_data = {
+&"RESET": SubResource("Animation_mgefi"),
+&"loop": SubResource("Animation_irhip")
+}
+
+[node name="Intersection" type="Area2D" unique_id=643112056 groups=["intersection"]]
 script = ExtResource("1_affb5")
+
+[node name="PlacementIndicator" type="Node2D" parent="." unique_id=363347632]
+unique_name_in_owner = true
+scale = Vector2(1e-05, 1e-05)
+
+[node name="Sprite2D" type="Sprite2D" parent="PlacementIndicator" unique_id=1426646128]
+scale = Vector2(0.28125, 0.28125)
+texture = ExtResource("2_o6d48")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1306212224]
 shape = SubResource("CircleShape2D_17yn8")
@@ -14,6 +61,10 @@ debug_color = Color(0, 0.6491478, 0.16691318, 0.41960785)
 
 [node name="BuildingContainer" type="Node2D" parent="." unique_id=829167426]
 unique_name_in_owner = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1800324083]
+libraries/ = SubResource("AnimationLibrary_xleet")
+autoplay = &"loop"
 
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
