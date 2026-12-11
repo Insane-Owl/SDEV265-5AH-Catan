@@ -3,8 +3,10 @@ extends Node2D
 
 @export var data: BuildingLevelData
 @export var player: Player
+@export var board: Board
 
-var grabbed: bool = true
+var building_manager := BuildingManager.new()
+var grabbed: bool = true 
 
 var hovered_intersection: HexIntersection = null:
     set(value):
@@ -16,13 +18,21 @@ var hovered_intersection: HexIntersection = null:
         if is_instance_valid(hovered_intersection):
             hovered_intersection.set_hovered(true) # set new
 
+func _ready() -> void:
+    add_child(building_manager) 
+    global_position = get_global_mouse_position() # follow mouse
+    if data and player:
+        %BuildingSprite.texture = data.textures_by_color[player.color]
+    $AnimationPlayer.play("pickup")
+    AudioManager.play_sfx(preload("res://assets/audio/sound_effects/chip_clicks/chips-stack-1.ogg"), -10.0)
+
 func _process(_delta: float) -> void:
     if grabbed:
         global_position = get_global_mouse_position()
         hovered_intersection = _get_hovered_intersection() 
 
 func _input(event: InputEvent) -> void:
-    if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
+    if grabbed and event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
         _put_down()
 
 func _get_hovered_intersection() -> HexIntersection:
@@ -35,6 +45,12 @@ func _get_hovered_intersection() -> HexIntersection:
     return null
 
 func _put_down() -> void:
+    var target_intersection := _get_hovered_intersection()
+    if target_intersection:
+        if data.building_level == 1:
+            building_manager.build_settlement(target_intersection, player, data, board)
+        elif data.building_level == 2:
+            building_manager.upgrade_to_city(board, target_intersection, player, data)
     grabbed = false
     hovered_intersection = null
-    queue_free()
+    $AnimationPlayer.play("drop")

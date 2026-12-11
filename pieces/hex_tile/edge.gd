@@ -13,4 +13,18 @@ extends Area2D
 
 var endpoint_a: HexIntersection
 var endpoint_b: HexIntersection
+var prompt_tween: Tween
+
+func set_hovered(is_hovered: bool) -> void:
+    if prompt_tween and prompt_tween.is_valid():
+        prompt_tween.kill()
+    prompt_tween = create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_CUBIC)
+
+    if is_hovered:
+        prompt_tween.tween_property($PlacementIndicator, "width", 18.0, 0.2)
+    else:
+        prompt_tween.tween_property($PlacementIndicator, "width", 0.0, 0.2)
+
+func is_valid_road_target(road_placement: RoadPlacement) -> bool:
+    return road_placement.player.can_afford_building("road") and road_placement.building_manager.can_place_road(self, road_placement.player)
 

@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://c8wfpdxsgp5t7" path="res://assets/art/Building costs assets/Building costs card.png" id="1_jltyd"]
 [ext_resource type="Texture2D" uid="uid://c3amf2uup2txa" path="res://assets/art/Building costs assets/Building costs road.png" id="2_f3m7x"]
+[ext_resource type="Script" uid="uid://3b60v37kbx5q" path="res://UI/building_card/building_cost_card.gd" id="2_nw4sa"]
 [ext_resource type="Texture2D" uid="uid://3rosy7cf4vog" path="res://assets/art/Building costs assets/Building costs road over.png" id="3_jc6ox"]
 [ext_resource type="Texture2D" uid="uid://dwcsu266jhvwg" path="res://assets/art/Building costs assets/Building costs settlement.png" id="4_hipsc"]
 [ext_resource type="Texture2D" uid="uid://4dnfvy3wxy2l" path="res://assets/art/Roads, Settlments, Cities/Blue Road.png" id="4_wefij"]
@@ -10,8 +11,13 @@
 [ext_resource type="Texture2D" uid="uid://w7vkl6v1cu88" path="res://assets/art/Building costs assets/Building costs City.png" id="6_ngnrg"]
 [ext_resource type="Texture2D" uid="uid://dwtrhseaqvfpp" path="res://assets/art/Roads, Settlments, Cities/Blue settlment.png" id="7_iufi0"]
 [ext_resource type="Texture2D" uid="uid://bm0jsuc7hpqhg" path="res://assets/art/Building costs assets/Building costs City over.png" id="7_wefij"]
+[ext_resource type="Script" uid="uid://4mvonrladbey" path="res://UI/building_card/building_button.gd" id="8_nl6f8"]
+[ext_resource type="Resource" uid="uid://143ahjituwfc" path="res://pieces/constructs/building/building_levels/settlement.tres" id="9_5d7mi"]
 [ext_resource type="Texture2D" uid="uid://f8kfhl82wq08" path="res://assets/art/Roads, Settlments, Cities/Blue Citie.png" id="10_xpjf8"]
 [ext_resource type="Texture2D" uid="uid://bdo6wc6e20hpv" path="res://assets/art/Building costs assets/Building costs City disabled.png" id="11_nl6f8"]
+[ext_resource type="Resource" uid="uid://b0a8513jc06k5" path="res://pieces/constructs/building/building_levels/city.tres" id="14_x4jnx"]
+[ext_resource type="Script" uid="uid://ckom2nha725j5" path="res://UI/building_card/road_button.gd" id="15_roadbtn"]
+[ext_resource type="Texture2D" uid="uid://6tdmbsxrwmr8" path="res://assets/art/Building costs assets/Building costs settlement disabled.png" id="16_setdis"]
 
 [node name="BuildingCostCard" type="TextureRect" unique_id=2102480348]
 offset_right = 370.7143
@@ -19,6 +25,7 @@ offset_bottom = 519.0
 texture = ExtResource("1_jltyd")
 expand_mode = 3
 stretch_mode = 4
+script = ExtResource("2_nw4sa")
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=791046580]
 layout_mode = 1
@@ -34,7 +41,8 @@ theme_override_constants/margin_top = 117
 layout_mode = 2
 theme_override_constants/separation = 0
 
-[node name="TextureButton" type="TextureButton" parent="MarginContainer/VBoxContainer" unique_id=499301230]
+[node name="RoadButton" type="TextureButton" parent="MarginContainer/VBoxContainer" unique_id=499301230]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 texture_normal = ExtResource("2_f3m7x")
@@ -42,24 +50,28 @@ texture_hover = ExtResource("3_jc6ox")
 texture_disabled = ExtResource("4_xpjf8")
 ignore_texture_size = true
 stretch_mode = 4
+script = ExtResource("15_roadbtn")
 
-[node name="RoadSprite" type="Sprite2D" parent="MarginContainer/VBoxContainer/TextureButton" unique_id=252446206]
+[node name="RoadSprite" type="Sprite2D" parent="MarginContainer/VBoxContainer/RoadButton" unique_id=252446206]
 unique_name_in_owner = true
 visible = false
 position = Vector2(371, 81.00001)
 scale = Vector2(0.4, 0.4)
 texture = ExtResource("4_wefij")
 
-[node name="TextureButton2" type="TextureButton" parent="MarginContainer/VBoxContainer" unique_id=867842281]
+[node name="SettlementButton" type="TextureButton" parent="MarginContainer/VBoxContainer" unique_id=867842281]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 texture_normal = ExtResource("4_hipsc")
 texture_hover = ExtResource("5_abga7")
-texture_disabled = ExtResource("4_hipsc")
+texture_disabled = ExtResource("16_setdis")
 ignore_texture_size = true
 stretch_mode = 4
+script = ExtResource("8_nl6f8")
+data = ExtResource("9_5d7mi")
 
-[node name="BuildingSprite" type="Sprite2D" parent="MarginContainer/VBoxContainer/TextureButton2" unique_id=1127052003]
+[node name="BuildingSprite" type="Sprite2D" parent="MarginContainer/VBoxContainer/SettlementButton" unique_id=1127052003]
 unique_name_in_owner = true
 visible = false
 z_index = 2
@@ -67,19 +79,25 @@ position = Vector2(386, 81)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("7_iufi0")
 
-[node name="TextureButton3" type="TextureButton" parent="MarginContainer/VBoxContainer" unique_id=1163583507]
+[node name="CityButton" type="TextureButton" parent="MarginContainer/VBoxContainer" unique_id=1163583507]
+unique_name_in_owner = true
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
-disabled = true
 texture_normal = ExtResource("6_ngnrg")
 texture_hover = ExtResource("7_wefij")
 texture_disabled = ExtResource("11_nl6f8")
 ignore_texture_size = true
 stretch_mode = 4
+script = ExtResource("8_nl6f8")
+data = ExtResource("14_x4jnx")
 
-[node name="BuildingSprite" type="Sprite2D" parent="MarginContainer/VBoxContainer/TextureButton3" unique_id=1762017780]
+[node name="BuildingSprite" type="Sprite2D" parent="MarginContainer/VBoxContainer/CityButton" unique_id=1762017780]
 visible = false
 z_index = 2
 position = Vector2(384, 83)
 scale = Vector2(0.25, 0.25)
 texture = ExtResource("10_xpjf8")
+
+[connection signal="button_down" from="MarginContainer/VBoxContainer/RoadButton" to="MarginContainer/VBoxContainer/RoadButton" method="_on_button_down"]
+[connection signal="button_down" from="MarginContainer/VBoxContainer/SettlementButton" to="MarginContainer/VBoxContainer/SettlementButton" method="_on_button_down"]
+[connection signal="button_down" from="MarginContainer/VBoxContainer/CityButton" to="MarginContainer/VBoxContainer/CityButton" method="_on_button_down"]

@@ -26,5 +26,9 @@ func set_hovered(is_hovered: bool) -> void:
     else:
         prompt_tween.tween_property(%PlacementIndicator, "scale", Vector2.ZERO, 0.2)
 
-func is_valid_building_target(building: BuildingPlacement) -> bool:
-    return true
+func is_valid_building_target(building_placement: BuildingPlacement) -> bool:
+    if building_placement.data.building_level == 1:
+        return building_placement.player.can_afford_building("settlement") and building_placement.building_manager.can_place_settlement(self, building_placement.player)
+    elif building_placement.data.building_level == 2:
+        return building_placement.player.can_afford_building("city") and building_placement.building_manager.can_upgrade_to_city(self, building_placement.player)
+    return false
