@@ -16,6 +16,8 @@ var robber_pending : bool = false
 @export var dice_visuals : DiceVisuals
 @export var resource_manager: ResourceManager
 @export var victory_sfx: AudioStream
+@export var discard_box: DiscardBox
+
 signal dice_roll_pending_changed(pending: bool)
 signal roll_phase_complete
 signal turn_ended
@@ -28,26 +30,28 @@ func _ready() -> void:
 	start_game()
 	
 func roll_dice() -> void: 
-	if game_status != "playing":
-		print("The Game is over")
-		return
-	if not dice_roll_pending:
-		print("You cannot roll again")
-		return
-	dice_roll_pending = false
-	var dice = Dice.new()
-	var total = dice.generate_number()
-	dice_visuals.show_roll([dice.first_dice, dice.second_dice])
-	await get_tree().create_timer(2.4).timeout # allow player's brains to process what number was rolled before gathering resources
-	if total == 7:
-		robber_pending = true
-		await move_robber()
-		print("Robber activated")
-	else:
-		print(total)
-		await resource_manager.distribute_resources(board, total)
-	roll_phase_complete.emit()
-		
+    if game_status != "playing":
+        print("The Game is over")
+        return
+    if not dice_roll_pending:
+        print("You cannot roll again")
+        return
+    dice_roll_pending = false
+    var dice = Dice.new()
+    var total = dice.generate_number()
+    dice_visuals.show_roll([dice.first_dice, dice.second_dice])
+    await get_tree().create_timer(2.4).timeout # allow player's brains to process what number was rolled before gathering resources
+    if total == 7:
+        if discard_box:
+            await discard_box.run_discard_phase(players, get_current_player())
+        robber_pending = true
+        await move_robber()
+        print("Robber activated")
+    else:
+        print(total)
+        await resource_manager.distribute_resources(board, total)
+    roll_phase_complete.emit()
+        
 func next_turn()-> void: 
 	if game_status != "playing":
 		print("The Game is over")
@@ -71,7 +75,6 @@ func check_winner() -> bool:
 		if victory_sfx and game_status != "Finished":
 			AudioManager.play_sfx(victory_sfx, -5.0)
 		game_status = "Finished"
-		game_over.emit(players)
 		return true
 	else:
 		return false
@@ -81,7 +84,6 @@ func start_game():
 	for i in range (4):
 		var player = Player.new()
 		player.victory_points_changed.connect(victory_points_changed.emit.bind(player)) # pass on the player's signal, binding the player to it
-		player.victory_points_changed.connect(check_winner) # check winner when the player's victory points change
 		player.player_id = i + 1
 		player.color = Player.PlayerColor.values()[i]
 		player_container.add_child(player)
@@ -100,4 +102,6 @@ func move_robber() -> void:
 		board.robber.must_move = true
 		await board.robber.tile_changed
 		robber_pending = false
+			
+	
 	

@@ -26,24 +26,24 @@ var grabbed: bool = false:
 var robber_tween: Tween
 var prompt_tween: Tween
 var hovered_tile: HexTile = null:
-	set(value):
-		if hovered_tile == value:
-			return # is already set
-		if is_instance_valid(hovered_tile):
-			hovered_tile.set_hovered(false) # remove old
-		hovered_tile = value
-		if is_instance_valid(hovered_tile):
-			hovered_tile.set_hovered(true) # set new
+    set(value):
+        if hovered_tile == value:
+            return # is already set
+        if is_instance_valid(hovered_tile):
+            hovered_tile.set_hovered(false) # remove old
+        hovered_tile = value
+        if is_instance_valid(hovered_tile):
+            hovered_tile.set_hovered(true) # set new
 
 func _ready() -> void:
 	%PromptLine.points = %PromptPath.curve.get_baked_points()
 
 func _process(_delta: float) -> void:
-	if grabbed:
-		global_position = get_global_mouse_position()
-		hovered_tile = _get_hovered_tile()
-	else:
-		hovered_tile = null
+    if grabbed:
+        global_position = get_global_mouse_position()
+        hovered_tile = _get_hovered_tile()
+    else:
+        hovered_tile = null
 
 func move(pos: Vector2, time: float = 0.3) -> void:
 	if robber_tween:
@@ -93,19 +93,19 @@ func _pick_up() -> void:
 	grabbed = true
 
 func _put_down() -> void:
-	anim_player.play("put_down")
-	var target_tile := _get_hovered_tile()
-	if target_tile:
-		current_tile = target_tile
-		must_move = false
-	hovered_tile = null
-	grabbed = false
+    anim_player.play("put_down")
+    var target_tile := _get_hovered_tile()
+    if target_tile:
+        current_tile = target_tile
+        must_move = false
+    hovered_tile = null
+    grabbed = false
 
 func _get_hovered_tile() -> HexTile:
-	for area in %DropHitbox.get_overlapping_areas():
-		if not area.is_in_group("tile"):
-			continue
-		var tile: HexTile = area.get_parent()
-		if tile and tile.is_valid_robber_target(self):
-			return tile
-	return null
+    for area in %DropHitbox.get_overlapping_areas():
+        if not area.is_in_group("tile"):
+            continue
+        var tile: HexTile = area.get_parent()
+        if tile and tile.is_valid_robber_target(self):
+            return tile
+    return null

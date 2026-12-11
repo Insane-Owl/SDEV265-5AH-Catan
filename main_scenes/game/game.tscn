@@ -34,6 +34,7 @@
 [ext_resource type="PackedScene" uid="uid://dcx7sniq5jwio" path="res://UI/player_banner.tscn" id="28_josya"]
 [ext_resource type="Script" uid="uid://dg3bb1dol7js0" path="res://UI/building_cost_container.gd" id="31_t7pvp"]
 [ext_resource type="Script" uid="uid://kthgq255xxkn" path="res://UI/card_hand.gd" id="33_cawvl"]
+[ext_resource type="PackedScene" uid="uid://c8yf883w7nqd3" path="res://UI/discard_box.tscn" id="33_t7pvp"]
 [ext_resource type="PackedScene" uid="uid://dema4qlk40kcp" path="res://UI/resource_card.tscn" id="34_hedxq"]
 [ext_resource type="PackedScene" uid="uid://bvv7rgefr5eco" path="res://main_scenes/game_over/game_over.tscn" id="34_wh8m0"]
 [ext_resource type="PackedScene" uid="uid://dl86r64bofyav" path="res://UI/building_cost_card.tscn" id="36_hedxq"]
@@ -46,6 +47,30 @@ script/source = "extends Button
 
 func _on_pressed() -> void:
     board.place_robber(board.tiles.pick_random())
+"
+
+[sub_resource type="GDScript" id="GDScript_t7pvp"]
+resource_name = "roll 7"
+script/source = "extends Button
+
+@export var game_manager: GameManager
+
+func _on_pressed() -> void:
+    if game_manager.robber_pending:
+        return
+    var was_roll_pending := game_manager.dice_roll_pending
+    game_manager.dice_roll_pending = false
+    game_manager.dice_visuals.show_roll([3, 4])
+    await get_tree().create_timer(2.4).timeout
+    if game_manager.discard_box:
+        await game_manager.discard_box.run_discard_phase(game_manager.players, game_manager.get_current_player())
+    game_manager.robber_pending = true
+    await game_manager.move_robber()
+    print(\"Robber activated\")
+    if was_roll_pending:
+        game_manager.roll_phase_complete.emit()
+    else:
+        game_manager.dice_visuals.reset()
 "
 
 [sub_resource type="GDScript" id="GDScript_c8nn8"]
@@ -149,13 +174,14 @@ size = Vector2(196, 459)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t7pvp"]
 size = Vector2(409, 550)
 
-[node name="Game" type="Node2D" unique_id=2042156156 node_paths=PackedStringArray("board", "player_container", "dice_visuals", "resource_manager")]
+[node name="Game" type="Node2D" unique_id=2042156156 node_paths=PackedStringArray("board", "player_container", "dice_visuals", "resource_manager", "discard_box")]
 script = ExtResource("1_6dm7f")
 board = NodePath("Board")
 player_container = NodePath("Players")
 dice_visuals = NodePath("UI/DiceVisuals")
 resource_manager = NodePath("ResourceManager")
 victory_sfx = ExtResource("2_wh8m0")
+discard_box = NodePath("UI/MarginContainer/Discard/DiscardBox")
 
 [node name="ResourceManager" type="Node" parent="." unique_id=1314074088]
 script = ExtResource("2_onchf")
@@ -201,6 +227,12 @@ layout_mode = 2
 text = "randomly move robber"
 script = SubResource("GDScript_vhjck")
 board = NodePath("../../../../../Board")
+
+[node name="roll 7" type="Button" parent="TestControls/Control/MarginContainer/VBoxContainer" unique_id=1604071159 node_paths=PackedStringArray("game_manager")]
+layout_mode = 2
+text = "roll 7"
+script = SubResource("GDScript_t7pvp")
+game_manager = NodePath("../../../../..")
 
 [node name="create building" type="Button" parent="TestControls/Control/MarginContainer/VBoxContainer" unique_id=518391895 node_paths=PackedStringArray("board", "game_manager")]
 layout_mode = 2
@@ -373,6 +405,7 @@ script = ExtResource("25_josya")
 tally_scene = ExtResource("25_y00jc")
 
 [node name="CurrentPlayerIndicator" type="Control" parent="UI/MarginContainer/Control" unique_id=1631014581]
+z_index = 2
 layout_mode = 1
 anchors_preset = 0
 offset_right = 450.0
@@ -421,6 +454,38 @@ shape = SubResource("RectangleShape2D_17yn8")
 position = Vector2(163.5, -233)
 shape = SubResource("RectangleShape2D_t7pvp")
 
+[node name="Discard" type="Control" parent="UI/MarginContainer" unique_id=671902019]
+visible = false
+layout_mode = 2
+
+[node name="BackgroundDim" type="ColorRect" parent="UI/MarginContainer/Discard" unique_id=518217886]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -24.0
+offset_top = -24.0
+offset_right = 24.0
+offset_bottom = 24.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.4862745)
+
+[node name="DiscardBox" parent="UI/MarginContainer/Discard" unique_id=235853659 node_paths=PackedStringArray("card_hand", "player_indicator", "discard_overlay", "background_overlay") instance=ExtResource("33_t7pvp")]
+layout_mode = 1
+offset_left = 429.90692
+offset_top = 140.0
+offset_right = -429.90698
+offset_bottom = -334.0
+card_hand = NodePath("../../../CardHand")
+player_indicator = NodePath("../../Control/CurrentPlayerIndicator")
+discard_overlay = NodePath("..")
+background_overlay = NodePath("../BackgroundDim")
+
+[node name="DiceVisuals" parent="UI" unique_id=2100794946 instance=ExtResource("24_yf8p6")]
+unique_name_in_owner = true
+position = Vector2(223, 918)
+
 [node name="CardHand" type="Control" parent="UI" unique_id=1797917948 node_paths=PackedStringArray("game_manager")]
 layout_mode = 3
 anchors_preset = 7
@@ -450,10 +515,6 @@ mouse_filter = 2
 theme_override_constants/separation = -79
 alignment = 1
 
-[node name="DiceVisuals" parent="UI" unique_id=2100794946 instance=ExtResource("24_yf8p6")]
-unique_name_in_owner = true
-position = Vector2(223, 918)
-
 [node name="GameOver" parent="UI" unique_id=1224543345 instance=ExtResource("34_wh8m0")]
 visible = false
 z_index = 99
@@ -470,6 +531,7 @@ z_index = 99
 [connection signal="victory_points_changed" from="." to="UI/MarginContainer/Control/VictoryPointBoard/MarginContainer/VictoryPointBoardContainer" method="_on_game_victory_points_changed"]
 [connection signal="pressed" from="TestControls/Control/MarginContainer/VBoxContainer/regenerate" to="Board" method="generate"]
 [connection signal="pressed" from="TestControls/Control/MarginContainer/VBoxContainer/move robber" to="TestControls/Control/MarginContainer/VBoxContainer/move robber" method="_on_pressed"]
+[connection signal="pressed" from="TestControls/Control/MarginContainer/VBoxContainer/roll 7" to="TestControls/Control/MarginContainer/VBoxContainer/roll 7" method="_on_pressed"]
 [connection signal="pressed" from="TestControls/Control/MarginContainer/VBoxContainer/create building" to="TestControls/Control/MarginContainer/VBoxContainer/create building" method="_on_pressed"]
 [connection signal="pressed" from="TestControls/Control/MarginContainer/VBoxContainer/upgrade building" to="TestControls/Control/MarginContainer/VBoxContainer/upgrade building" method="_on_pressed"]
 [connection signal="pressed" from="TestControls/Control/MarginContainer/VBoxContainer/create road" to="TestControls/Control/MarginContainer/VBoxContainer/create road" method="_on_pressed"]
