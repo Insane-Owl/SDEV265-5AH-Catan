@@ -1,21 +1,20 @@
 class_name GameManager
 extends Node
 var current_player : int = 1:
-	set(value):
-		current_player = value
-		player_changed.emit(get_current_player())
+    set(value):
+        current_player = value
+        player_changed.emit(get_current_player())
 var game_status : String = "Start"
 var players : Array[Player] = []
 var dice_roll_pending: bool = false:
-	set(value):
-		dice_roll_pending = value
-		dice_roll_pending_changed.emit(dice_roll_pending)
+    set(value):
+        dice_roll_pending = value
+        dice_roll_pending_changed.emit(dice_roll_pending)
 var robber_pending : bool = false
 @export var board : Board
 @export var player_container : Node
 @export var dice_visuals : DiceVisuals
 @export var resource_manager: ResourceManager
-@export var victory_sfx: AudioStream
 @export var discard_box: DiscardBox
 
 signal dice_roll_pending_changed(pending: bool)
@@ -27,8 +26,8 @@ signal victory_points_changed(player: Player)
 signal game_over(players: Array[Player])
 
 func _ready() -> void:
-	start_game()
-	
+    start_game()
+    
 func roll_dice() -> void: 
     if game_status != "playing":
         print("The Game is over")
@@ -53,55 +52,53 @@ func roll_dice() -> void:
     roll_phase_complete.emit()
         
 func next_turn()-> void: 
-	if game_status != "playing":
-		print("The Game is over")
-		return
-	if dice_roll_pending == true:
-		print("You must roll the dice")
-		return
-	if robber_pending == true:
-		print("You must move the robber")
-		return
-	if check_winner():
-		return
-	current_player = wrapi(current_player + 1, 1, 5) # wrap current player back to one once it passes 4. max is exclusive, hence 5 and not 4
-	dice_roll_pending = true
-	print("Current player:", current_player)
-	turn_ended.emit()
-	
+    if game_status != "playing":
+        print("The Game is over")
+        return
+    if dice_roll_pending == true:
+        print("You must roll the dice")
+        return
+    if robber_pending == true:
+        print("You must move the robber")
+        return
+    if check_winner():
+        return
+    current_player = wrapi(current_player + 1, 1, 5) # wrap current player back to one once it passes 4. max is exclusive, hence 5 and not 4
+    dice_roll_pending = true
+    print("Current player:", current_player)
+    turn_ended.emit()
+    
 func check_winner() -> bool:
-	if get_current_player().victory_points >= 10:
-		print("The player has won")
-		if victory_sfx and game_status != "Finished":
-			AudioManager.play_sfx(victory_sfx, -5.0)
-		game_status = "Finished"
-		return true
-	else:
-		return false
+    if get_current_player().victory_points >= 10:
+        print("The player has won")
+        game_status = "Finished"
+        game_over.emit(players)
+        return true
+    else:
+        return false
 
 func start_game():
-	# create players
-	for i in range (4):
-		var player = Player.new()
-		player.victory_points_changed.connect(victory_points_changed.emit.bind(player)) # pass on the player's signal, binding the player to it
-		player.player_id = i + 1
-		player.color = Player.PlayerColor.values()[i]
-		player_container.add_child(player)
-		players.append(player)
-		player_created.emit(player)
-	current_player = 1
-	dice_roll_pending = true
-	game_status = "playing"
-	print("Start Playing")
-		
+    # create players
+    for i in range (4):
+        var player = Player.new()
+        player.victory_points_changed.connect(victory_points_changed.emit.bind(player)) # pass on the player's signal, binding the player to it
+        player.victory_points_changed.connect(check_winner) # check winner when the player's victory points change
+        player.player_id = i + 1
+        player.color = Player.PlayerColor.values()[i]
+        player_container.add_child(player)
+        players.append(player)
+        player_created.emit(player)
+    current_player = 1
+    dice_roll_pending = true
+    game_status = "playing"
+    print("Start Playing")
+        
 func get_current_player() -> Player:
-	return players[current_player - 1]
-	
+    return players[current_player - 1]
+    
 func move_robber() -> void: 
-	if robber_pending == true:
-		board.robber.must_move = true
-		await board.robber.tile_changed
-		robber_pending = false
-			
-	
-	
+    if robber_pending == true:
+        board.robber.must_move = true
+        await board.robber.tile_changed
+        robber_pending = false
+    

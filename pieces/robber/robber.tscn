@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://y008r4oivx14" path="res://pieces/robber/robber.gd" id="1_7r14l"]
 [ext_resource type="Texture2D" uid="uid://c67p7ax4fw3jx" path="res://assets/art/Robber/Robber.png" id="1_ywdp6"]
-[ext_resource type="AudioStream" uid="uid://c45k04pgxdbg5" path="res://assets/audio/sound_effects/chip_clicks/chips-stack-6.ogg" id="2_bjpmd"]
+[ext_resource type="AudioStream" uid="uid://gijxykbv644u" path="res://assets/audio/sound_effects/chip_clicks/chips-stack-1.ogg" id="2_bjpmd"]
 [ext_resource type="Texture2D" uid="uid://bfnnmjkrpddlb" path="res://assets/art/Road and Settlment placment textures/Road placment texture shadowed.png" id="4_bjpmd"]
 
 [sub_resource type="Animation" id="Animation_7r14l"]
