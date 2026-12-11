@@ -25,6 +25,15 @@ var grabbed: bool = false:
             move(current_tile.position, 0.1)
 var robber_tween: Tween
 var prompt_tween: Tween
+var hovered_tile: HexTile = null:
+    set(value):
+        if hovered_tile == value:
+            return # is already set
+        if is_instance_valid(hovered_tile):
+            hovered_tile.set_hovered(false) # remove old
+        hovered_tile = value
+        if is_instance_valid(hovered_tile):
+            hovered_tile.set_hovered(true) # set new
 
 func _ready() -> void:
     %PromptLine.points = %PromptPath.curve.get_baked_points()
@@ -32,6 +41,9 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
     if grabbed:
         global_position = get_global_mouse_position()
+        hovered_tile = _get_hovered_tile()
+    else:
+        hovered_tile = null
 
 func move(pos: Vector2, time: float = 0.3) -> void:
     if robber_tween:
@@ -80,15 +92,18 @@ func _pick_up() -> void:
 
 func _put_down() -> void:
     anim_player.play("put_down")
-    print(%DropHitbox.get_overlapping_areas())
-    var overlapping_tiles = []
-    for node in %DropHitbox.get_overlapping_areas():
-        if node.is_in_group("tile"):
-            overlapping_tiles.append(node)
-    if not overlapping_tiles.is_empty():
-        var tile = overlapping_tiles[0].get_parent()
-        if not tile == current_tile:
-            current_tile = tile
-            must_move = false
-
+    var target_tile := _get_hovered_tile()
+    if target_tile:
+        current_tile = target_tile
+        must_move = false
+    hovered_tile = null
     grabbed = false
+
+func _get_hovered_tile() -> HexTile:
+    for area in %DropHitbox.get_overlapping_areas():
+        if not area.is_in_group("tile"):
+            continue
+        var tile: HexTile = area.get_parent()
+        if tile and tile.is_valid_robber_target(self):
+            return tile
+    return null
