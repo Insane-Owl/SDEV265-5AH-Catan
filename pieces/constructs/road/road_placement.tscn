@@ -1,0 +1,138 @@
+[gd_scene format=3 uid="uid://vq6gd7yqon5y"]
+
+[ext_resource type="Script" uid="uid://d4jmxtuoeqxsg" path="res://pieces/constructs/road/road_placement.gd" id="1_script"]
+[ext_resource type="Texture2D" uid="uid://4dnfvy3wxy2l" path="res://assets/art/Roads, Settlments, Cities/Blue Road.png" id="2_nqwmy"]
+[ext_resource type="Texture2D" uid="uid://01b5i05hy8x7" path="res://assets/art/Roads, Settlments, Cities/Red Road.png" id="3_fuhnu"]
+[ext_resource type="Texture2D" uid="uid://bomjgelcoo5t1" path="res://assets/art/Roads, Settlments, Cities/Green Road.png" id="4_lbchy"]
+[ext_resource type="Texture2D" uid="uid://dnsf4gtcjojcy" path="res://assets/art/Roads, Settlments, Cities/White Road.png" id="5_bnlve"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_17yn8"]
+radius = 1.0
+
+[sub_resource type="Animation" id="Animation_7p802"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RoadSprite:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.4, 0.4)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RoadSprite:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_1eqju"]
+resource_name = "drop"
+length = 0.19999999999999998
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RoadSprite:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector2(0.4, 0.4), Vector2(0.2, 0.2)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RoadSprite:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.2),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [1.0, 0.0]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_pickup"]
+resource_name = "pickup"
+length = 0.15
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("RoadSprite:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [Vector2(0.2, 0.2), Vector2(0.4, 0.4)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("RoadSprite:modulate:a")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.15),
+"transitions": PackedFloat32Array(0.5, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dp7bl"]
+_data = {
+&"RESET": SubResource("Animation_7p802"),
+&"drop": SubResource("Animation_1eqju"),
+&"pickup": SubResource("Animation_pickup")
+}
+
+[node name="RoadPlacement" type="Node2D" unique_id=811922417]
+script = ExtResource("1_script")
+textures_by_color = Dictionary[int, Texture2D]({
+0: ExtResource("2_nqwmy"),
+1: ExtResource("3_fuhnu"),
+2: ExtResource("4_lbchy"),
+3: ExtResource("5_bnlve")
+})
+
+[node name="RoadSprite" type="Sprite2D" parent="." unique_id=38548218]
+unique_name_in_owner = true
+z_index = 99
+scale = Vector2(0.4, 0.4)
+texture = ExtResource("2_nqwmy")
+
+[node name="DropHitbox" type="Area2D" parent="." unique_id=1479500775]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DropHitbox" unique_id=735403340]
+shape = SubResource("CircleShape2D_17yn8")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1117791350]
+libraries/ = SubResource("AnimationLibrary_dp7bl")

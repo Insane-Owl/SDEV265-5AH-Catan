@@ -68,7 +68,7 @@ func _spread_tiles() -> void:
         tiles.append(tile)
         tile.position = board_template.map_to_local(cell_coord) + board_template.position # add template position to match the offset
         board_tiles.add_child(tile)
-    AudioManager.play_sfx(preload("res://assets/audio/sound_effects/tile_place.ogg"), -12.0)
+    AudioManager.play_sfx(preload("res://assets/audio/sound_effects/tile_place.ogg"), -3.0)
 
 func _spread_chits() -> void:
     var evenly_spread: bool = false
@@ -96,7 +96,7 @@ func _spread_chits() -> void:
                     if adjacent_tile.chit and adjacent_tile.chit.number in unfair_chits:
                         evenly_spread = false
                         break
-    AudioManager.play_sfx(preload("res://assets/audio/sound_effects/chit_place.ogg"), -15.0)
+    AudioManager.play_sfx(preload("res://assets/audio/sound_effects/chit_place.ogg"), -5.0)
 func _build_board_graph() -> void:
     var tile_size: Vector2 = Vector2(board_template.tile_set.tile_size)
     var rad_x: float = tile_size.x / 2.0

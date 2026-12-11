@@ -15,7 +15,10 @@ var robber_pending : bool = false
 @export var player_container : Node
 @export var dice_visuals : DiceVisuals
 @export var resource_manager: ResourceManager
+@export var discard_box: DiscardBox
+@export var setup_box: SetupBox
 
+@export var victory_sfx: AudioStream
 signal dice_roll_pending_changed(pending: bool)
 signal roll_phase_complete
 signal turn_ended
@@ -40,6 +43,8 @@ func roll_dice() -> void:
     dice_visuals.show_roll([dice.first_dice, dice.second_dice])
     await get_tree().create_timer(2.4).timeout # allow player's brains to process what number was rolled before gathering resources
     if total == 7:
+        if discard_box:
+            await discard_box.run_discard_phase(players, get_current_player())
         robber_pending = true
         await move_robber()
         print("Robber activated")
@@ -68,6 +73,8 @@ func next_turn()-> void:
 func check_winner() -> bool:
     if get_current_player().victory_points >= 10:
         print("The player has won")
+        if victory_sfx and game_status != "Finished":
+            AudioManager.play_sfx(victory_sfx, -5.0)
         game_status = "Finished"
         game_over.emit(players)
         return true
@@ -86,8 +93,12 @@ func start_game():
         players.append(player)
         player_created.emit(player)
     current_player = 1
-    dice_roll_pending = true
     game_status = "playing"
+    dice_roll_pending = false
+    if setup_box:
+        await setup_box.run_setup_phase(self)
+    current_player = 1
+    dice_roll_pending = true
     print("Start Playing")
         
 func get_current_player() -> Player:

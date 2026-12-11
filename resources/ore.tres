@@ -1,12 +1,10 @@
 [gd_resource type="Resource" script_class="GameResource" format=3 uid="uid://bf5jwsj4mrjej"]
 
 [ext_resource type="Script" uid="uid://cptcnfnhc76u5" path="res://resources/base/game_resource.gd" id="1_a8y0q"]
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_a8y0q"]
-load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
+[ext_resource type="Texture2D" uid="uid://bydg71j1sxb62" path="res://assets/art/Resource cards/Resource card Ore.png" id="1_y2o02"]
 
 [resource]
 script = ExtResource("1_a8y0q")
 name = "Ore"
-icon = SubResource("CompressedTexture2D_a8y0q")
+card_texture = ExtResource("1_y2o02")
 metadata/_custom_type_script = "uid://cptcnfnhc76u5"
