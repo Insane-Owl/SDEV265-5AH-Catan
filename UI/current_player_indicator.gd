@@ -14,6 +14,8 @@ func _ready() -> void:
 func _on_game_player_changed(player: Player) -> void:
     if not _active_banner or not _inactive_banner:
         return
+    if _active_banner.player == player:
+        return
 
     _active_banner.z_index = 0
     _inactive_banner.z_index = 1

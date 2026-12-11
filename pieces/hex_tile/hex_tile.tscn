@@ -144,15 +144,15 @@ polygon = PackedVector2Array(105, -55, 105, 55, 0, 115, -105, 55, -105, -55, 0, 
 
 [node name="PromptContainer" type="Node2D" parent="." unique_id=779348238]
 unique_name_in_owner = true
-visible = false
 z_index = 1
 
 [node name="PromptLine" type="Line2D" parent="PromptContainer" unique_id=591278965]
 unique_name_in_owner = true
 texture_repeat = 2
+position = Vector2(2, 3)
 points = PackedVector2Array(130, -75, 130, 75, 0, 150, -130, 75, -130, -75, 0, -150)
 closed = true
-width = 22.0
+width = 0.0
 texture = ExtResource("10_wxeys")
 texture_mode = 1
 begin_cap_mode = 2
