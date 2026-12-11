@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://c3hdqipqjriv" path="res://assets/art/Main game background/Main game scene Background.png" id="1_pt34k"]
 [ext_resource type="PackedScene" uid="uid://0lv80tixkuvd" path="res://managers/board/board.tscn" id="2_ohdf0"]
 [ext_resource type="Script" uid="uid://do1wlslb1cwvy" path="res://resource_manager.gd" id="2_onchf"]
+[ext_resource type="AudioStream" uid="uid://vbc6lcd7amtd" path="res://assets/audio/sound_effects/victory/victory_sound.mp3" id="2_wh8m0"]
 [ext_resource type="Resource" uid="uid://143ahjituwfc" path="res://pieces/constructs/building/building_levels/settlement.tres" id="4_c8nn8"]
 [ext_resource type="Resource" uid="uid://b0a8513jc06k5" path="res://pieces/constructs/building/building_levels/city.tres" id="5_8ghks"]
 [ext_resource type="Script" uid="uid://4n1g048jdh3d" path="res://UI/button_sounds.gd" id="6_4q6s5"]
@@ -179,6 +180,7 @@ board = NodePath("Board")
 player_container = NodePath("Players")
 dice_visuals = NodePath("UI/DiceVisuals")
 resource_manager = NodePath("ResourceManager")
+victory_sfx = ExtResource("2_wh8m0")
 discard_box = NodePath("UI/MarginContainer/Discard/DiscardBox")
 
 [node name="ResourceManager" type="Node" parent="." unique_id=1314074088]
