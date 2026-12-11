@@ -1,5 +1,5 @@
 extends Node2D
-const CARD_SLIDE_SFX = preload("res://assets/audio/sound_effects/cards/card-slide-7.ogg")
+@export var card_slide_sfx: AudioStream
 var shown: bool = false:
 	set(value):
 		shown = value
@@ -9,7 +9,7 @@ var hovered: bool = false:
 		if value != hovered:
 			hovered = value
 			if shown:
-				AudioManager.play_sfx(CARD_SLIDE_SFX, -15.0)
+				AudioManager.play_sfx(card_slide_sfx, -4.0)
 			_refresh()
 
 var tween: Tween

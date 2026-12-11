@@ -39,6 +39,13 @@
 [ext_resource type="PackedScene" uid="uid://bvv7rgefr5eco" path="res://main_scenes/game_over/game_over.tscn" id="34_wh8m0"]
 [ext_resource type="PackedScene" uid="uid://dl86r64bofyav" path="res://UI/building_cost_card.tscn" id="36_hedxq"]
 [ext_resource type="PackedScene" path="res://UI/setup_box.tscn" id="37_setup"]
+[ext_resource type="AudioStream" uid="uid://cxijwio85axm7" path="res://assets/audio/sound_effects/cards/card-slide-1.ogg" id="39_m8p8q"]
+[ext_resource type="AudioStream" uid="uid://bmtnf0vidaf3e" path="res://assets/audio/sound_effects/cards/card-slide-2.ogg" id="40_xsi7j"]
+[ext_resource type="AudioStream" uid="uid://c7bu3yot1flv6" path="res://assets/audio/sound_effects/cards/card-slide-3.ogg" id="41_nxht4"]
+[ext_resource type="AudioStream" uid="uid://do3euxghsjt6c" path="res://assets/audio/sound_effects/cards/card-slide-4.ogg" id="42_yv00u"]
+[ext_resource type="AudioStream" uid="uid://b5rpnwij5wqgm" path="res://assets/audio/sound_effects/cards/card-slide-5.ogg" id="43_jy733"]
+[ext_resource type="AudioStream" uid="uid://b54cy6ta58562" path="res://assets/audio/sound_effects/cards/card-slide-6.ogg" id="44_anijb"]
+[ext_resource type="AudioStream" uid="uid://cac8ejeovgdlk" path="res://assets/audio/sound_effects/cards/card-place-2.ogg" id="45_intsv"]
 
 [sub_resource type="GDScript" id="GDScript_vhjck"]
 resource_name = "move_robber"
@@ -169,11 +176,25 @@ func _process(_delta: float) -> void:
     text = \"\\n\".join(lines)
 "
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_ka0u7"]
+streams_count = 6
+stream_0/stream = ExtResource("39_m8p8q")
+stream_1/stream = ExtResource("40_xsi7j")
+stream_2/stream = ExtResource("41_nxht4")
+stream_3/stream = ExtResource("42_yv00u")
+stream_4/stream = ExtResource("43_jy733")
+stream_5/stream = ExtResource("44_anijb")
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_17yn8"]
 size = Vector2(196, 459)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_t7pvp"]
 size = Vector2(409, 550)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_dy6pq"]
+random_pitch = 1.0594631
+streams_count = 1
+stream_0/stream = ExtResource("45_intsv")
 
 [node name="Game" type="Node2D" unique_id=2042156156 node_paths=PackedStringArray("board", "player_container", "dice_visuals", "resource_manager", "discard_box", "setup_box")]
 script = ExtResource("1_6dm7f")
@@ -241,17 +262,17 @@ game_manager = NodePath("../../../../..")
 layout_mode = 2
 text = "create building"
 script = SubResource("GDScript_c8nn8")
+building_data = ExtResource("4_c8nn8")
 board = NodePath("../../../../../Board")
 game_manager = NodePath("../../../../..")
-building_data = ExtResource("4_c8nn8")
 
 [node name="upgrade building" type="Button" parent="TestControls/Control/MarginContainer/VBoxContainer" unique_id=642712653 node_paths=PackedStringArray("board", "game_manager")]
 layout_mode = 2
 text = "upgrade building"
 script = SubResource("GDScript_8ghks")
+building_data = ExtResource("5_8ghks")
 board = NodePath("../../../../../Board")
 game_manager = NodePath("../../../../..")
-building_data = ExtResource("5_8ghks")
 
 [node name="create road" type="Button" parent="TestControls/Control/MarginContainer/VBoxContainer" unique_id=232154519 node_paths=PackedStringArray("board", "game_manager")]
 layout_mode = 2
@@ -436,6 +457,7 @@ mouse_filter = 2
 [node name="BuildingCostContainer" type="Node2D" parent="UI/MarginContainer/Control" unique_id=994334263]
 position = Vector2(14, 1029)
 script = ExtResource("31_t7pvp")
+card_slide_sfx = SubResource("AudioStreamRandomizer_ka0u7")
 
 [node name="BuildingCostCard" parent="UI/MarginContainer/Control/BuildingCostContainer" unique_id=2102480348 instance=ExtResource("36_hedxq")]
 anchors_preset = 2
@@ -520,6 +542,8 @@ mouse_filter = 2
 script = ExtResource("33_cawvl")
 game_manager = NodePath("../..")
 resource_card_scene = ExtResource("34_hedxq")
+card_slide_sfx = SubResource("AudioStreamRandomizer_ka0u7")
+card_add_sfx = SubResource("AudioStreamRandomizer_dy6pq")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="UI/CardHand" unique_id=1649497634]
 layout_mode = 1

@@ -33,7 +33,7 @@ func _on_main_menu_pressed() -> void:
     get_tree().change_scene_to_file("uid://dh3wpr0of6ifj")
 
 func _on_button_mouse_entered() -> void:
-    AudioManager.play_sfx(hover_sound, -15.0)
+    AudioManager.play_sfx(hover_sound, -6.0)
     
 func _play_button_sfx() -> void:
     AudioManager.play_sfx(button_sound)

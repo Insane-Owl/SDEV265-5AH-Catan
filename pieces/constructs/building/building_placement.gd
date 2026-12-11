@@ -27,7 +27,7 @@ func _ready() -> void:
     if data and player:
         %BuildingSprite.texture = data.textures_by_color[player.color]
     $AnimationPlayer.play("pickup")
-    AudioManager.play_sfx(preload("res://assets/audio/sound_effects/chip_clicks/chips-stack-1.ogg"), -10.0)
+    AudioManager.play_sfx(preload("res://assets/audio/sound_effects/chip_clicks/chips-stack-1.ogg"), -2.0)
 
 func _process(_delta: float) -> void:
     if grabbed:

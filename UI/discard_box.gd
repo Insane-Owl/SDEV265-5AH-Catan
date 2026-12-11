@@ -91,7 +91,7 @@ func _on_hand_card_clicked(resource: GameResource) -> void:
 
     _active_player.resources[resource] -= 1
     _selected_resources.append(resource)
-    AudioManager.play_sfx(preload("res://assets/audio/sound_effects/chip_clicks/chips-stack-1.ogg"), -10.0)
+    AudioManager.play_sfx(preload("res://assets/audio/sound_effects/chip_clicks/chips-stack-1.ogg"), -2.0)
 
     var card: ResourceCard = resource_card_scene.instantiate()
     card.resource = resource
@@ -109,7 +109,7 @@ func _on_selected_card_input(event: InputEvent, card: ResourceCard) -> void:
         if idx != -1:
             _selected_resources.remove_at(idx)
             _active_player.resources[card.resource] += 1
-            AudioManager.play_sfx(preload("res://assets/audio/sound_effects/chip_clicks/chips-stack-1.ogg"), -10.0)
+            AudioManager.play_sfx(preload("res://assets/audio/sound_effects/chip_clicks/chips-stack-1.ogg"), -2.0)
             %HBoxContainer.remove_child(card)
             card.queue_free()
             _refresh_ui()

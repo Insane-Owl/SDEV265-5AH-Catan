@@ -49,7 +49,7 @@ func add_resources(resource_type : GameResource, amount: int) -> void:
     if resources.has(resource_type):
         if amount > 0:
             resources[resource_type] += amount
-            AudioManager.play_sfx(preload("res://assets/audio/sound_effects/chip_clicks/chips-stack-5.ogg"), -15.0)
+            AudioManager.play_sfx(preload("res://assets/audio/sound_effects/chip_clicks/chips-stack-5.ogg"), -4.0)
 
 func can_afford_building(building_type: String) -> bool:
     if not BUILDING_COSTS.has(building_type):

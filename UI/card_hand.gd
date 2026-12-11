@@ -4,7 +4,8 @@ signal card_clicked(resource: GameResource)
 
 @export var game_manager: GameManager
 @export var resource_card_scene: PackedScene
-const CARD_SLIDE_SFX = preload("res://assets/audio/sound_effects/cards/card-slide-7.ogg")
+@export var card_slide_sfx: AudioStream
+@export var card_add_sfx: AudioStream
 @export_group("Hovered Hand")
 @export var h_max_rot: float = 10.0
 @export var h_arc_height: float = 30.0
@@ -48,9 +49,10 @@ func _process(delta: float) -> void:
 
 	var player := override_player if override_player else game_manager.get_current_player()
 	if player != _shown_player or player.resources != _shown_resources:
+		var same_player := (player == _shown_player)
 		_shown_player = player
 		_shown_resources = player.resources.duplicate()
-		_build_hand(player)
+		_build_hand(player, same_player)
 
 	_update_spread(delta)
 
@@ -61,13 +63,14 @@ func _input(event: InputEvent) -> void:
 			if card and card.resource:
 				card_clicked.emit(card.resource)
 
-func _build_hand(player: Player) -> void:
+func _build_hand(player: Player, play_sfx: bool = false) -> void:
 	var desired: Array[GameResource] = []
 	for res: GameResource in player.resources:
 		for i in player.resources[res]:
 			desired.append(res)
 
 	var existing := $HBoxContainer.get_children()
+	var count_changed := existing.size() != desired.size()
 	while existing.size() > desired.size():
 		existing.pop_back().free()
 
@@ -83,12 +86,16 @@ func _build_hand(player: Player) -> void:
 	for i in desired.size():
 		(existing[i] as ResourceCard).resource = desired[i]
 
+	if play_sfx and count_changed:
+		AudioManager.play_sfx(card_add_sfx, -2.0)
+
 func _update_spread(delta: float) -> void:
 	var cards := $HBoxContainer.get_children()
 	var count := cards.size()
 	if count == 0:
 		hovered = false
 		_hovered_idx = -1
+		_previous_hovered_idx = -1
 		return
 
 	var clamped_mouse := get_global_mouse_position().clamp(Vector2.ZERO, get_viewport_rect().size) # so that mouse leaving the window doesn't make the cards go away
@@ -111,7 +118,7 @@ func _update_spread(delta: float) -> void:
 	else:
 		hovered = abs(local_mouse.x - size.x / 2.0) <= h_half_span and local_mouse.y >= -30.0
 	if was_hovered != hovered:
-		AudioManager.play_sfx(CARD_SLIDE_SFX, -15.0)
+		AudioManager.play_sfx(card_slide_sfx, -4.0)
 	# check cards from rightmost to leftmost (visual top-to-bottom order) using base X so lifting doesn't flicker
 	_hovered_idx = -1
 	var mouse_over_cards: bool = hovered and (not override_player or (abs(local_mouse.x - size.x / 2.0) <= h_half_span and local_mouse.y >= 35.0))
@@ -122,7 +129,7 @@ func _update_spread(delta: float) -> void:
 				_hovered_idx = i
 				break
 	if _hovered_idx != _previous_hovered_idx and _hovered_idx != -1 and was_hovered:
-		AudioManager.play_sfx(CARD_SLIDE_SFX, -20.0)
+		AudioManager.play_sfx(card_slide_sfx, -8.0)
 	_previous_hovered_idx = _hovered_idx
 	var max_rot := h_max_rot if hovered else u_max_rot
 	var arc_height := h_arc_height if hovered else u_arc_height
@@ -135,7 +142,7 @@ func _update_spread(delta: float) -> void:
 		var card := cards[i] as Control
 		var x_pos := (i - (count - 1) / 2.0) * step
 
-		# parabolic arc + fan rotation adapted from UI/deck_container.gd
+		# parabolic arc + fan rotation adapted from UI/deck_container.gd (RIP)
 		var centered: float = clamp(x_pos / (max_w / 2.0), -1.0, 1.0) if count > 1 else 0.0
 		var arc := 1.0 - (centered * centered)
 		var y_pos := base_y - arc * arc_height

@@ -1,12 +1,14 @@
 extends TextureRect
-const BUILDING_HOVER_SFX = preload("res://assets/audio/sound_effects/buttons/button_hover.ogg")
+@export var building_hover_sfx = preload("res://assets/audio/sound_effects/buttons/button_hover.ogg")
 func _ready() -> void:
-	%RoadButton.mouse_entered.connect(_play_building_hover)
-	%SettlementButton.mouse_entered.connect(_play_building_hover)
-	%CityButton.mouse_entered.connect(_play_building_hover)
+	%RoadButton.mouse_entered.connect(_play_building_hover.bind(%RoadButton))
+	%SettlementButton.mouse_entered.connect(_play_building_hover.bind(%SettlementButton))
+	%CityButton.mouse_entered.connect(_play_building_hover.bind(%CityButton))
 	
-func _play_building_hover() -> void:
-	AudioManager.play_sfx(BUILDING_HOVER_SFX, -15.0)	
+func _play_building_hover(node: BaseButton) -> void:
+	if not node.disabled:
+		AudioManager.play_sfx(building_hover_sfx, -6.0)
+
 func _process(_delta: float) -> void:	
 	var game_manager := get_tree().current_scene as GameManager
 	if not game_manager or game_manager.players.is_empty():

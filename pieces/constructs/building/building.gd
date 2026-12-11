@@ -15,7 +15,7 @@ func _refresh_visuals() -> void:
 		%BuildingSprite.texture = data.textures_by_color[owner_node.color]
 		%BuildParticles.trigger()
 		
-		AudioManager.play_sfx(data.build_sound, -12.0)
+		AudioManager.play_sfx(data.build_sound, -2.0)
 
 func play_gather_anim() -> void:
 	%AnimationPlayer.stop()

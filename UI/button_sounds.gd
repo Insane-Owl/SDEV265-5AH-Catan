@@ -18,4 +18,4 @@ func play_click(btn: BaseButton) -> void:
 
 func play_hover(btn: BaseButton) -> void:
     if not btn.disabled:
-        AudioManager.play_sfx(hover_sound, -15.0)
+        AudioManager.play_sfx(hover_sound, -6.0)
