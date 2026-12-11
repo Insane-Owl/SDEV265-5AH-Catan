@@ -1,12 +1,10 @@
 [gd_resource type="Resource" script_class="GameResource" format=3 uid="uid://bmh6o0yaoi80c"]
 
+[ext_resource type="Texture2D" uid="uid://edbigsvynvmt" path="res://assets/art/Resource cards/Resource card Grain.png" id="1_jafmc"]
 [ext_resource type="Script" uid="uid://cptcnfnhc76u5" path="res://resources/base/game_resource.gd" id="1_q8h6w"]
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_q8h6w"]
-load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
 
 [resource]
 script = ExtResource("1_q8h6w")
 name = "Grain"
-icon = SubResource("CompressedTexture2D_q8h6w")
+card_texture = ExtResource("1_jafmc")
 metadata/_custom_type_script = "uid://cptcnfnhc76u5"
