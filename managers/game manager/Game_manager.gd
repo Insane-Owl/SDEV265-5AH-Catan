@@ -31,28 +31,28 @@ func _ready() -> void:
     start_game()
     
 func roll_dice() -> void: 
-    if game_status != "playing":
-        print("The Game is over")
-        return
-    if not dice_roll_pending:
-        print("You cannot roll again")
-        return
-    dice_roll_pending = false
-    var dice = Dice.new()
-    var total = dice.generate_number()
-    dice_visuals.show_roll([dice.first_dice, dice.second_dice])
-    await get_tree().create_timer(2.4).timeout # allow player's brains to process what number was rolled before gathering resources
-    if total == 7:
-        if discard_box:
-            await discard_box.run_discard_phase(players, get_current_player())
-        robber_pending = true
-        await move_robber()
-        print("Robber activated")
-    else:
-        print(total)
-        await resource_manager.distribute_resources(board, total)
-    roll_phase_complete.emit()
-        
+	if game_status != "playing":
+		print("The Game is over")
+		return
+	if not dice_roll_pending:
+		print("You cannot roll again")
+		return
+	dice_roll_pending = false
+	var dice = Dice.new()
+	var total = dice.generate_number()
+	dice_visuals.show_roll([dice.first_dice, dice.second_dice])
+	await get_tree().create_timer(2.4).timeout # allow player's brains to process what number was rolled before gathering resources
+	if total == 7:
+		if discard_box:
+			await discard_box.run_discard_phase(players, get_current_player())
+		robber_pending = true
+		await move_robber()
+		print("Robber activated")
+	else:
+		print(total)
+		await resource_manager.distribute_resources(board, total)
+	roll_phase_complete.emit()
+		
 func next_turn()-> void: 
     if game_status != "playing":
         print("The Game is over")
