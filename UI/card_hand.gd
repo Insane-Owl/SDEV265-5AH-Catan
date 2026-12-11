@@ -1,5 +1,7 @@
 extends Control
 
+signal card_clicked(resource: GameResource)
+
 @export var game_manager: GameManager
 @export var resource_card_scene: PackedScene
 
@@ -25,6 +27,8 @@ extends Control
 @export var anim_speed: float = 14.0
 
 var hovered: bool = false
+var override_player: Player = null
+var _hovered_idx: int = -1
 var _shown_player: Player = null
 var _shown_resources: Dictionary = {}
 
@@ -41,13 +45,20 @@ func _process(delta: float) -> void:
     if game_manager.players.is_empty():
         return
 
-    var player := game_manager.get_current_player()
+    var player := override_player if override_player else game_manager.get_current_player()
     if player != _shown_player or player.resources != _shown_resources:
         _shown_player = player
         _shown_resources = player.resources.duplicate()
         _build_hand(player)
 
     _update_spread(delta)
+
+func _input(event: InputEvent) -> void:
+    if override_player and _hovered_idx != -1:
+        if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+            var card := $HBoxContainer.get_child(_hovered_idx) as ResourceCard
+            if card and card.resource:
+                card_clicked.emit(card.resource)
 
 func _build_hand(player: Player) -> void:
     var desired: Array[GameResource] = []
@@ -76,6 +87,7 @@ func _update_spread(delta: float) -> void:
     var count := cards.size()
     if count == 0:
         hovered = false
+        _hovered_idx = -1
         return
 
     var clamped_mouse := get_global_mouse_position().clamp(Vector2.ZERO, get_viewport_rect().size) # so that mouse leaving the window doesn't make the cards go away
@@ -84,24 +96,27 @@ func _update_spread(delta: float) -> void:
     var u_step: float = min(u_card_step, u_max_width / max(count - 1, 1))
     var h_step: float = min(h_card_step, h_max_width / max(count - 1, 1))
     var dragging_piece := _is_dragging_piece()
+    var h_half_span := ((count - 1) * h_step) / 2.0 + 155.0
 
-    # hide hand while dragging a road, building, or robber
+    # hide hand while dragging a road, building, or robber; lock open during discard selection
     if dragging_piece:
         hovered = false
+    elif override_player:
+        hovered = true
     elif not hovered:
         var half_span := ((count - 1) * u_step) / 2.0 + 125.0
         hovered = abs(local_mouse.x - size.x / 2.0) <= half_span and local_mouse.y >= u_y_offset - 20.0
     else:
-        var half_span := ((count - 1) * h_step) / 2.0 + 155.0
-        hovered = abs(local_mouse.x - size.x / 2.0) <= half_span and local_mouse.y >= -30.0
+        hovered = abs(local_mouse.x - size.x / 2.0) <= h_half_span and local_mouse.y >= -30.0
 
     # check cards from rightmost to leftmost (visual top-to-bottom order) using base X so lifting doesn't flicker
-    var hovered_idx := -1
-    if hovered:
+    _hovered_idx = -1
+    var mouse_over_cards: bool = hovered and (not override_player or (abs(local_mouse.x - size.x / 2.0) <= h_half_span and local_mouse.y >= 35.0))
+    if mouse_over_cards:
         for i in range(count - 1, -1, -1):
             var card_center_x := size.x / 2.0 + (i - (count - 1) / 2.0) * h_step
             if abs(local_mouse.x - card_center_x) <= 125.0:
-                hovered_idx = i
+                _hovered_idx = i
                 break
 
     var max_rot := h_max_rot if hovered else u_max_rot
@@ -122,14 +137,14 @@ func _update_spread(delta: float) -> void:
         var rot := deg_to_rad(centered * max_rot)
         var target_scale := Vector2.ONE
 
-        if i == hovered_idx:
+        if i == _hovered_idx:
             y_pos -= card_hover_lift
             rot = 0.0
             target_scale = Vector2.ONE * card_hover_scale
             card.z_index = 10
         else:
-            if hovered_idx != -1:
-                x_pos += sign(i - hovered_idx) * neighbor_push
+            if _hovered_idx != -1:
+                x_pos += sign(i - _hovered_idx) * neighbor_push
             card.z_index = 0
 
         card.offset_transform_position = card.offset_transform_position.lerp(Vector2(x_pos, y_pos), t)

@@ -15,6 +15,7 @@ var robber_pending : bool = false
 @export var player_container : Node
 @export var dice_visuals : DiceVisuals
 @export var resource_manager: ResourceManager
+@export var discard_box: DiscardBox
 
 signal dice_roll_pending_changed(pending: bool)
 signal roll_phase_complete
@@ -40,6 +41,8 @@ func roll_dice() -> void:
     dice_visuals.show_roll([dice.first_dice, dice.second_dice])
     await get_tree().create_timer(2.4).timeout # allow player's brains to process what number was rolled before gathering resources
     if total == 7:
+        if discard_box:
+            await discard_box.run_discard_phase(players, get_current_player())
         robber_pending = true
         await move_robber()
         print("Robber activated")

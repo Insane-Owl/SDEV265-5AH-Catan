@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://c8yf883w7nqd3"]
+
+[ext_resource type="Texture2D" uid="uid://ck3l5g22q7g15" path="res://assets/art/NinePatchRect box/NinePatchRect box.png" id="1_cu3rs"]
+[ext_resource type="Texture2D" uid="uid://b3idkqbqbsqke" path="res://assets/art/Discard Button/Discard button.png" id="2_gggvs"]
+[ext_resource type="Texture2D" uid="uid://bgfmuioepcvd0" path="res://assets/art/Discard Button/Discard button down.png" id="3_scca5"]
+[ext_resource type="Texture2D" uid="uid://ck4htecyrmqvu" path="res://assets/art/Discard Button/Discard button up.png" id="4_vsxed"]
+[ext_resource type="Texture2D" uid="uid://cs1ikcr8o50fk" path="res://assets/art/Discard Button/Discard button disabled.png" id="5_86s5i"]
+[ext_resource type="Script" uid="uid://cist6nxkkbvta" path="res://UI/discard_box.gd" id="6_dscrd"]
+
+[node name="DiscardBox" type="NinePatchRect" unique_id=235853659]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_cu3rs")
+patch_margin_left = 20
+patch_margin_top = 20
+patch_margin_right = 20
+patch_margin_bottom = 20
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
+script = ExtResource("6_dscrd")
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=540237205]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 75
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer" unique_id=464162586]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer" unique_id=1657524451]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="CenterContainer" type="CenterContainer" parent="MarginContainer/VBoxContainer" unique_id=1606989376]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+
+[node name="TextureButton" type="TextureButton" parent="MarginContainer/VBoxContainer/CenterContainer" unique_id=1602009712]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(388.27, 150)
+layout_mode = 2
+disabled = true
+texture_normal = ExtResource("2_gggvs")
+texture_pressed = ExtResource("3_scca5")
+texture_hover = ExtResource("4_vsxed")
+texture_disabled = ExtResource("5_86s5i")
+ignore_texture_size = true
+stretch_mode = 5
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer/CenterContainer/TextureButton" to="." method="_on_discard_button_pressed"]
