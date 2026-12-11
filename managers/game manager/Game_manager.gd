@@ -79,6 +79,7 @@ func start_game():
     for i in range (4):
         var player = Player.new()
         player.victory_points_changed.connect(victory_points_changed.emit.bind(player)) # pass on the player's signal, binding the player to it
+        player.victory_points_changed.connect(check_winner) # check winner when the player's victory points change
         player.player_id = i + 1
         player.color = Player.PlayerColor.values()[i]
         player_container.add_child(player)

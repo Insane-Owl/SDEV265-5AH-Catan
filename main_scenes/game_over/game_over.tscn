@@ -4,6 +4,15 @@
 [ext_resource type="Texture2D" uid="uid://dafli42hd47uh" path="res://assets/art/Game over Assets/Game over background.png" id="1_auoic"]
 [ext_resource type="Texture2D" uid="uid://cjicx5jayy6uo" path="res://assets/art/Game over Assets/Player 1 wins.png" id="2_aqa31"]
 [ext_resource type="PackedScene" uid="uid://cetasvyyyvy1x" path="res://UI/game_over_scoreboard_item.tscn" id="3_0cmh6"]
+[ext_resource type="AudioStream" uid="uid://cdmbg46h1hkgf" path="res://assets/audio/sound_effects/buttons/button_click.mp3" id="3_4nk5g"]
+[ext_resource type="AudioStream" uid="uid://3l3rmwreij8f" path="res://assets/audio/sound_effects/buttons/button_hover.ogg" id="4_ig1m0"]
+[ext_resource type="Texture2D" uid="uid://bins47kbmrvi2" path="res://assets/art/Game over Assets/Play Again Button.png" id="5_4nk5g"]
+[ext_resource type="Texture2D" uid="uid://c80h05sl5h4kt" path="res://assets/art/Game over Assets/Play Again Button Down.png" id="6_ig1m0"]
+[ext_resource type="Texture2D" uid="uid://de6xmrxxkfc1j" path="res://assets/art/Game over Assets/Play Again Button Over.png" id="7_ki3nd"]
+[ext_resource type="BitMap" uid="uid://b8yhp1xwjjy83" path="res://assets/art/Main Menu Buttons/main_menu_click_mask.png" id="8_04b25"]
+[ext_resource type="Texture2D" uid="uid://c1ux25g5cea1x" path="res://assets/art/Game over Assets/Main Menu Button.png" id="9_xvh77"]
+[ext_resource type="Texture2D" uid="uid://belaln4f7vcet" path="res://assets/art/Game over Assets/Main Menu Button Down.png" id="10_3ur2g"]
+[ext_resource type="Texture2D" uid="uid://dss5bwtfd6clg" path="res://assets/art/Game over Assets/Main Menu Button Over.png" id="11_dobxi"]
 
 [node name="GameOver" type="Control" unique_id=1224543345]
 layout_mode = 3
@@ -14,6 +23,8 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_817df")
 scoreboard_item_scene = ExtResource("3_0cmh6")
+button_sound = ExtResource("3_4nk5g")
+hover_sound = ExtResource("4_ig1m0")
 
 [node name="Background" type="TextureRect" parent="." unique_id=1793317946]
 layout_mode = 1
@@ -52,3 +63,47 @@ theme_override_constants/margin_bottom = 270
 [node name="GameOverScoreboard" type="VBoxContainer" parent="MarginContainer" unique_id=949083965]
 unique_name_in_owner = true
 layout_mode = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="." unique_id=1421393597]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = 364.5
+offset_bottom = 524.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 450
+theme_override_constants/margin_right = 450
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer2" unique_id=2017261527]
+layout_mode = 2
+alignment = 1
+
+[node name="PlayButton" type="TextureButton" parent="MarginContainer2/HBoxContainer" unique_id=17468819]
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = ExtResource("5_4nk5g")
+texture_pressed = ExtResource("6_ig1m0")
+texture_hover = ExtResource("7_ki3nd")
+texture_click_mask = ExtResource("8_04b25")
+ignore_texture_size = true
+stretch_mode = 5
+
+[node name="MainMenu" type="TextureButton" parent="MarginContainer2/HBoxContainer" unique_id=1116759835]
+layout_mode = 2
+size_flags_horizontal = 3
+texture_normal = ExtResource("9_xvh77")
+texture_pressed = ExtResource("10_3ur2g")
+texture_hover = ExtResource("11_dobxi")
+texture_click_mask = ExtResource("8_04b25")
+ignore_texture_size = true
+stretch_mode = 5
+
+[connection signal="mouse_entered" from="MarginContainer2/HBoxContainer/PlayButton" to="." method="_on_button_mouse_entered"]
+[connection signal="pressed" from="MarginContainer2/HBoxContainer/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="MarginContainer2/HBoxContainer/PlayButton" to="." method="_play_button_sfx"]
+[connection signal="mouse_entered" from="MarginContainer2/HBoxContainer/MainMenu" to="." method="_on_button_mouse_entered"]
+[connection signal="pressed" from="MarginContainer2/HBoxContainer/MainMenu" to="." method="_on_main_menu_pressed"]
+[connection signal="pressed" from="MarginContainer2/HBoxContainer/MainMenu" to="." method="_play_button_sfx"]

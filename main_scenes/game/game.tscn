@@ -388,8 +388,10 @@ position = Vector2(223, 918)
 
 [node name="GameOver" parent="UI" unique_id=1224543345 instance=ExtResource("34_wh8m0")]
 visible = false
+z_index = 99
 
 [connection signal="dice_roll_pending_changed" from="." to="UI/MarginContainer/Control/DiceButton/RollDiceButton" method="_on_game_dice_roll_pending_changed"]
+[connection signal="game_over" from="." to="UI/GameOver" method="show_screen"]
 [connection signal="player_changed" from="." to="UI/MarginContainer/Control/CurrentPlayerIndicator" method="_on_game_player_changed"]
 [connection signal="player_created" from="." to="UI/MarginContainer/Control/VictoryPointBoard/MarginContainer/VictoryPointBoardContainer" method="_on_game_player_created"]
 [connection signal="roll_phase_complete" from="." to="UI/MarginContainer/Control/MainGameButtons" method="_on_game_roll_phase_complete"]
