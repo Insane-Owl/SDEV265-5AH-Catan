@@ -72,6 +72,8 @@ func next_turn()-> void:
 func check_winner() -> bool:
     if get_current_player().victory_points >= 10:
         print("The player has won")
+        if victory_sfx and game_status != "Finished":
+            AudioManager.play_sfx(victory_sfx, -5.0)
         game_status = "Finished"
         game_over.emit(players)
         return true
