@@ -69,6 +69,7 @@ func next_turn()-> void:
     dice_roll_pending = true
     print("Current player:", current_player)
     turn_ended.emit()
+	AudioManager.play_sfx(preload("res://assets/audio/sound_effects/notifications/turn_change.mp3"), -12.0)
     
 func check_winner() -> bool:
     if get_current_player().victory_points >= 10:
