@@ -1,4 +1,4 @@
-System Requirements 
+ 
 A compatible Windows desktop or laptop computer.
 A keyboard and mouse.
 A monitor or display.
