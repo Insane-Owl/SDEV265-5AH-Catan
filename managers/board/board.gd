@@ -26,6 +26,7 @@ func _ready() -> void:
     board_template.hide()
     generate()
 
+## generates the board
 func generate() -> void:
     _clear_board()
     _spread_tiles()
@@ -37,6 +38,7 @@ func generate() -> void:
             place_robber(tile, true)
             break
 
+## clears the board of all tiles, buildings, edges, and current robber tile
 func _clear_board() -> void:
     var piece_arrays = [tiles, intersections, edges]
 
@@ -50,6 +52,7 @@ func _clear_board() -> void:
     
     robber.current_tile = null
 
+## shuffles and spreads tiles from the tile bag
 func _spread_tiles() -> void:
     var shuffled_tile_bag := tile_bag.duplicate()
     shuffled_tile_bag.shuffle()
@@ -70,6 +73,7 @@ func _spread_tiles() -> void:
         board_tiles.add_child(tile)
     AudioManager.play_sfx(preload("res://assets/audio/sound_effects/tile_place.ogg"), -3.0)
 
+## shuffles and spreads chits from the chit bag, and ensures fairness
 func _spread_chits() -> void:
     var evenly_spread: bool = false
     const unfair_chits: Array[int] = [6, 8]
@@ -97,6 +101,8 @@ func _spread_chits() -> void:
                         evenly_spread = false
                         break
     AudioManager.play_sfx(preload("res://assets/audio/sound_effects/chit_place.ogg"), -5.0)
+
+## connects the edges and intersections to each other, so that can be searched through to enforce building rules
 func _build_board_graph() -> void:
     var tile_size: Vector2 = Vector2(board_template.tile_set.tile_size)
     var rad_x: float = tile_size.x / 2.0
@@ -126,6 +132,7 @@ func _build_board_graph() -> void:
             if edge not in b.adjacent_edges:
                 b.adjacent_edges.append(edge)
 
+## returns all 6 corner positions of a hex, given it's position, radius x, and radius y
 func _get_hex_corners(center: Vector2, rad_x: float, rad_y: float) -> Array[Vector2]:
     var quarter_y := rad_y / 2.0
     var points: Array[Vector2] = [
@@ -139,6 +146,7 @@ func _get_hex_corners(center: Vector2, rad_x: float, rad_y: float) -> Array[Vect
 
     return points
 
+## returns an existing intersection if it exists, or creates a new one, at a given position
 func _get_or_create_intersection(pos: Vector2) -> HexIntersection:
     # first check if the intersection already exists, and return that if it does
     for existing: HexIntersection in intersections:
@@ -152,6 +160,7 @@ func _get_or_create_intersection(pos: Vector2) -> HexIntersection:
     intersections.append(inter)
     return inter
 
+## returns an existing edge if it exists, or creates a new one, at a given position with connecting intersections
 func _get_or_create_edge(midpoint: Vector2, a: HexIntersection, b: HexIntersection) -> HexEdge:
     # first check if the edge already exists, and return that if it does
     for existing: HexEdge in edges:
@@ -168,6 +177,7 @@ func _get_or_create_edge(midpoint: Vector2, a: HexIntersection, b: HexIntersecti
     edges.append(edge)
     return edge
 
+## moves the robber to a given tile, with an optional instant flag to make it not animate
 func place_robber(tile: HexTile, instant: bool = false) -> void:
         robber.current_tile = tile
 
@@ -175,13 +185,15 @@ func place_robber(tile: HexTile, instant: bool = false) -> void:
             robber.position = tile.position
         else:
             robber.move(tile.position)
-    
+
+## returns the tile that the robber currently occupies
 func get_robber_tile() -> HexTile:
     for tile in tiles:
         if tile.has_robber:
             return tile
     return null
 
+## returns all adjacent tiles to a given tile
 func get_adjacent_tiles(tile: HexTile) -> Array[HexTile]:
     var adjacent: Array[HexTile] = []
 
@@ -196,6 +208,7 @@ func get_adjacent_tiles(tile: HexTile) -> Array[HexTile]:
     
     return adjacent
 
+## creates a road on a given edge, setting its owner player
 func create_road(edge: HexEdge, node_owner: Player) -> void:
     if edge.road:
         printerr("tried to assign road to a filled edge")
@@ -205,6 +218,7 @@ func create_road(edge: HexEdge, node_owner: Player) -> void:
     edge.road = road
     road.owner_node = node_owner
 
+## creates a road on a given intersection, setting its owner player and building data
 func create_building(intersection: HexIntersection, owner_node: Player, building_data: BuildingLevelData) -> Building:
     if intersection.building:
         printerr("tried to assign building to a filled intersection")
@@ -217,6 +231,7 @@ func create_building(intersection: HexIntersection, owner_node: Player, building
 
     return building
 
+## upgrades a building at a specific intersection to a higher level, as long it belongs to the same player, and the upgrade is incremental
 func upgrade_building(intersection: HexIntersection, node_owner: Player, building_data: BuildingLevelData) -> void:
     if not intersection.building:
         printerr("tried to upgrade a non-existent building")
@@ -232,6 +247,7 @@ func upgrade_building(intersection: HexIntersection, node_owner: Player, buildin
     
     intersection.building.data = building_data
 
+## returns all tiles that have a chit number matching the given number
 func get_matching_tiles(chit_number) -> Array[HexTile]:
     var matching_tiles: Array[HexTile] = []
 
